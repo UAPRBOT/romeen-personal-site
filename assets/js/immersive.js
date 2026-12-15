@@ -198,9 +198,11 @@
     var canvas = document.createElement('canvas'); canvas.className = 'imm-gl'; canvas.setAttribute('aria-hidden', 'true');
     hero.insertBefore(canvas, hero.firstChild);
     var mobile = window.innerWidth < 900;
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance' });
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
-    var dprCap = mobile ? 0.8 : 0.85; // raymarch is costly; the chrome stays smooth when upscaled
+    // full device pixel ratio (cap 2) so the chrome edges stay crisp; phones cap at 1.5 to save battery
+    var dprCap = mobile ? 1.5 : 2;
+    var dprFloor = mobile ? 0.85 : 1;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
 
     var scene = new THREE.Scene();
@@ -270,7 +272,7 @@
       '  vec3 ro = vec3(0.0, 0.0, 3.1 - uScroll * 0.9);',
       '  vec3 rd = normalize(vec3((uv - uCenter) / uScale, -1.35));',
       '  rd.xy *= rot(uScroll * 0.35);',
-      '  float t = 0.0; float hit = 0.0; float glow = 0.0;',
+      '  float t = 0.0; float hit = 0.0; float glow = 0.0; float minD = 1e3; float pixW = 1.0;',
       // skip empty space: only march inside a bounding sphere around the object
       '  vec3 oc = ro; float bq = dot(oc, rd); float bb = dot(oc, oc) - 1.55 * 1.55;',
       '  float disc = bq * bq - bb; float tEnd = 0.0;',
@@ -279,19 +281,21 @@
       '    if (disc <= 0.0 || t > tEnd) break;',
       '    vec3 p = ro + rd * t;',
       '    float d = map(p);',
-      '    glow += 0.012 / (0.02 + d * d * 9.0);',
+      '    minD = min(minD, d); glow += 0.012 / (0.02 + d * d * 9.0);',
       '    if (d < 0.0015) { hit = 1.0; break; }',
       '    t += d;',
       '    if (t > 6.5) break;',
       '  }',
       '  vec3 col = bg;',
       '  float alpha = clamp(length(bg) * 3.0, 0.0, 0.55);',
+      '  pixW = 3.1 / 1.35 / uRes.y;',
+      '  float cov = hit > 0.5 ? 1.0 : 1.0 - smoothstep(0.0, pixW * 1.1, minD);',
       '  if (hit > 0.5) {',
       '    vec3 p = ro + rd * t;',
       '    vec3 n = calcN(p);',
       '    vec3 v = -rd;',
       '    vec3 r = reflect(rd, n);',
-      '    float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);',
+      '    float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);',
       '    vec3 e = env(r);',
       // liquid chrome tinted toward champagne in the mid tones
       '    vec3 tint = mix(vec3(0.80, 0.80, 0.80), vec3(0.90, 0.82, 0.66), 0.55 + 0.25 * sin(p.y * 2.0 + uTime * 0.3));',
@@ -303,9 +307,17 @@
       '    col = pow(col / (1.0 + col * 0.25), vec3(0.85));',
       '    alpha = 1.0;',
       '  } else {',
-      '    float g = clamp(glow * 0.05, 0.0, 0.5);',
-      '    col += vec3(0.773, 0.678, 0.510) * g * 0.35;',
-      '    alpha = max(alpha, g * 0.5);',
+      '    float g = clamp(glow * 0.05, 0.0, 0.5) * (1.0 - cov);',
+      '    col += vec3(0.773, 0.678, 0.510) * g * 0.22;',
+      '    alpha = max(alpha, g * 0.35);',
+      '    if (cov > 0.0) {',
+      '      vec3 en = normalize(vec3(rd.x, rd.y, 0.35));',
+      '      vec3 er = reflect(rd, en);',
+      '      vec3 ec = env(er) * vec3(0.88, 0.84, 0.74) * 1.35 + vec3(0.773, 0.678, 0.510) * 0.45;',
+      '      ec = pow(ec / (1.0 + ec * 0.25), vec3(0.85));',
+      '      col = mix(col, ec, cov);',
+      '      alpha = mix(alpha, 1.0, cov);',
+      '    }',
       '  }',
       '  alpha *= uIntro;',
       '  gl_FragColor = vec4(col * uIntro, alpha);',
@@ -327,12 +339,13 @@
         var pr = photo.getBoundingClientRect();
         var cx = (pr.left + pr.width / 2 - r.left), cy = (pr.top + pr.height / 2 - r.top);
         uniforms.uCenter.value.set((cx - W / 2) / H, -(cy - H / 2) / H);
-        uniforms.uScale.value = clamp(pr.height / H * 1.75, 0.8, 1.6);
+        uniforms.uScale.value = clamp(pr.height / H * 2.05, 0.9, 1.8);
+        uniforms.uCenter.value.y += pr.height / H * 0.10;
       } else if (photo) {
         var pr2 = photo.getBoundingClientRect();
         var cx2 = (pr2.left + pr2.width / 2 - r.left), cy2 = (pr2.top + pr2.height / 2 - r.top);
-        uniforms.uCenter.value.set((cx2 - W / 2) / H + 0.25, -(cy2 - H / 2) / H);
-        uniforms.uScale.value = clamp(pr2.width / H * 0.95, 0.35, 0.8);
+        uniforms.uCenter.value.set((cx2 - W / 2) / H + (window.innerWidth < 600 ? 0.30 : 0.25), -(cy2 - H / 2) / H - pr2.height / H * 0.04);
+        uniforms.uScale.value = clamp(pr2.width / H * (window.innerWidth < 600 ? 1.35 : 1.1), 0.4, 0.95);
       } else {
         uniforms.uCenter.value.set(0.3, 0);
       }
@@ -375,7 +388,7 @@
       // adaptive quality: if frames are slow, drop pixel ratio once
       frames++;
       if (frames > 30 && dt > 34) slow++;
-      if (slow > 40 && renderer.getPixelRatio() > 0.8) { renderer.setPixelRatio(Math.max(0.75, renderer.getPixelRatio() * 0.7)); layout(); slow = -1e9; }
+      if (slow > 40 && renderer.getPixelRatio() > dprFloor) { renderer.setPixelRatio(Math.max(dprFloor, renderer.getPixelRatio() * 0.75)); layout(); slow = 0; }
     }
     loop();
     window.__immGL = { renderer: renderer, uniforms: uniforms };
