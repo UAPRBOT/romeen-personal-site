@@ -151,7 +151,7 @@
     var hero = document.querySelector('.hero');
     var heroName = document.querySelector('.hero__name');
     if (heroName) {
-      heroName.setAttribute('aria-label', heroName.textContent.replace(/\s+/g, ' ').trim());
+      heroName.setAttribute('aria-label', [].map.call(heroName.querySelectorAll('.hero__l1, .hero__l2'), function (l) { return l.textContent.trim(); }).join(' '));
       var c = 0;
       [].forEach.call(heroName.querySelectorAll('.hero__l1, .hero__l2'), function (line) {
         var inner = document.createElement('span'); inner.className = 'mo-line';
