@@ -768,7 +768,7 @@ body{font-family:var(--sans);font-feature-settings:"ss01" 0;letter-spacing:-.003
 .ticker__i:nth-child(3n+2)::after{background:var(--gold)}
 
 /* elements the script adds */
-.mo-field,.mo-loadbar,.mo-cursor,.mo-wipe,.mo-spark,.mo-glow,.mo-caret,.mo-pulse{display:none}
+.mo-field,.mo-loadbar,.mo-wipe,.mo-spark,.mo-glow,.mo-caret,.mo-pulse{display:none}
 
 @media (prefers-reduced-motion: no-preference){
   /* hide-before-split guard for the hero: shows on its own after 1.4s if the script never runs */
@@ -860,10 +860,6 @@ body{font-family:var(--sans);font-feature-settings:"ss01" 0;letter-spacing:-.003
   html.mo.mo-leaving .mo-wipe{transform:scaleY(1)}
 
   /* ---------- desktop pointer extras ---------- */
-  html.mo-fine .mo-cursor{display:block;position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:250;pointer-events:none;border:1px solid rgb(242 193 78 / .55);border-radius:50%;opacity:0;transition:opacity .3s}
-  html.mo-fine .mo-cursor::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgb(232 96 44 / .16);transform:scale(.2);transition:transform .35s var(--eo)}
-  html.mo-fine .mo-cursor.on{opacity:1}
-  html.mo-fine .mo-cursor.hot::after{transform:scale(1.25)}
   html.mo-fine .mo-mag{display:inline-block;transition:transform .5s var(--eo)}
   html.mo-fine .mo-tilt{position:relative;overflow:hidden;isolation:isolate;transform-style:flat;transition:transform .6s var(--eo),border-color .25s var(--ease),background-color .25s var(--ease)}
   html.mo-fine .mo-tilt:hover{transition:transform .15s linear,border-color .25s var(--ease),background-color .25s var(--ease)}
@@ -979,8 +975,6 @@ html.mo #bio .mo-lit .mo-wi.on{opacity:1}
   html.mo-tl .tl__fill{box-shadow:0 0 10px rgba(197,173,130,.6),0 0 2px rgba(197,173,130,.9)}
   html.mo-tl .mo-spark{box-shadow:0 0 0 3px rgba(197,173,130,.3),0 0 18px 4px rgba(197,173,130,.6)}
   html.mo-tl .tl__dot::after{box-shadow:0 0 14px rgba(197,173,130,.7)}
-  html.mo-fine .mo-cursor{border-color:rgba(197,173,130,.6)}
-  html.mo-fine .mo-cursor::after{background:rgba(197,173,130,.16)}
   html.mo-fine .mo-glow{background:radial-gradient(circle,rgba(197,173,130,.20),rgba(197,173,130,.05) 45%,transparent 70%)}
   html.mo-fine #career .mo-glow{background:radial-gradient(circle,rgba(197,173,130,.22),transparent 65%)}
   html.mo .mo-loadbar{background:linear-gradient(90deg,transparent,#C5AD82 40%,#F4F2ED 60%,transparent)}

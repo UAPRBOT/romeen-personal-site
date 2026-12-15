@@ -433,25 +433,6 @@
 
     // ---------- desktop pointer extras ----------
     if (fine) {
-      // cursor ring
-      var ring = document.createElement('div'); ring.className = 'mo-cursor'; ring.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(ring);
-      var cx = -100, cy = -100, rx = -100, ry = -100, ringOn = false;
-      document.addEventListener('pointermove', function (ev) {
-        cx = ev.clientX; cy = ev.clientY;
-        if (!ringOn) { ringOn = true; rx = cx; ry = cy; ring.classList.add('on'); loop(); }
-        var hot = ev.target.closest && ev.target.closest('a, button');
-        ring.classList.toggle('hot', !!hot);
-      }, { passive: true });
-      document.addEventListener('pointerleave', function () { ring.classList.remove('on'); ringOn = false; });
-      document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('on'); ringOn = false; });
-      var loop = function () {
-        if (!ringOn) return;
-        rx += (cx - rx) * 0.2; ry += (cy - ry) * 0.2;
-        ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-        requestAnimationFrame(loop);
-      };
-
       // magnetic links
       [].forEach.call(document.querySelectorAll('.nav a.ext, .contact__h a, .hero__scroll, .more, .brand__mark'), function (el) {
         el.classList.add('mo-mag');
