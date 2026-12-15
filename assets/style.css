@@ -986,3 +986,6 @@ html.mo #bio .mo-lit .mo-wi.on{opacity:1}
 .hero__eyebrow::before{background:#C5AD82}
 .tl__dot::before{border-color:#C5AD82;background:#0C1015}
 .tl__fill{background:#C5AD82}
+
+/* Original article pages: section headings inside the article body */
+.post__h{font-family:var(--display);font-weight:600;font-variation-settings:"opsz" 96,"wght" 600;letter-spacing:-.02em;line-height:1.15;font-size:clamp(1.45rem,1.2rem + .9vw,2rem);margin:clamp(36px,4vw,56px) 0 16px;color:var(--ink)}

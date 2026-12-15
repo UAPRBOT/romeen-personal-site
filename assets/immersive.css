@@ -1,0 +1,87 @@
+/* Immersive preview layer for Romeen Khakzad's site (private preview, Dec 2026).
+   Loaded after style.css. Everything here only applies when html.imm is set (motion allowed).
+   Without JS, or with reduced motion, the page looks exactly like the current site. */
+
+/* ---------- intro cover: RK mark and a champagne line, no new text ---------- */
+html.imm-intro::before{content:"";position:fixed;inset:0;z-index:500;background:#0C1015;transition:transform .45s cubic-bezier(.76,0,.24,1)}
+html.imm-intro.imm-intro-end::before{transform:translateY(-101%)}
+html.imm-intro::after{content:"";position:fixed;left:50%;top:50%;width:min(320px,60vw);height:1px;z-index:502;background:rgba(244,242,237,.12);transform:translate(-50%,28px);transition:opacity .3s}
+html.imm-intro body::after{content:"RK";position:fixed;left:50%;top:50%;z-index:502;transform:translate(-50%,calc(-50% - 14px));font-family:var(--display,"Bricolage Grotesque",sans-serif);font-weight:700;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.04em;color:#F4F2ED;animation:immMark .7s cubic-bezier(.16,1,.3,1) both}
+html.imm-intro .imm-intro__bar{display:block}
+.imm-intro__bar{display:none;position:fixed;left:50%;top:50%;width:min(320px,60vw);height:1px;z-index:503;background:linear-gradient(90deg,#C5AD82,#F4F2ED);transform:translate(-50%,28px) scaleX(0);transform-origin:0 50%;animation:immBar .8s cubic-bezier(.65,0,.35,1) both}
+@keyframes immBar{0%{transform:translate(-50%,28px) scaleX(0)}100%{transform:translate(-50%,28px) scaleX(1)}}
+@keyframes immMark{from{opacity:0;letter-spacing:.2em;filter:blur(8px)}to{opacity:1;letter-spacing:-.04em;filter:blur(0)}}
+
+html.imm-intro.imm-intro-end::after,html.imm-intro.imm-intro-end body::after,html.imm-intro.imm-intro-end .imm-intro__bar{opacity:0!important;transition:opacity .22s}
+html:not(.imm-intro) body::after{content:none}
+html.imm-intro.imm-intro-end .imm-intro__bar{animation:none;transform:translate(-50%,28px) scaleX(1)}
+
+/* ---------- page transitions ---------- */
+/* fallback cover (browsers without cross document view transitions) */
+.imm-cover{position:fixed;inset:0;z-index:450;pointer-events:none;background:#0C1015;transform:translate3d(0,101%,0);visibility:hidden}
+.imm-cover__line{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#C5AD82 30%,#F4F2ED 50%,#C5AD82 70%,transparent);box-shadow:0 0 24px rgba(197,173,130,.55)}
+.imm-cover__mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display,"Bricolage Grotesque",sans-serif);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em;color:rgba(244,242,237,.9);opacity:0;transition:opacity .25s .2s}
+html.imm .imm-cover{visibility:visible}
+html.imm .imm-cover.is-in{transition:transform .52s cubic-bezier(.76,0,.24,1);transform:translate3d(0,0,0)}
+html.imm .imm-cover.is-in .imm-cover__mark{opacity:1}
+html.imm-arrive .imm-cover{transform:translate3d(0,0,0)}
+html.imm-arrive .imm-cover .imm-cover__mark{opacity:1}
+html.imm-arrive.imm-arrived .imm-cover{transition:transform .62s cubic-bezier(.76,0,.24,1);transform:translate3d(0,-101%,0)}
+html.imm-arrive.imm-arrived .imm-cover .imm-cover__mark{opacity:0;transition:opacity .2s}
+html.imm-arrive main{animation:immPageIn .9s .25s cubic-bezier(.16,1,.3,1) both}
+@keyframes immPageIn{from{opacity:0;translate:0 40px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+/* the old wipe from site.js is replaced by this layer */
+html.imm .mo-wipe{display:none!important}
+
+/* cross document view transitions: the old page lifts away upward with a soft blur, the new page rises in behind a champagne line */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:1s;z-index:1}
+::view-transition-old(root){animation:immVtOld 1s cubic-bezier(.76,0,.24,1) both;mix-blend-mode:normal;transform-origin:50% 0}
+::view-transition-new(root){animation:immVtNew 1s cubic-bezier(.76,0,.24,1) both;mix-blend-mode:normal;z-index:-1}
+@keyframes immVtOld{0%{transform:translateY(0) scale(1);clip-path:inset(0 0 0 0);filter:blur(0)}100%{transform:translateY(-14%) scale(.96);clip-path:inset(0 0 100% 0);filter:blur(6px)}}
+@keyframes immVtNew{0%{transform:translateY(8%);filter:blur(10px);opacity:.2}100%{transform:translateY(0);filter:blur(0);opacity:1}}
+::view-transition-group(imm-morph){animation-duration:1s;animation-timing-function:cubic-bezier(.76,0,.24,1);z-index:5;overflow:clip}
+::view-transition-old(imm-morph),::view-transition-new(imm-morph){mix-blend-mode:normal;height:100%;width:100%;object-fit:cover}
+::view-transition-old(imm-morph){animation:immMorphOut 1s cubic-bezier(.76,0,.24,1) both}
+::view-transition-new(imm-morph){animation:immMorphIn 1s cubic-bezier(.76,0,.24,1) both}
+@keyframes immMorphOut{0%{opacity:1}45%{opacity:0}100%{opacity:0}}
+@keyframes immMorphIn{0%{opacity:0}55%{opacity:0}100%{opacity:1}}
+::view-transition-group(imm-line){z-index:9;animation-duration:1s}
+.imm-vt-line{position:fixed;left:0;right:0;bottom:0;top:auto;height:2px;z-index:460;pointer-events:none;background:linear-gradient(90deg,transparent,#C5AD82 30%,#F4F2ED 50%,#C5AD82 70%,transparent);box-shadow:0 0 24px rgba(197,173,130,.55);opacity:0;view-transition-name:imm-line}
+html.imm-vt-leaving .imm-vt-line{opacity:1;bottom:auto;top:0}
+
+/* ---------- WebGL hero ---------- */
+.imm-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.imm-gl.is-on{opacity:1}
+html.imm-webgl .mo-field{display:none!important}
+
+/* ---------- scroll reveals: blur clears as blocks land ---------- */
+@media (prefers-reduced-motion: no-preference){
+  html.imm.mo .mo-r{transition:opacity .9s var(--eo),transform 1.1s var(--eo),filter 1s var(--eo),clip-path 1.1s var(--eo);transition-delay:var(--d,0s)}
+  html.imm.mo .mo-r.mo-hide{filter:blur(10px)}
+  html.imm.mo .mo-r.is-in{filter:blur(0)}
+  html.imm.mo .ch.mo-r.mo-hide{clip-path:inset(12% 0 0 0 round 18px)}
+  html.imm.mo .ch.mo-r.is-in{clip-path:inset(0 0 0 0 round 18px)}
+  html.imm.mo .mc.mo-r.mo-hide{clip-path:inset(0 0 22% 0 round 14px)}
+  html.imm.mo .mc.mo-r.is-in{clip-path:inset(0 0 0 0 round 14px)}
+  html.imm.mo .mo-words .mo-wi{transition:transform 1s var(--eo),filter .9s var(--eo),opacity .9s var(--eo);transition-delay:calc(var(--i) * 38ms + var(--d,0s))}
+  html.imm.mo .mo-words.mo-hide .mo-wi{filter:blur(12px);opacity:0}
+  html.imm.mo .mo-words.is-in .mo-wi{filter:blur(0);opacity:1}
+  /* hero name letters: blur clears as each letter rises */
+  html.imm.mo-split .hero__name .mo-c{animation-name:immChar}
+  @keyframes immChar{from{transform:translateY(108%);filter:blur(14px);opacity:0}60%{opacity:1}to{transform:translateY(0);filter:blur(0);opacity:1}}
+}
+
+/* ---------- pinned career timeline (wide screens) ---------- */
+@media (min-width:981px) and (prefers-reduced-motion: no-preference){
+  html.imm-pin #timeline{padding-top:0}
+  html.imm-pin .imm-pin__track{position:relative}
+  html.imm-pin .imm-pin__stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:clip}
+  html.imm-pin .imm-pin__stage > .wrap{width:100%}
+  html.imm-pin #timeline .tl__row{transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1),filter .6s ease}
+  html.imm-pin #timeline .tl__row.imm-ahead{opacity:.42;transform:translate3d(0,10px,0)}
+  html.imm-pin #timeline .tl__row.imm-past{opacity:.62}
+  html.imm-pin .imm-pin__stage{padding-top:var(--header-h,64px);box-sizing:border-box}
+  html.imm-pin #timeline .tl__row.imm-now .tl__org a{color:#C5AD82}
+  html.imm-pin .imm-pin__count{position:absolute;right:var(--m);bottom:clamp(18px,4vh,40px);font-family:var(--mono,"Geist Mono",monospace);font-size:.8rem;letter-spacing:.14em;color:#A0A8B5}
+}
