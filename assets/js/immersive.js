@@ -167,10 +167,8 @@
   var lowPower = (function () {
     var dm = navigator.deviceMemory || 8, hc = navigator.hardwareConcurrency || 8;
     var save = navigator.connection && navigator.connection.saveData;
-    var coarse = mq('(pointer: coarse)');
+    // phones run the chrome too: iPhones always report 4 cores, so only data saver and very weak devices fall back
     if (save) return true;
-    if (dm <= 4 && coarse) return true;
-    if (hc <= 4 && coarse) return true;
     if (dm <= 2 || hc <= 2) return true;
     return false;
   })();
@@ -201,7 +199,7 @@
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
     // full device pixel ratio (cap 2) so the chrome edges stay crisp; phones cap at 1.5 to save battery
-    var dprCap = mobile ? 1.5 : 2;
+    var dprCap = window.innerWidth < 600 ? 1.25 : (mobile ? 1.5 : 2);
     var dprFloor = mobile ? 0.85 : 1;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
 
