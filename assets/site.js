@@ -262,7 +262,7 @@
       if (h.closest('.hero')) return; addReveal(h, 'words');
     });
     // blocks
-    [].forEach.call(main.querySelectorAll('.rv, .ch, .mc, .mgroup, .facts > div, .stats li, .story__facts > div, .roles li, .chips, .pn a, .lead, .post p, .post__h'), function (el) {
+    [].forEach.call(main.querySelectorAll('.rv, .ch, .mc, .mgroup, .glance__i, .facts > div, .stats li, .story__facts > div, .roles li, .chips, .pn a, .lead, .post p, .post__h'), function (el) {
       if (el.closest('.hero') || el.__mo_r || el.classList.contains('mo-words')) return;
       if (el.matches('.h2, .h1, .contact__h')) return;
       if (el.querySelector('.ch, .mc, .tl__row, .stats li, .facts > div') && !el.matches('.ch, .mc')) return; // containers: animate children
@@ -279,6 +279,7 @@
       if (el.matches('.tl__row')) { [].forEach.call(el.querySelectorAll('.tl__y'), function (y) { decode(y, { digits: true, dur: 800 }); }); }
       if (el.matches('.facts > div')) { var dt = el.querySelector('dt'); if (dt) decode(dt, { dur: 600 }); var dd = el.querySelector('dd'); if (dd && /\d/.test(dd.textContent)) countUp(dd); }
       if (el.matches('.stats li')) { var v = el.querySelector('.stats__v'); if (v) countUp(v); }
+      if (el.matches('.glance__i')) { var gv = el.querySelector('.glance__v'); if (gv) countUp(gv); }
       if (el.matches('.mc')) { var tg = el.querySelector('.tag'); if (tg) decode(tg, { dur: 600 }); }
     };
     var checkReveals = function () {
@@ -434,7 +435,7 @@
     // ---------- desktop pointer extras ----------
     if (fine) {
       // magnetic links
-      [].forEach.call(document.querySelectorAll('.nav a.ext, .contact__h a, .hero__scroll, .more, .brand__mark'), function (el) {
+      [].forEach.call(document.querySelectorAll('.nav a.ext, .contact__h a, .contact__btn, .hero__scroll, .more, .brand__mark'), function (el) {
         el.classList.add('mo-mag');
         el.addEventListener('pointermove', function (ev) {
           var r = el.getBoundingClientRect();
