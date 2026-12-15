@@ -164,18 +164,11 @@
   // ---------------------------------------------------------------- WebGL hero
   var hero = document.querySelector('.hero');
   if (!hero) return;
-  var lowPower = (function () {
-    var dm = navigator.deviceMemory || 8, hc = navigator.hardwareConcurrency || 8;
-    var save = navigator.connection && navigator.connection.saveData;
-    // phones run the chrome too: iPhones always report 4 cores, so only data saver and very weak devices fall back
-    if (save) return true;
-    if (dm <= 2 || hc <= 2) return true;
-    return false;
-  })();
+  // the chrome runs on every phone, tablet and computer; weak devices lower resolution through the adaptive throttle instead
   var hasGL = (function () {
     try { var c = document.createElement('canvas'); var g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return false; var l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch (e) { return false; }
   })();
-  if (lowPower || !hasGL || /[?&]imm=nogl/.test(location.search)) { root.classList.add('imm-fallback-hero'); return; }
+  if (!hasGL || /[?&]imm=nogl/.test(location.search)) { root.classList.add('imm-fallback-hero'); return; }
 
   // let the intro and the hero text land before compiling shaders, so the intro never stalls
   var begin = function () {
