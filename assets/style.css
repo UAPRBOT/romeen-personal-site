@@ -1064,3 +1064,5 @@ html.mo #bio .mo-lit .mo-wi.on{opacity:1}
 .dash__card .mc__meta{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .dash__cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:var(--accent-text)}
 @media (max-width:899px){.dash__grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Dashboards section: RN dashboard card added next to the auto technician card */
