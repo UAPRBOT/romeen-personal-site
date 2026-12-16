@@ -1053,3 +1053,14 @@ html.mo #bio .mo-lit .mo-wi.on{opacity:1}
 
 /* desktop magnetic links become inline-block; keep the Connect flex layout */
 .nav a.ext.mo-mag,html.mo-fine .nav a.ext.mo-mag{display:inline-flex}
+
+/* Dashboards section (local preview, DDB-20): auto technician dashboard card, same card style as Insights */
+#dashboards{background:#F4F2ED;--bg:#F4F2ED;--bg-rgb:244 242 237;--ink:#0C1015;--ink-2:#2B323C;--muted:#4F5866;--faint:#6A7380;--line:rgba(12,16,21,.12);--line-2:rgba(12,16,21,.24);--hair:rgba(12,16,21,.10);--hair-2:rgba(12,16,21,.22);--gold:#7A6642;--accent-text:#7A6642;--accent:#9C8659;--panel:#FFFFFF;--panel-2:#FBFAF7;color:#0C1015;padding-bottom:clamp(88px,12vw,180px)}
+#dashboards .h2{color:#0C1015}
+#dashboards .muted{color:#4F5866}
+.dash__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dash__card .mc__thumb{aspect-ratio:16/10;background:#071828}
+.dash__card .mc__thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.dash__card .mc__meta{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.dash__cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:var(--accent-text)}
+@media (max-width:899px){.dash__grid{grid-template-columns:minmax(0,1fr)}}
