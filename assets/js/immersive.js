@@ -111,36 +111,32 @@
   window.addEventListener('pagereveal', function () { root.classList.add('imm-vt-arriving'); setTimeout(function () { root.classList.remove('imm-vt-arriving'); }, 1000); });
 
   // ---------------------------------------------------------------- scroll pinned career timeline
-  var pinSetup = function () {
+  // Built on wide screens with a mouse, torn down cleanly below 981px, and rebuilt when the window grows again.
+  var pinWanted = function () { return window.innerWidth >= 981 && mq('(pointer: fine)'); };
+  var pin = null;
+  var pinBuild = function () {
     var sec = document.getElementById('timeline');
-    if (!sec || window.innerWidth < 981 || !mq('(pointer: fine)')) return;
+    if (!sec || pin) return;
     var wrap = sec.querySelector(':scope > .wrap');
-    if (!wrap || sec.querySelector('.imm-pin__track')) return;
+    if (!wrap) return;
     var track = document.createElement('div'); track.className = 'imm-pin__track';
     var stage = document.createElement('div'); stage.className = 'imm-pin__stage';
     sec.insertBefore(track, wrap); stage.appendChild(wrap); track.appendChild(stage);
     var rows = [].slice.call(sec.querySelectorAll('.tl__row'));
     var count = document.createElement('div'); count.className = 'imm-pin__count'; count.setAttribute('aria-hidden', 'true');
     stage.appendChild(count);
-    var range = 0, shift = 0;
+    var range = 0, shift = 0, last = -1, tick = false;
     stage.style.alignItems = 'flex-start';
     var setLen = function () {
-      stage.style.height = '';
       wrap.style.transform = '';
       var content = wrap.offsetHeight + 40;
       var vh = window.innerHeight;
-      // scale the whole timeline block down if it is taller than the screen, so every row fits while pinned
-      var k = 1;
-      wrap.style.transformOrigin = '50% 50%';
+      // if the timeline block is taller than the screen, it slides up while pinned so every row is seen
       shift = Math.max(0, content - (vh - 96));
       range = Math.round(vh * rows.length * 0.38);
       track.style.height = (vh + range) + 'px';
-      wrap.__k = k;
+      last = -1;
     };
-    setLen();
-    root.classList.add('imm-pin');
-    rows.forEach(function (r) { r.classList.remove('mo-hide'); r.classList.add('is-in'); });
-    var last = -1;
     var upd = function () {
       var r = track.getBoundingClientRect();
       var p = range > 0 ? clamp(-r.top / range, 0, 1) : 1;
@@ -152,14 +148,68 @@
         last = idx;
       }
     };
-    var tick = false;
-    var req = function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; upd(); }); } };
+    var req = function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; if (pin) upd(); }); } };
+    root.classList.add('imm-pin');
+    setLen();
+    rows.forEach(function (r) { r.classList.remove('mo-hide'); r.classList.add('is-in'); });
     window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', function () { setLen(); req(); });
     upd();
-    // anchor links to #timeline should land at the start of the pinned track
+    pin = {
+      refresh: function () { setLen(); upd(); },
+      destroy: function () {
+        window.removeEventListener('scroll', req);
+        sec.insertBefore(wrap, track);
+        if (track.parentNode) track.parentNode.removeChild(track);
+        wrap.style.transform = ''; wrap.style.transformOrigin = '';
+        rows.forEach(function (row) { row.classList.remove('imm-ahead', 'imm-past', 'imm-now'); });
+        root.classList.remove('imm-pin');
+      }
+    };
   };
-  try { pinSetup(); } catch (e) { root.classList.remove('imm-pin'); }
+  var jumpTo = function (y) {
+    y = Math.max(0, Math.round(y));
+    var l = window.__moLenis;
+    if (l && l.scrollTo) { try { if (l.resize) l.resize(); l.scrollTo(y, { immediate: true, force: true }); return; } catch (e) {} }
+    window.scrollTo(0, y);
+  };
+  // keep the reader at the same spot when the timeline changes height above them
+  var keepPlace = function (fn) {
+    var sec = document.getElementById('timeline');
+    var before = sec ? sec.getBoundingClientRect() : null;
+    fn();
+    if (!before) return;
+    var after = sec.getBoundingClientRect();
+    if (before.bottom <= 0) jumpTo((window.scrollY || 0) + after.height - before.height);
+    else if (before.top < 0) {
+      // reader is inside the timeline: keep the same fraction of the way through it
+      var frac = clamp(-before.top / Math.max(1, before.height), 0, 1);
+      var target = (window.scrollY || 0) + after.top + frac * after.height;
+      jumpTo(target);
+    }
+  };
+  var pinSync = function () {
+    try {
+      var want = pinWanted();
+      if (want && !pin) keepPlace(pinBuild);
+      else if (!want && pin) keepPlace(function () { pin.destroy(); pin = null; });
+      else if (pin) keepPlace(function () { pin.refresh(); });
+    } catch (e) { if (pin) { try { pin.destroy(); } catch (x) {} pin = null; } root.classList.remove('imm-pin'); }
+    if (window.__moLenis && window.__moLenis.resize) { try { window.__moLenis.resize(); } catch (e) {} }
+    window.dispatchEvent(new Event('imm:layout'));
+  };
+  try { if (pinWanted()) pinBuild(); } catch (e) { pin = null; root.classList.remove('imm-pin'); }
+  var pinRs, pinW = window.innerWidth, pinH = window.innerHeight;
+  window.addEventListener('resize', function () {
+    // live height change while pinned: re-measure right away so the pin never jumps, then settle
+    if (pin && window.innerWidth >= 981) pin.refresh();
+    clearTimeout(pinRs);
+    pinRs = setTimeout(function () {
+      if (window.innerWidth === pinW && window.innerHeight === pinH && (!!pin === pinWanted())) { if (pin) pin.refresh(); return; }
+      pinW = window.innerWidth; pinH = window.innerHeight; pinSync();
+    }, 160);
+  });
+  window.addEventListener('load', function () { if (pin) pin.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (pin) pin.refresh(); });
 
   // ---------------------------------------------------------------- WebGL hero
   var hero = document.querySelector('.hero');
@@ -320,8 +370,13 @@
     scene.add(quad);
 
     var W = 0, H = 0;
+    var quality = 1; // lowered by the adaptive throttle on slow devices
+    var capFor = function () { var w = window.innerWidth; return w < 600 ? 1.25 : (w < 900 ? 1.5 : 2); };
     var layout = function () {
       var r = hero.getBoundingClientRect(); W = r.width; H = r.height;
+      // pixel ratio follows the current window size: 1.25 under 600px, 1.5 under 900px, 2 on desktop
+      dprCap = capFor(); dprFloor = window.innerWidth < 900 ? 0.85 : 1;
+      renderer.setPixelRatio(Math.max(Math.min(dprFloor, window.devicePixelRatio || 1), Math.min(window.devicePixelRatio || 1, dprCap) * quality));
       renderer.setSize(W, H, false);
       var dpr = renderer.getPixelRatio();
       uniforms.uRes.value.set(W * dpr, H * dpr);
@@ -344,6 +399,8 @@
     layout();
     var rs; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(layout, 150); });
     window.addEventListener('load', layout);
+    window.addEventListener('imm:layout', layout);
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { clearTimeout(rs); rs = setTimeout(layout, 60); }); ro.observe(hero); }
 
     var fine = mq('(pointer: fine)') && mq('(hover: hover)');
     var tx = 0, ty = 0, on = 0, tOn = 0;
@@ -366,6 +423,8 @@
       if (!visible || document.hidden) { running = false; return; }
       requestAnimationFrame(draw);
       var dt = now - lastT; lastT = now;
+      // follow the hero size on the very next frame while the window is being dragged, so the chrome never stretches
+      if (Math.abs(canvas.clientWidth - W) > 1 || Math.abs(canvas.clientHeight - H) > 1) layout();
       var el = now - start;
       uniforms.uTime.value = el / 1000;
       uniforms.uIntro.value += (clamp((el - introStart) / 1200, 0, 1) - uniforms.uIntro.value) * 0.08;
@@ -379,7 +438,7 @@
       // adaptive quality: if frames are slow, drop pixel ratio once
       frames++;
       if (frames > 30 && dt > 34) slow++;
-      if (slow > 40 && renderer.getPixelRatio() > dprFloor) { renderer.setPixelRatio(Math.max(dprFloor, renderer.getPixelRatio() * 0.75)); layout(); slow = 0; }
+      if (slow > 40 && renderer.getPixelRatio() > dprFloor) { quality = Math.max(0.3, quality * 0.75); layout(); slow = 0; }
     }
     loop();
     window.__immGL = { renderer: renderer, uniforms: uniforms };

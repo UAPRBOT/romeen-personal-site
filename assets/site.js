@@ -234,6 +234,7 @@
           hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
         }
         var rs; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(size, 200); });
+        window.addEventListener('imm:layout', size);
       }
     }
 
@@ -415,6 +416,7 @@
     if (fine && window.Lenis) {
       try {
         var lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
+        window.__moLenis = lenis;
         var lr = function (t) { lenis.raf(t); requestAnimationFrame(lr); };
         requestAnimationFrame(lr);
         lenis.on('scroll', request);
