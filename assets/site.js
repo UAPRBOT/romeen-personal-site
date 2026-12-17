@@ -437,7 +437,7 @@
     // ---------- desktop pointer extras ----------
     if (fine) {
       // magnetic links
-      [].forEach.call(document.querySelectorAll('.nav a.ext, .contact__h a, .contact__btn, .hero__scroll, .more, .brand__mark'), function (el) {
+      [].forEach.call(document.querySelectorAll('.nav a.ext, .contact__h a, .contact__btn, .hero__scroll, .more'), function (el) {
         el.classList.add('mo-mag');
         el.addEventListener('pointermove', function (ev) {
           var r = el.getBoundingClientRect();

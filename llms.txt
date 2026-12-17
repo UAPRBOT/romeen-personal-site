@@ -4,6 +4,7 @@
 
 Official site: https://romeenkhakzad.com/
 LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349
+X: https://x.com/rombomann
 
 ## Machine Readable Profile Files
 
@@ -26,6 +27,18 @@ LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349
 
 - [Auto Technician Workforce Analytics Dashboard](https://uaprbot.github.io/auto-tech-dashboard/): Cost per hire, workforce supply and demand, channel reach, and cost per application for auto technicians across US states and metro areas, 2013 to 2026.
 - [RN Workforce Analytics Dashboard](https://uaprbot.github.io/rn-dashboard/): Cost per hire, workforce supply and demand, channel reach, and cost per application for registered nurses across US states and metro areas, 2013 to 2026.
+
+## Hiring Cost Calculator
+
+The home page includes a hiring cost calculator. The starting numbers are editable examples for open roles, days to fill, days saved per hire, the daily cost of a vacant role, cost per hire, and a target reduction. Visitors can replace every figure with their own. The defaults are not benchmarks or client results.
+
+## Questions
+
+The home page includes a questions section on Romeen's current role, 15+ years in enterprise B2B SaaS sales leadership, healthcare and talent acquisition experience, how he thinks about outcomes and seats, how he uses AI in sales and analytics, the live tools, and how to connect.
+
+## Weekly Video Series
+
+Short videos on AI agents, hiring, and enterprise sales, starting January 2027: https://romeenkhakzad.com/videos/
 
 ## Insights
 
