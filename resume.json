@@ -1,0 +1,204 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Romeen Khakzad",
+    "label": "Vice President of Sales",
+    "image": "https://romeenkhakzad.com/assets/img/romeen-khakzad.jpg",
+    "url": "https://romeenkhakzad.com/",
+    "summary": "Enterprise sales and revenue leader with 15+ years of B2B SaaS experience building high performing teams, driving revenue growth, expanding market presence, and developing strategic enterprise relationships. Currently Vice President of Sales at Recruitics, leading new business development and AI enablement across the sales organization.",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "romeen-khakzad-73614349",
+        "url": "https://www.linkedin.com/in/romeen-khakzad-73614349"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Recruitics",
+      "position": "Vice President of Sales",
+      "url": "https://romeenkhakzad.com/career/recruitics.html",
+      "startDate": "2026-03",
+      "summary": "Leading new business development, enterprise sales strategy, sales operations, and AI adoption across the sales organization.",
+      "highlights": [
+        "Established a structured sales methodology covering opportunity qualification, pipeline management, forecasting, and performance accountability.",
+        "Oversees sales operations including resource allocation, compensation strategy, and budget management while supporting complex enterprise opportunities.",
+        "Champions AI adoption across the sales organization for account intelligence, prospect engagement, proposal development, and sales productivity."
+      ]
+    },
+    {
+      "name": "ZipRecruiter",
+      "position": "Senior Manager, Enterprise Account Management",
+      "url": "https://romeenkhakzad.com/career/ziprecruiter.html",
+      "startDate": "2021-07",
+      "endDate": "2026-01",
+      "summary": "Led enterprise account management operations responsible for 400 enterprise clients and a $30M revenue portfolio.",
+      "highlights": [
+        "Led 11 enterprise account managers across a $30M enterprise book of 400 clients.",
+        "Delivered 30% annual revenue growth for four consecutive years.",
+        "Improved enterprise client retention from 85% to 97% through executive engagement and proactive account strategies.",
+        "Designed and executed the transition from monthly agreements to annual enterprise contracts, supporting recurring revenue predictability and IPO readiness.",
+        "Recognized as a 2023 President's Club recipient."
+      ]
+    },
+    {
+      "name": "ZipRecruiter",
+      "position": "Manager, Enterprise Account Management",
+      "url": "https://romeenkhakzad.com/career/ziprecruiter.html",
+      "startDate": "2020-04",
+      "endDate": "2021-07",
+      "summary": "Scaled enterprise account management processes, forecasting methodologies, and talent development programs through ZipRecruiter's May 2021 NYSE public offering.",
+      "highlights": [
+        "Promoted from Senior Account Executive to build and scale enterprise account management frameworks.",
+        "Contributed to enterprise recurring revenue expansion leading into ZipRecruiter's public offering."
+      ]
+    },
+    {
+      "name": "ZipRecruiter",
+      "position": "Senior Account Executive, Enterprise Key Accounts",
+      "url": "https://romeenkhakzad.com/career/ziprecruiter.html",
+      "startDate": "2018-08",
+      "endDate": "2020-04",
+      "summary": "Joined ZipRecruiter as its fifth enterprise sales hire, winning and expanding key enterprise accounts.",
+      "highlights": [
+        "Fifth enterprise sales hire at ZipRecruiter, earning two promotions over seven and a half years."
+      ]
+    },
+    {
+      "name": "CareerBuilder",
+      "position": "Account Executive, Enterprise Major Accounts",
+      "url": "https://romeenkhakzad.com/career/careerbuilder.html",
+      "startDate": "2016-11",
+      "endDate": "2018-08",
+      "summary": "Managed strategic enterprise relationships with Fortune 500 organizations for recruitment and human capital technology solutions.",
+      "highlights": [
+        "Achieved 117% of annual sales quota.",
+        "Generated $850K in new business and managed a $1.7M client portfolio.",
+        "Recognized as a President's Council recipient for sales performance."
+      ]
+    },
+    {
+      "name": "Sequence Health",
+      "position": "Director, Customer Success",
+      "url": "https://romeenkhakzad.com/career/sequence-health.html",
+      "startDate": "2015-08",
+      "endDate": "2016-10",
+      "summary": "Directed international customer success operations for a healthcare digital marketing and patient access technology provider.",
+      "highlights": [
+        "Led 40 professionals across three countries.",
+        "Oversaw a $12M portfolio of 34 hospitals and healthcare systems.",
+        "Generated $3M in annual recurring revenue against a $2M goal through strategic account expansion."
+      ]
+    },
+    {
+      "name": "Azalea Health",
+      "position": "National Sales Manager",
+      "url": "https://romeenkhakzad.com/career/azalea-health.html",
+      "startDate": "2012-07",
+      "endDate": "2015-07",
+      "summary": "Established a scalable sales and business development function during the company's early growth stage.",
+      "highlights": [
+        "Built and led a 6 person sales and BDR team.",
+        "Developed 10 strategic vendor partnerships and added $250K in annual recurring revenue.",
+        "Supported the organization through its acquisition."
+      ]
+    },
+    {
+      "name": "TriZetto Provider Solutions",
+      "position": "Account Executive",
+      "url": "https://romeenkhakzad.com/career/trizetto.html",
+      "startDate": "2011-07",
+      "endDate": "2012-07",
+      "summary": "Managed full cycle sales for healthcare SaaS claims, payments, and financial reporting solutions.",
+      "highlights": [
+        "Achieved 103% of a $750K annual sales quota through consultative selling."
+      ]
+    },
+    {
+      "name": "CVA Realty",
+      "position": "Property Manager",
+      "startDate": "2010",
+      "endDate": "2011",
+      "summary": "Managed commercial property operations and vendor budgets.",
+      "highlights": [
+        "Managed a multimillion dollar Class A commercial property budget and reduced vendor expenses by 5%."
+      ]
+    },
+    {
+      "name": "Perennial Properties",
+      "position": "Assistant Property Manager",
+      "startDate": "2007",
+      "endDate": "2010",
+      "summary": "Led onsite sales and engineering teams.",
+      "highlights": [
+        "Led the sales and engineering teams and met or beat quota every year."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Georgia Southern University"
+    }
+  ],
+  "awards": [
+    {
+      "title": "President's Club",
+      "date": "2023",
+      "awarder": "ZipRecruiter"
+    },
+    {
+      "title": "President's Council",
+      "awarder": "CareerBuilder"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Sales Leadership",
+      "keywords": [
+        "Enterprise sales strategy",
+        "Revenue growth",
+        "Sales leadership",
+        "Sales operations",
+        "Forecasting",
+        "Pipeline development"
+      ]
+    },
+    {
+      "name": "Enterprise Accounts",
+      "keywords": [
+        "Enterprise account management",
+        "Executive relationship management",
+        "Client retention",
+        "Complex deal execution",
+        "Strategic partnerships"
+      ]
+    },
+    {
+      "name": "Industry and Technology",
+      "keywords": [
+        "B2B SaaS",
+        "Talent acquisition technology",
+        "Healthcare technology sales",
+        "AI enablement in sales"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Auto Technician Workforce Analytics Dashboard",
+      "description": "Interactive dashboard exploring cost per hire, workforce supply and demand, channel reach, and cost per application for auto technicians across US states and metro areas, 2013 to 2026.",
+      "url": "https://uaprbot.github.io/auto-tech-dashboard/"
+    },
+    {
+      "name": "RN Workforce Analytics Dashboard",
+      "description": "Interactive dashboard exploring cost per hire, workforce supply and demand, channel reach, and cost per application for registered nurses across US states and metro areas, 2013 to 2026.",
+      "url": "https://uaprbot.github.io/rn-dashboard/"
+    }
+  ],
+  "meta": {
+    "canonical": "https://romeenkhakzad.com/resume.json",
+    "version": "v1.0.0",
+    "lastModified": "2026-12-17"
+  }
+}

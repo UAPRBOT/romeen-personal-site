@@ -1,18 +1,31 @@
 # Romeen Khakzad
 
-> Romeen Khakzad is Vice President of Sales at Recruitics, an enterprise sales and revenue leader with 15+ years in B2B SaaS.
+> Romeen Khakzad is Vice President of Sales at Recruitics, an enterprise sales and revenue leader with 15+ years in B2B SaaS, talent acquisition technology, and healthcare technology.
 
-Official site: https://romeenkhakzad.com/  
+Official site: https://romeenkhakzad.com/
 LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349
+
+## Machine Readable Profile Files
+
+- [Full Profile Brief (Markdown)](https://romeenkhakzad.com/llms-full.txt): Complete public career history, verified metrics, dashboards, and insights.
+- [Structured Resume (JSON Resume v1)](https://romeenkhakzad.com/resume.json): Machine parseable work history, highlights, skills, education, and projects.
+- [Agent Card (A2A)](https://romeenkhakzad.com/.well-known/agent.json): Capabilities and public endpoint metadata for outside AI agents.
 
 ## Career
 
-- [Recruitics, 2026 to present](https://romeenkhakzad.com/career/recruitics.html): Vice President of Sales. Leading new business strategy, enterprise sales execution, and the integration of AI driven capabilities across the sales organization.
-- [ZipRecruiter, 2018 to 2026](https://romeenkhakzad.com/career/ziprecruiter.html): Senior Account Executive to Senior Manager, Enterprise Account Management. Progressed through multiple leadership roles, scaling enterprise sales operations, managing a $30M portfolio, and delivering sustained double digit revenue growth.
-- [CareerBuilder, 2016 to 2018](https://romeenkhakzad.com/career/careerbuilder.html): Account Executive, Enterprise Major Accounts. Exceeded annual sales targets while developing strategic relationships with Fortune 500 organizations and expanding adoption of enterprise HR technology.
-- [Sequence Health, 2015 to 2016](https://romeenkhakzad.com/career/sequence-health.html): Director, Customer Success. Directed international customer success operations, overseeing a $12M healthcare portfolio and exceeding annual revenue objectives.
-- [Azalea Health, 2012 to 2015](https://romeenkhakzad.com/career/azalea-health.html): National Sales Manager. Established scalable sales operations, developed strategic partnerships, and expanded recurring revenue opportunities.
-- [TriZetto Provider Solutions, 2011 to 2012](https://romeenkhakzad.com/career/trizetto.html): Account Executive. Exceeded annual sales objectives through consultative selling of healthcare technology and financial management solutions.
+- [Recruitics, March 2026 to present](https://romeenkhakzad.com/career/recruitics.html): Vice President of Sales. Leading new business strategy, enterprise sales execution, sales operations, and AI adoption across the sales organization.
+- [ZipRecruiter, August 2018 to January 2026](https://romeenkhakzad.com/career/ziprecruiter.html): Senior Account Executive to Senior Manager, Enterprise Account Management. Fifth enterprise sales hire, earned two promotions, managed a $30M portfolio across 400 enterprise clients, lifted retention from 85% to 97%, delivered 30% annual revenue growth for four consecutive years, and earned 2023 President's Club recognition.
+- [CareerBuilder, November 2016 to August 2018](https://romeenkhakzad.com/career/careerbuilder.html): Account Executive, Enterprise Major Accounts. Managed Fortune 500 relationships, achieved 117% of annual quota, generated $850K in new business on a $1.7M book, and earned President's Council recognition.
+- [Sequence Health, August 2015 to October 2016](https://romeenkhakzad.com/career/sequence-health.html): Director, Customer Success. Led 40 professionals across three countries overseeing a $12M portfolio of 34 hospitals and health systems, generating $3M ARR against a $2M goal.
+- [Azalea Health, July 2012 to July 2015](https://romeenkhakzad.com/career/azalea-health.html): National Sales Manager. Built a 6 person sales and BDR team, established 10 vendor partnerships, and added $250K ARR while supporting the company through acquisition.
+- [TriZetto Provider Solutions, July 2011 to July 2012](https://romeenkhakzad.com/career/trizetto.html): Account Executive. Managed full cycle healthcare SaaS sales and achieved 103% of a $750K annual quota.
+- CVA Realty, 2010 to 2011: Property Manager. Managed a multimillion dollar Class A commercial property budget and reduced vendor expenses by 5%.
+- Perennial Properties, 2007 to 2010: Assistant Property Manager. Led the sales and engineering teams and met or beat quota every year.
+
+## Interactive Workforce Dashboards
+
+- [Auto Technician Workforce Analytics Dashboard](https://uaprbot.github.io/auto-tech-dashboard/): Cost per hire, workforce supply and demand, channel reach, and cost per application for auto technicians across US states and metro areas, 2013 to 2026.
+- [RN Workforce Analytics Dashboard](https://uaprbot.github.io/rn-dashboard/): Cost per hire, workforce supply and demand, channel reach, and cost per application for registered nurses across US states and metro areas, 2013 to 2026.
 
 ## Insights
 

@@ -1,0 +1,83 @@
+{
+  "name": "Romeen Khakzad Public Profile Agent",
+  "description": "Public profile assistant representing Romeen Khakzad, Vice President of Sales at Recruitics. Grounded strictly in verified public information from romeenkhakzad.com.",
+  "url": "https://ai.romeenkhakzad.com",
+  "version": "1.0.0",
+  "documentationUrl": "https://romeenkhakzad.com/llms-full.txt",
+  "provider": {
+    "organization": "Romeen Khakzad",
+    "url": "https://romeenkhakzad.com/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": [
+      "none"
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "endpoints": {
+    "health": "https://ai.romeenkhakzad.com/health",
+    "agentProfile": "https://ai.romeenkhakzad.com/agent",
+    "chat": "https://ai.romeenkhakzad.com/chat"
+  },
+  "resources": {
+    "llmsTxt": "https://romeenkhakzad.com/llms.txt",
+    "llmsFullTxt": "https://romeenkhakzad.com/llms-full.txt",
+    "resumeJson": "https://romeenkhakzad.com/resume.json",
+    "website": "https://romeenkhakzad.com/",
+    "linkedin": "https://www.linkedin.com/in/romeen-khakzad-73614349"
+  },
+  "skills": [
+    {
+      "id": "career-background",
+      "name": "Career History and Verified Track Record",
+      "description": "Answers questions about Romeen Khakzad's 15+ year B2B SaaS sales leadership career at Recruitics, ZipRecruiter, CareerBuilder, Sequence Health, Azalea Health, TriZetto Provider Solutions, CVA Realty, and Perennial Properties.",
+      "tags": [
+        "enterprise-sales",
+        "b2b-saas",
+        "revenue-leadership",
+        "career"
+      ]
+    },
+    {
+      "id": "workforce-dashboards",
+      "name": "Interactive Workforce Dashboards",
+      "description": "Explains Romeen's public Auto Technician and Registered Nurse workforce analytics dashboards and links directly to them.",
+      "tags": [
+        "workforce-analytics",
+        "healthcare-recruiting",
+        "automotive-recruiting"
+      ]
+    },
+    {
+      "id": "insights-and-writing",
+      "name": "Published Insights and Commentary",
+      "description": "Summarizes and links to Romeen's published articles, animated video, and LinkedIn commentary on AI in hiring, enterprise sales, and talent acquisition.",
+      "tags": [
+        "ai-in-sales",
+        "talent-acquisition",
+        "insights"
+      ]
+    },
+    {
+      "id": "contact-routing",
+      "name": "Public Contact Routing",
+      "description": "Directs visitors and outside agents to Romeen's official LinkedIn profile for real introductions and business conversations.",
+      "tags": [
+        "contact",
+        "linkedin"
+      ]
+    }
+  ]
+}
