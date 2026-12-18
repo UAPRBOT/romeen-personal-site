@@ -12,7 +12,9 @@
 
 /* desktop: the hero text keeps its place; the cutout is anchored to the bottom right of the hero so the photo's straight bottom edge meets the ticker */
 @media (min-width:900px){
-  .hero .hero__photo{position:absolute;right:max(var(--m,60px),calc((100vw - 1320px) / 2 + 58px));bottom:0;width:min(clamp(320px,29vw,440px), calc((100dvh - 65px) * 0.64));max-width:none;margin:0}
+  /* ~24% larger than the 320/29vw/440 cap. Right inset gives the wider shoulders
+     the page margin on wide monitors and keeps the blazer on the ticker. */
+  .hero .hero__photo{position:absolute;right:max(16px, calc((100vw - 1500px) / 2));bottom:0;width:min(clamp(380px,35vw,550px), calc((100dvh - 65px) * 0.78));max-width:none;margin:0}
 }
 
 /* ---------- champagne accent behind him: offset hairline arc and a soft champagne glow, both strictly behind the cutout ---------- */
