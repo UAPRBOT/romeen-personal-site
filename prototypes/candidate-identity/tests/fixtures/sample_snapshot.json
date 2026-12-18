@@ -1,0 +1,44 @@
+{
+  "source": "github-public",
+  "login": "sampledev",
+  "html_url": "https://github.com/sampledev",
+  "public_repos": 2,
+  "repos": [
+    {
+      "full_name": "sampledev/alpha",
+      "html_url": "https://github.com/sampledev/alpha",
+      "default_branch": "main",
+      "language": "Python",
+      "languages": {"Python": 800, "HTML": 200},
+      "commits": [
+        {
+          "sha": "aaa111",
+          "message": "feat: add fingerprint command\n\nDetails stay out of the first line.",
+          "authored_at": "2026-12-01T14:05:00Z",
+          "author_login": "sampledev"
+        },
+        {
+          "sha": "bbb222",
+          "message": "Fix timezone handling",
+          "authored_at": "2026-12-02T09:10:00Z",
+          "author_login": "sampledev"
+        }
+      ]
+    },
+    {
+      "full_name": "sampledev/beta",
+      "html_url": "https://github.com/sampledev/beta",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "languages": {"JavaScript": 1000},
+      "commits": [
+        {
+          "sha": "ccc333",
+          "message": "docs: describe public ingest",
+          "authored_at": "2026-12-06T14:40:00Z",
+          "author_login": "sampledev"
+        }
+      ]
+    }
+  ]
+}
