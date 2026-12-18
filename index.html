@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-+QapbZMZVKd6ri7lgDcKiyRtm5Wv1bhP6FY0Sr8d6I8=' 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://ai.romeenkhakzad.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI=' 'sha256-J1JGPQfXSFCy+0b5cXVghfk1IofXmaTicQDurVjcZzk=' 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://ai.romeenkhakzad.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCYM26QJLL"></script>
 <script>window.dataLayer = window.dataLayer || [];
@@ -193,7 +193,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
           "name": "Where are the live tools on this site?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The RN Workforce Analytics Dashboard and the Auto Technician Workforce Analytics Dashboard are both linked in the section above. This page also includes a hiring cost calculator with editable example inputs, and Ask Romeen, a site assistant grounded in the public profile."
+            "text": "The RN Workforce Analytics Dashboard and the Auto Technician Workforce Analytics Dashboard are linked from How I Build With AI. The hiring cost calculator, with editable example inputs, has its own page. Ask Romeen is a site assistant grounded in the public profile."
           }
         },
         {
@@ -201,7 +201,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
           "name": "How can I connect with Romeen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "He welcomes conversations on enterprise growth, sales leadership, emerging technologies, and the future of business. Reach him on LinkedIn or on X."
+            "text": "He welcomes conversations on enterprise growth, sales leadership, emerging technologies, and the future of business. Reach him on LinkedIn or on X, or book a chat."
           }
         }
       ]
@@ -221,6 +221,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <li><a href="#bio" data-nav="bio"><span class="nav__n">02</span>About</a></li>
 <li><a href="#timeline" data-nav="timeline"><span class="nav__n">03</span>Experience</a></li>
 <li><a href="#media" data-nav="media"><span class="nav__n">04</span>Insights</a></li>
+<li><a href="/calculator/" data-nav="calculator"><span class="nav__n">05</span>Calculator</a></li>
       <li><a class="ext" href="index.html#contact" data-nav="contact">Connect</a></li>
     </ul>
   </nav>
@@ -415,86 +416,77 @@ gtag('config', 'G-JCYM26QJLL');</script>
       <li class="mc dash__card rv"><a href="https://uaprbot.github.io/rn-dashboard/" target="_blank" rel="noopener noreferrer"><span class="mc__thumb"><img src="assets/img/rn-dashboard-720.jpg" srcset="assets/img/rn-dashboard-720.jpg 720w, assets/img/rn-dashboard.jpg 1440w" sizes="(max-width: 899px) 92vw, 560px" alt="RN Workforce Analytics Dashboard, National Overview tab" width="1440" height="900" loading="lazy" decoding="async"></span><span class="mc__meta"><span class="tag">Dashboard</span><span>Registered nurse hiring</span></span><span class="mc__title">RN Workforce Analytics Dashboard</span><span class="mc__ex">Cost per hire, workforce supply and demand, channel reach, and cost per application for registered nurses across US states and metro areas, 2013 to 2026.</span><span class="dash__cta">Open dashboard <span aria-hidden="true">&nearr;</span></span></a></li>
       <li class="mc dash__card rv"><a href="https://uaprbot.github.io/auto-tech-dashboard/" target="_blank" rel="noopener noreferrer"><span class="mc__thumb"><img src="assets/img/auto-tech-dashboard-720.jpg" srcset="assets/img/auto-tech-dashboard-720.jpg 720w, assets/img/auto-tech-dashboard.jpg 1440w" sizes="(max-width: 899px) 92vw, 560px" alt="Auto Technician Workforce Analytics Dashboard, National Overview tab" width="1440" height="900" loading="lazy" decoding="async"></span><span class="mc__meta"><span class="tag">Dashboard</span><span>Auto technician hiring</span></span><span class="mc__title">Auto Technician Workforce Analytics Dashboard</span><span class="mc__ex">Cost per hire, workforce supply and demand, channel reach, and cost per application for auto technicians across US states and metro areas, 2013 to 2026.</span><span class="dash__cta">Open dashboard <span aria-hidden="true">&nearr;</span></span></a></li>
       </ul>
-      <div class="build__bar rv">
-        <div>
-          <p class="build__kicker">On this site</p>
-          <h3 class="build__h">Live Site Assistant</h3>
-          <p class="build__p">Ask about sales leadership, the workforce dashboards, or how to get in touch. Answers stay tied to the public profile on this site.</p>
+      <div class="build__row">
+        <a class="calc-preview rv" href="/calculator/">
+          <span class="calc-preview__body">
+            <span class="tag">Calculator</span>
+            <h3 class="calc-preview__h">Hiring Cost Calculator</h3>
+            <p class="calc-preview__p">See what open roles cost, and what changes if they are filled sooner. The starting numbers are examples you can replace.</p>
+          </span>
+          <span class="calc-preview__cta">Open calculator <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <div class="build__bar rv">
+          <div>
+            <p class="build__kicker">On this site</p>
+            <h3 class="build__h">Live Site Assistant</h3>
+            <p class="build__p">Ask about sales leadership, the workforce dashboards, or how to get in touch. Answers stay tied to the public profile on this site.</p>
+          </div>
+          <button type="button" class="build__btn" data-open-ask>Open Ask Romeen</button>
         </div>
-        <button type="button" class="build__btn" data-open-ask>Open Ask Romeen</button>
       </div>
     </div>
   </section>
 
-  <section class="sec calc" id="calculator" aria-labelledby="calc-h" aria-describedby="calc-note">
-    <div class="wrap" data-hiring-calculator>
-      <p class="kicker rv"><span>06</span> Calculator</p>
-      <h2 class="h2 rv" id="calc-h">Hiring Cost Calculator</h2>
-      <p class="muted rv">See what open roles cost, and what changes if they are filled sooner.</p>
-      <p class="calc__flag">Example inputs. Change any number.</p>
-      <fieldset class="calc__presets">
-        <legend>Example starting point</legend>
-        <label class="calc__choice"><input type="radio" name="preset" value="rn" checked><span>Registered Nurses</span></label>
-        <label class="calc__choice"><input type="radio" name="preset" value="auto"><span>Auto Technicians</span></label>
-        <label class="calc__choice"><input type="radio" name="preset" value="sales"><span>Enterprise Sales</span></label>
-        <label class="calc__choice"><input type="radio" name="preset" value="custom"><span>Custom</span></label>
-      </fieldset>
-      <div class="calc__layout">
-        <div class="calc__fields">
-          <div class="calc__field">
-            <label for="calc-roles">Open roles to fill</label>
-            <input class="calc__input" id="calc-roles" data-field="roles" type="number" inputmode="numeric" min="0" max="10000" step="1" value="24">
-          </div>
-          <div class="calc__field">
-            <label for="calc-days">Current average days to fill</label>
-            <input class="calc__input" id="calc-days" data-field="days" type="number" inputmode="numeric" min="0" max="2000" step="1" value="60">
-          </div>
-          <div class="calc__field">
-            <label for="calc-daily">Estimated daily cost of a vacant role (USD)</label>
-            <input class="calc__input" id="calc-daily" data-field="daily" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="800">
-          </div>
-          <div class="calc__field">
-            <label for="calc-cph">Current cost per hire (USD)</label>
-            <input class="calc__input" id="calc-cph" data-field="cph" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="4500">
-          </div>
-          <div class="calc__field calc__field--wide">
-            <div class="calc__labelrow">
-              <label for="calc-saved">Target days saved per hire</label>
-              <input class="calc__num" id="calc-saved" data-sync="saved" type="number" inputmode="numeric" min="0" max="2000" step="1" value="12">
-            </div>
-            <input class="calc__range" data-sync="saved" type="range" min="0" max="60" step="1" value="12" aria-label="Target days saved per hire">
-          </div>
-          <div class="calc__field calc__field--wide">
-            <div class="calc__labelrow">
-              <label for="calc-cut">Target cost reduction (%)</label>
-              <input class="calc__num" id="calc-cut" data-sync="cut" type="number" inputmode="numeric" min="0" max="100" step="1" value="10">
-            </div>
-            <input class="calc__range" data-sync="cut" type="range" min="0" max="100" step="1" value="10" aria-label="Target cost reduction percent">
-          </div>
+  <section class="sec speak" id="speaking" aria-labelledby="speak-h">
+    <div class="wrap">
+      <p class="kicker rv"><span>06</span> Speaking</p>
+      <div class="speak__head">
+        <div>
+          <h2 class="h2 rv" id="speak-h">Speaking &amp; Media</h2>
+          <p class="muted rv">Open to podcast interviews, speaking on panels, advisory chats, and grabbing coffee in Atlanta.</p>
         </div>
-        <div class="calc__results" aria-live="polite">
-          <p class="calc__status" data-calc-status></p>
-          <dl class="calc__metrics">
-            <div>
-              <dt>Total Vacancy Days Saved</dt>
-              <dd data-out="days">288 days</dd>
+        <a class="speak__book rv" href="https://calendar.app.google/tYqKwxwVoq6xPshj6" target="_blank" rel="noopener noreferrer">Book a Chat <span aria-hidden="true">&nearr;</span></a>
+      </div>
+      <p class="speak__label rv">Core Topics</p>
+      <ol class="topic">
+        <li class="rv">
+          <h3>AI Agents in Sales &amp; Management</h3>
+          <p>Why the real edge comes from integrating AI into daily sales execution and leadership, not just having access to the tools.</p>
+        </li>
+        <li class="rv">
+          <h3>Hiring Beyond the Résumé</h3>
+          <p>Why traditional résumés lose relevance starting in 2027 as demonstrated capability, verifiable work, and problem solving take over.</p>
+        </li>
+        <li class="rv">
+          <h3>Enterprise Sales &amp; Healthcare Talent</h3>
+          <p>Scaling high accountability teams, partnering across sales and finance, and connecting recruiting work to real patient care outcomes.</p>
+        </li>
+      </ol>
+      <div class="kit rv">
+        <div class="kit__top">
+          <h3>Host &amp; Event Kit</h3>
+          <p>A short bio a host or MC can read, and a headshot to download.</p>
+        </div>
+        <div class="kit__grid">
+          <figure class="kit__photo">
+            <img src="assets/img/romeen-khakzad.jpg" alt="Headshot of Romeen Khakzad" width="800" height="800" loading="lazy" decoding="async">
+          </figure>
+          <div class="kit__main">
+            <p class="kit__bio" id="short-bio">Romeen Khakzad is an enterprise sales leader based in Atlanta and Vice President of Sales at Recruitics. He was the fifth enterprise sales hire at ZipRecruiter and spent 7.5 years there helping build and scale Enterprise Account Management, ahead of the company's May 2021 direct listing on the NYSE. A graduate of Georgia Southern University, he talks with teams about sales leadership, hiring, and enterprise growth.</p>
+            <div class="kit__actions">
+              <button type="button" class="kit__btn" data-copy-bio="short-bio"><span data-copy-label aria-live="polite">Copy Bio</span></button>
+              <a class="kit__btn kit__btn--ghost" href="assets/img/romeen-khakzad.jpg" download="romeen-khakzad.jpg">Download Headshot</a>
             </div>
-            <div>
-              <dt>Estimated Vacancy Cost Recovered</dt>
-              <dd data-out="vacancy">$230,400</dd>
-            </div>
-            <div>
-              <dt>Direct Hiring Spend Saved</dt>
-              <dd data-out="direct">$10,800</dd>
-            </div>
-            <div class="calc__total">
-              <dt>Total Annual Impact</dt>
-              <dd data-out="total">$241,200</dd>
-            </div>
-          </dl>
+            <p class="kit__links">
+              <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" rel="me noopener noreferrer" target="_blank">LinkedIn</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://x.com/rombomann" rel="me noopener noreferrer" target="_blank">X</a>
+              <span aria-hidden="true">&middot;</span>
+              <button type="button" class="kit__textbtn" data-open-ask>Ask Romeen</button>
+            </p>
+          </div>
         </div>
       </div>
-      <p class="calc__note" id="calc-note">Every default is an editable example so you can enter your own numbers. These are not benchmarks, client results, or a promise of savings. Vacancy days saved equals open roles times days saved per hire. Vacancy cost recovered multiplies those days by the daily cost of a vacant role. Direct hiring spend saved equals open roles times the current cost per hire times the reduction percent. Total annual impact adds those two amounts for the roles in this model.</p>
     </div>
   </section>
 
@@ -526,11 +518,11 @@ gtag('config', 'G-JCYM26QJLL');</script>
         </details>
         <details class="qa__item" name="qa">
           <summary>Where are the live tools on this site?</summary>
-          <div class="qa__a"><p>The <a href="https://uaprbot.github.io/rn-dashboard/" target="_blank" rel="noopener noreferrer">RN Workforce Analytics Dashboard</a> and the <a href="https://uaprbot.github.io/auto-tech-dashboard/" target="_blank" rel="noopener noreferrer">Auto Technician Workforce Analytics Dashboard</a> are both linked in the section above. This page also includes a hiring cost calculator with editable example inputs, and Ask Romeen, a site assistant grounded in the public profile.</p></div>
+          <div class="qa__a"><p>The <a href="https://uaprbot.github.io/rn-dashboard/" target="_blank" rel="noopener noreferrer">RN Workforce Analytics Dashboard</a> and the <a href="https://uaprbot.github.io/auto-tech-dashboard/" target="_blank" rel="noopener noreferrer">Auto Technician Workforce Analytics Dashboard</a> are linked from <a href="#dashboards">How I Build With AI</a>. The <a href="/calculator/">hiring cost calculator</a>, with editable example inputs, has its own page. Ask Romeen is a site assistant grounded in the public profile.</p></div>
         </details>
         <details class="qa__item" name="qa">
           <summary>How can I connect with Romeen?</summary>
-          <div class="qa__a"><p>He welcomes conversations on enterprise growth, sales leadership, emerging technologies, and the future of business. Reach him on <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" rel="me noopener noreferrer" target="_blank">LinkedIn</a> or on <a href="https://x.com/rombomann" rel="me noopener noreferrer" target="_blank">X</a>.</p></div>
+          <div class="qa__a"><p>He welcomes conversations on enterprise growth, sales leadership, emerging technologies, and the future of business. Reach him on <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" rel="me noopener noreferrer" target="_blank">LinkedIn</a> or on <a href="https://x.com/rombomann" rel="me noopener noreferrer" target="_blank">X</a>, or <a href="https://calendar.app.google/tYqKwxwVoq6xPshj6" target="_blank" rel="noopener noreferrer">book a chat</a>.</p></div>
         </details>
       </div>
     </div>
@@ -543,6 +535,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
       <p class="contact__p rv">I welcome conversations around enterprise growth, sales leadership, emerging technologies, and the future of business.</p>
       <p class="contact__p contact__p--2 rv">Connect with me on LinkedIn.</p>
       <a class="contact__btn rv" href="https://www.linkedin.com/in/romeen-khakzad-73614349" rel="me noopener noreferrer" target="_blank">Connect on LinkedIn <span aria-hidden="true">&nearr;</span></a>
+      <p class="contact__more rv">For a podcast, a panel, or coffee in Atlanta, <a href="https://calendar.app.google/tYqKwxwVoq6xPshj6" target="_blank" rel="noopener noreferrer">book a chat</a>.</p>
     </div>
   </section>
 </main>
@@ -559,5 +552,6 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <script src="assets/js/portrait.js?v=5bab022c" defer></script>
 <script defer src="assets/ask-romeen.js" data-endpoint="https://ai.romeenkhakzad.com/chat"></script>
 <script defer src="assets/hiring-calculator.js"></script>
+<script defer src="assets/speaking-media.js"></script>
 </body>
 </html>

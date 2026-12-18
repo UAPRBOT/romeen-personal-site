@@ -30,7 +30,22 @@ X: https://x.com/rombomann
 
 ## Hiring Cost Calculator
 
-The home page includes a hiring cost calculator. The starting numbers are editable examples for open roles, days to fill, days saved per hire, the daily cost of a vacant role, cost per hire, and a target reduction. Visitors can replace every figure with their own. The defaults are not benchmarks or client results.
+The hiring cost calculator is at https://romeenkhakzad.com/calculator/. The starting numbers are editable examples for open roles, days to fill, days saved per hire, the daily cost of a vacant role, cost per hire, and a target reduction. Visitors can replace every figure with their own. The defaults are not benchmarks or client results. Presets cover registered nurses, auto technicians, and enterprise sales, and any figure can be edited as a custom case.
+
+## Speaking and Media
+
+Romeen is open to podcast interviews, speaking on panels, advisory chats, and grabbing coffee in Atlanta.
+
+Book a chat: https://calendar.app.google/tYqKwxwVoq6xPshj6
+
+Core topics:
+- AI Agents in Sales and Management: the real edge comes from integrating AI into daily sales execution and leadership, not just having access to the tools.
+- Hiring Beyond the Resume: traditional resumes lose relevance starting in 2027 as demonstrated capability, verifiable work, and problem solving take over.
+- Enterprise Sales and Healthcare Talent: scaling high accountability teams, partnering across sales and finance, and connecting recruiting work to real patient care outcomes.
+
+Short bio for a host or MC: Romeen Khakzad is an enterprise sales leader based in Atlanta and Vice President of Sales at Recruitics. He was the fifth enterprise sales hire at ZipRecruiter and spent 7.5 years there helping build and scale Enterprise Account Management, ahead of the company's May 2021 direct listing on the NYSE. A graduate of Georgia Southern University, he talks with teams about sales leadership, hiring, and enterprise growth.
+
+Headshot: https://romeenkhakzad.com/assets/img/romeen-khakzad.jpg
 
 ## Questions
 

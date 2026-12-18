@@ -130,7 +130,11 @@ All pieces are archived at https://romeenkhakzad.com/media/:
 
 ## Hiring Cost Calculator
 
-The home page includes a hiring cost calculator with editable example inputs: open roles, current average days to fill, target days saved per hire, estimated daily cost of a vacant role, current cost per hire, and a target cost reduction. Default figures are examples for a visitor to replace. They are not benchmarks, client results, or a promise of savings.
+The hiring cost calculator is a dedicated page: https://romeenkhakzad.com/calculator/
+
+It uses editable example inputs: open roles, current average days to fill, target days saved per hire, estimated daily cost of a vacant role, current cost per hire, and a target cost reduction. Presets cover registered nurses, auto technicians, and enterprise sales. Any figure can be replaced for a custom case. Default figures are examples for a visitor to replace. They are not benchmarks, client results, or a promise of savings.
+
+The home page links to the calculator from How I Build With AI. The full form is not on the home page.
 
 ## Questions and Answers
 
@@ -147,9 +151,27 @@ The home page questions section answers, from the public record:
 
 Short videos on AI agents, hiring, and enterprise sales start in January 2027. The archive is https://romeenkhakzad.com/videos/.
 
+## Speaking and Media
+
+Romeen is open to podcast interviews, speaking on panels, advisory chats, and grabbing coffee in Atlanta. The section is on the home page, alongside Insights and Contact. Published writing and video stay archived at https://romeenkhakzad.com/media/.
+
+Book a chat: https://calendar.app.google/tYqKwxwVoq6xPshj6
+
+Core topics:
+- AI Agents in Sales and Management: the real edge comes from integrating AI into daily sales execution and leadership, not just having access to the tools.
+- Hiring Beyond the Resume: traditional resumes lose relevance starting in 2027 as demonstrated capability, verifiable work, and problem solving take over.
+- Enterprise Sales and Healthcare Talent: scaling high accountability teams, partnering across sales and finance, and connecting recruiting work to real patient care outcomes.
+
+Short bio for a host or MC: Romeen Khakzad is an enterprise sales leader based in Atlanta and Vice President of Sales at Recruitics. He was the fifth enterprise sales hire at ZipRecruiter and spent 7.5 years there helping build and scale Enterprise Account Management, ahead of the company's May 2021 direct listing on the NYSE. A graduate of Georgia Southern University, he talks with teams about sales leadership, hiring, and enterprise growth.
+
+Headshot: https://romeenkhakzad.com/assets/img/romeen-khakzad.jpg
+LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349
+X: https://x.com/rombomann
+
 ## Contact and Conversations
 
 Romeen welcomes conversations around enterprise growth, sales leadership, emerging technologies, and the future of business.
+- Book a chat: https://calendar.app.google/tYqKwxwVoq6xPshj6
 - Connect on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349
 - X: https://x.com/rombomann
 - Portfolio: https://romeenkhakzad.com/
