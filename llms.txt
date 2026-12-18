@@ -27,6 +27,7 @@ X: https://x.com/rombomann
 
 - [Auto Technician Workforce Analytics Dashboard](https://uaprbot.github.io/auto-tech-dashboard/): Cost per hire, workforce supply and demand, channel reach, and cost per application for auto technicians across US states and metro areas, 2013 to 2026.
 - [RN Workforce Analytics Dashboard](https://uaprbot.github.io/rn-dashboard/): Cost per hire, workforce supply and demand, channel reach, and cost per application for registered nurses across US states and metro areas, 2013 to 2026.
+- [Search and AI Audit Studio](https://romeenkhakzad.com/audit/): Enter any website URL to score Google SEO and AI crawler readiness, inspect technical health, and download a two page PDF report.
 
 ## Hiring Cost Calculator
 

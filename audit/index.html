@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://romeen-seo-ai-audit.romkhakzad.workers.dev; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="canonical" href="https://romeenkhakzad.com/audit/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google SEO &amp; AI Search Audit | Romeen Khakzad</title>
+  <meta name="description" content="Run a live Google SEO and AI search visibility audit on any website and download a clean 2 page executive PDF report.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="audit.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="brand-eyebrow">How I Build With AI</p>
+          <p class="brand-name">Search &amp; AI Audit Studio</p>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Header navigation">
+        <a class="back-link" href="https://romeenkhakzad.com">Back to romeenkhakzad.com</a>
+        <button id="headerPdfBtn" class="btn btn-primary btn-sm" type="button" disabled>
+          Download PDF Report
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Live Technical Diagnostic</p>
+          <h1>See how Google and AI assistants read any website</h1>
+          <p class="hero-sub">
+            Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean two page PDF report.
+          </p>
+        </div>
+
+        <form id="auditForm" class="audit-form" novalidate>
+          <label class="sr-only" for="urlInput">Website URL</label>
+          <div class="input-wrap">
+            <span class="input-prefix" aria-hidden="true">https://</span>
+            <input
+              id="urlInput"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="Enter any domain, such as romeenkhakzad.com"
+              value="romeenkhakzad.com"
+              required
+            >
+          </div>
+          <button id="runAuditBtn" class="btn btn-accent" type="submit">
+            <span class="btn-label">Run Audit</span>
+          </button>
+        </form>
+
+        <div class="sample-row" aria-label="Sample websites">
+          <span class="sample-label">Try an example:</span>
+          <button class="sample-chip" type="button" data-sample-url="romeenkhakzad.com">romeenkhakzad.com</button>
+          <button class="sample-chip" type="button" data-sample-url="stripe.com">stripe.com</button>
+          <button class="sample-chip" type="button" data-sample-url="linear.app">linear.app</button>
+        </div>
+
+        <div id="statusNotice" class="status-notice is-hidden" role="status" aria-live="polite"></div>
+        <div id="errorBanner" class="error-banner is-hidden" role="alert"></div>
+      </div>
+    </section>
+
+    <section id="loadingSection" class="loading-section is-hidden" aria-live="polite">
+      <div class="container">
+        <div class="loading-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <h2 id="loadingTitle">Running live technical audit...</h2>
+            <p class="loading-sub">Checking HTTPS, raw HTML readability, robots.txt, sitemap.xml, llms.txt, JSON-LD schema, and 404 responses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="resultsRoot" class="results-root is-hidden">
+      <section class="report-meta-strip">
+        <div class="container meta-strip-inner">
+          <div class="meta-site">
+            <span class="meta-label">Audited Site</span>
+            <a id="auditedUrlLink" class="meta-url" href="#" target="_blank" rel="noopener noreferrer">romeenkhakzad.com</a>
+          </div>
+          <div class="meta-pills">
+            <div class="meta-stat">
+              <span class="meta-label">Reviewed</span>
+              <span id="reviewedDateVal" class="meta-val"></span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-label">HTTP</span>
+              <span id="httpStatusVal" class="meta-val mono"></span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-label">Response</span>
+              <span id="elapsedMsVal" class="meta-val mono"></span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-label">HTML Words</span>
+              <span id="wordCountVal" class="meta-val mono"></span>
+            </div>
+          </div>
+          <button id="resultsPdfBtn" class="btn btn-primary" type="button">
+            Download PDF Report
+          </button>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Overall Verdict</h2>
+            <p class="section-note">Scores run from 0 to 100 based on live crawlability, structured context, and technical health.</p>
+          </div>
+
+          <div class="verdict-grid">
+            <article id="googleVerdictCard" class="verdict-card">
+              <div class="verdict-content">
+                <p class="verdict-kicker">Traditional Search</p>
+                <h3>Google SEO</h3>
+                <div class="pill-row">
+                  <span id="googleVerdictPill" class="badge"></span>
+                  <span id="googleSecondaryPill" class="badge badge-neutral"></span>
+                </div>
+                <p id="googleSummaryText" class="verdict-summary"></p>
+              </div>
+              <div class="gauge-wrap" aria-label="Google SEO score gauge">
+                <svg class="gauge-svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="googleGaugeTitle">
+                  <title id="googleGaugeTitle">Google SEO Score</title>
+                  <circle class="gauge-track" cx="60" cy="60" r="50"></circle>
+                  <circle id="googleGaugeArc" class="gauge-arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span id="googleScoreNum" class="gauge-number">0</span>
+                  <span class="gauge-denom">/ 100</span>
+                </div>
+              </div>
+            </article>
+
+            <article id="aiVerdictCard" class="verdict-card">
+              <div class="verdict-content">
+                <p class="verdict-kicker">ChatGPT, Claude, Perplexity</p>
+                <h3>AI / LLM Search</h3>
+                <div class="pill-row">
+                  <span id="aiVerdictPill" class="badge"></span>
+                  <span id="aiSecondaryPill" class="badge badge-neutral"></span>
+                </div>
+                <p id="aiSummaryText" class="verdict-summary"></p>
+              </div>
+              <div class="gauge-wrap" aria-label="AI Search score gauge">
+                <svg class="gauge-svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="aiGaugeTitle">
+                  <title id="aiGaugeTitle">AI Search Score</title>
+                  <circle class="gauge-track" cx="60" cy="60" r="50"></circle>
+                  <circle id="aiGaugeArc" class="gauge-arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span id="aiScoreNum" class="gauge-number">0</span>
+                  <span class="gauge-denom">/ 100</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <div class="container">
+          <div class="section-head section-head-split">
+            <div>
+              <h2 class="section-title">Quick Technical Snapshot</h2>
+              <p class="section-note">Eight core checks across crawl files, HTML delivery, structured data, and routing.</p>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="Filter technical checks">
+              <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Checks</button>
+              <button class="filter-pill" type="button" data-filter="seo" role="tab" aria-selected="false">Google SEO</button>
+              <button class="filter-pill" type="button" data-filter="ai" role="tab" aria-selected="false">AI Crawlers</button>
+              <button class="filter-pill" type="button" data-filter="metadata" role="tab" aria-selected="false">Metadata &amp; Schema</button>
+              <button class="filter-pill" type="button" data-filter="technical" role="tab" aria-selected="false">Technical</button>
+            </div>
+          </div>
+
+          <div id="snapshotGrid" class="snapshot-grid"></div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What Is Working Well</h2>
+          </div>
+          <div id="workingWellGrid" class="working-grid"></div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What Is Holding the Site Back</h2>
+          </div>
+          <div id="holdingBackList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Top 5 Priority Fixes</h2>
+          </div>
+          <div id="priorityFixesList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <section class="report-section report-section-last">
+        <div class="container">
+          <div class="summary-callout">
+            <div class="summary-callout-body">
+              <p id="summaryNoteText"></p>
+            </div>
+            <div class="summary-callout-action">
+              <button id="footerPdfBtn" class="btn btn-primary" type="button">
+                Download 2 Page PDF Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built by Romeen Khakzad for <a href="https://romeenkhakzad.com">romeenkhakzad.com</a></p>
+      <p class="footer-note">Live checks run on demand with no tracking or stored site data.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/jspdf.umd.min.js" defer></script>
+  <script src="audit.js" defer></script>
+</body>
+</html>
