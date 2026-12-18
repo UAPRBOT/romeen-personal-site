@@ -888,9 +888,11 @@ html.mo-fine .brand__mark.mo-mag {
   .kit__photo { max-width: 220px; }
 }
 
-/* ----- Bio: career rail lives inside the light band ----- */
+/* ----- Bio: career rail lives inside the light band, below the sticky grid -----
+   The About column is position:sticky inside .bio. The rail has to be a sibling
+   of that grid, still inside #bio, or the column stays stuck across the numbers. */
 #bio .bio { row-gap: clamp(28px, 4vw, 52px); }
-#bio .bio__glance { grid-column: 1 / -1; }
+#bio .bio__glance { margin-top: clamp(28px, 4vw, 52px); }
 #bio .glance__grid {
   margin: 0;
   grid-template-columns: repeat(6, minmax(0, 1fr));
