@@ -1,4 +1,8 @@
-:host {
+:host([hidden]) {
+      display: none !important;
+    }
+
+    :host {
       --obsidian: #0C1015;
       --panel: #141A22;
       --slate: #1B222C;
@@ -77,14 +81,21 @@
       overflow: hidden;
       opacity: 0;
       transform: translateY(14px) scale(0.98);
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.2,.8,.2,1);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.2,.8,.2,1), visibility 0s linear 0.22s;
+    }
+
+    .drawer[hidden] {
+      display: none !important;
     }
 
     .drawer.open {
       opacity: 1;
       transform: translateY(0) scale(1);
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.2,.8,.2,1), visibility 0s linear 0s;
     }
 
     .header {
