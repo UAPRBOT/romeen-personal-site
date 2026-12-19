@@ -694,11 +694,11 @@ body{font-family:var(--sans);font-feature-settings:"ss01" 0;letter-spacing:-.003
 .tag--video::before,.tag--idea::before,.tag--blog::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;background:var(--accent)}
 .tag--idea::before{background:var(--gold)}
 .tag--blog::before{background:var(--ink-2)}
-@media (min-width:1101px){
-  .mcs--home{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .mcs--home .mc{grid-column:span 2}
-  .mcs--home .mc:first-child{grid-column:span 4}
-  .mcs--home .mc:first-child .mc__thumb{aspect-ratio:16/9}
+@media (min-width:721px){
+  .mcs--home{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mcs--home .mc,
+  .mcs--home .mc:first-child{grid-column:auto}
+  .mcs--home .mc:first-child .mc__thumb{aspect-ratio:16/10}
 }
 
 /* ---------- contact: sharp accent block ---------- */
