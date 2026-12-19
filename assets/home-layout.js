@@ -117,10 +117,22 @@
     var eraEl = xp.querySelector('[data-xp-era]');
     var liveEl = xp.querySelector('[data-xp-live]');
     var stage = xp.querySelector('.xp__stage');
+    var track = xp.querySelector('.xp__track');
+    var flowToggle = xp.querySelector('.xp__flow-toggle');
+    var section = document.getElementById('timeline');
     var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var activeXp = 0;
     var touchX = 0;
     var touchY = 0;
+    var hoverTimer = 0;
+    var flowTimer = 0;
+    var wheelLock = 0;
+    var scrubbing = false;
+    var inView = false;
+    var userPaused = false;
+    var hoverPaused = false;
+    var focusPaused = false;
+    var reduced = function () { return !!(reduceMq && reduceMq.matches); };
 
     var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
 
@@ -140,6 +152,7 @@
     var activateXp = function (index, focusStop) {
       if (index < 0) index = 0;
       if (index >= stops.length) index = stops.length - 1;
+      xp.setAttribute('data-dir', index < activeXp ? 'back' : 'fwd');
       activeXp = index;
       var stop = stops[index];
       var panel = panels[index];
@@ -172,10 +185,71 @@
         stop.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMq && reduceMq.matches ? 'auto' : 'smooth' });
       }
       if (focusStop && stop) stop.focus();
+      restartFlow();
+    };
+
+    var stopFlow = function () {
+      if (flowTimer) {
+        window.clearTimeout(flowTimer);
+        flowTimer = 0;
+      }
+      xp.classList.remove('is-flowing');
+      xp.classList.remove('is-flow-paused');
+    };
+
+    var canFlow = function () {
+      return inView && !reduced() && !userPaused && !hoverPaused && !focusPaused && !scrubbing;
+    };
+
+    var restartFlow = function () {
+      stopFlow();
+      if (!canFlow()) return;
+      xp.classList.add('is-flowing');
+      flowTimer = window.setTimeout(function () {
+        flowTimer = 0;
+        if (!canFlow()) return;
+        var next = activeXp + 1;
+        if (next >= stops.length) next = 0;
+        activateXp(next, false);
+      }, 5500);
+    };
+
+    var syncToggle = function () {
+      if (!flowToggle) return;
+      flowToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      flowToggle.textContent = userPaused ? 'Auto' : 'Pause';
+    };
+
+    var pauseForHover = function () {
+      hoverPaused = true;
+      if (xp.classList.contains('is-flowing')) xp.classList.add('is-flow-paused');
+      if (flowTimer) {
+        window.clearTimeout(flowTimer);
+        flowTimer = 0;
+      }
+    };
+
+    var resumeFromHover = function () {
+      hoverPaused = false;
+      restartFlow();
     };
 
     stops.forEach(function (stop, i) {
       stop.addEventListener('click', function () { activateXp(i, false); });
+      stop.addEventListener('mouseenter', function () {
+        if (!isDesktop()) return;
+        if (hoverTimer) window.clearTimeout(hoverTimer);
+        hoverTimer = window.setTimeout(function () {
+          hoverTimer = 0;
+          activateXp(i, false);
+        }, 75);
+      });
+      stop.addEventListener('mouseleave', function () {
+        if (hoverTimer) {
+          window.clearTimeout(hoverTimer);
+          hoverTimer = 0;
+        }
+      });
       stop.addEventListener('keydown', function (ev) {
         if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
           ev.preventDefault();
@@ -222,17 +296,106 @@
         if (!ev.changedTouches || !ev.changedTouches[0]) return;
         touchX = ev.changedTouches[0].clientX;
         touchY = ev.changedTouches[0].clientY;
+        pauseForHover();
       }, { passive: true });
       stage.addEventListener('touchend', function (ev) {
         if (!ev.changedTouches || !ev.changedTouches[0]) return;
         var dx = ev.changedTouches[0].clientX - touchX;
         var dy = ev.changedTouches[0].clientY - touchY;
-        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) {
+          resumeFromHover();
+          return;
+        }
         if (dx < 0) activateXp(activeXp + 1, false);
         else activateXp(activeXp - 1, false);
+        resumeFromHover();
       }, { passive: true });
+      stage.addEventListener('wheel', function (ev) {
+        if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) || Math.abs(ev.deltaX) < 28) return;
+        ev.preventDefault();
+        var now = Date.now();
+        if (now < wheelLock) return;
+        wheelLock = now + 520;
+        if (ev.deltaX > 0) activateXp(Math.min(stops.length - 1, activeXp + 1), false);
+        else activateXp(Math.max(0, activeXp - 1), false);
+      }, { passive: false });
     }
 
+    if (track) {
+      var scrubTo = function (clientX) {
+        var rect = track.getBoundingClientRect();
+        if (!rect.width) return;
+        var ratio = (clientX - rect.left) / rect.width;
+        if (ratio < 0) ratio = 0;
+        if (ratio > 0.999) ratio = 0.999;
+        activateXp(Math.floor(ratio * stops.length), false);
+      };
+      track.addEventListener('pointerdown', function (ev) {
+        if (!isDesktop()) return;
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        scrubbing = true;
+        pauseForHover();
+        if (track.setPointerCapture) track.setPointerCapture(ev.pointerId);
+        scrubTo(ev.clientX);
+      });
+      track.addEventListener('pointermove', function (ev) {
+        if (!scrubbing) return;
+        scrubTo(ev.clientX);
+      });
+      var endScrub = function () {
+        if (!scrubbing) return;
+        scrubbing = false;
+        resumeFromHover();
+      };
+      track.addEventListener('pointerup', endScrub);
+      track.addEventListener('pointercancel', endScrub);
+    }
+
+    xp.addEventListener('mouseenter', pauseForHover);
+    xp.addEventListener('mouseleave', resumeFromHover);
+    xp.addEventListener('focusin', function (ev) {
+      var keyboard = false;
+      try { keyboard = !!(ev.target && ev.target.matches && ev.target.matches(':focus-visible')); } catch (e) { keyboard = true; }
+      if (!keyboard) return;
+      focusPaused = true;
+      pauseForHover();
+    });
+    xp.addEventListener('focusout', function (ev) {
+      if (xp.contains(ev.relatedTarget)) return;
+      focusPaused = false;
+      resumeFromHover();
+    });
+
+    if (flowToggle) {
+      flowToggle.addEventListener('click', function () {
+        userPaused = !userPaused;
+        syncToggle();
+        if (userPaused) stopFlow();
+        else restartFlow();
+      });
+    }
+
+    if (section && window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+          if (inView) restartFlow();
+          else stopFlow();
+        });
+      }, { threshold: [0, 0.35, 0.6] });
+      io.observe(section);
+    }
+
+    if (reduceMq) {
+      var onReduce = function () {
+        if (reduced()) stopFlow();
+        else restartFlow();
+      };
+      if (reduceMq.addEventListener) reduceMq.addEventListener('change', onReduce);
+      else if (reduceMq.addListener) reduceMq.addListener(onReduce);
+    }
+
+    syncToggle();
     activateXp(0, false);
   }
 
