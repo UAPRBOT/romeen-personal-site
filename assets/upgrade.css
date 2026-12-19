@@ -433,9 +433,9 @@ html.mo-fine .brand__mark.mo-mag {
 /* ----- Weekly video series note ----- */
 .series {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 32px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
   margin-top: clamp(28px, 4vw, 44px);
   padding-top: 22px;
   border-top: 1px solid rgba(244, 242, 237, 0.12);
@@ -461,7 +461,7 @@ html.mo-fine .brand__mark.mo-mag {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  margin: 0;
+  margin: 12px 0 0;
 }
 .series__links a {
   display: inline-flex;
@@ -1072,17 +1072,15 @@ html.mo-fine .brand__mark.mo-mag {
 #speaking.speak-band { padding-bottom: clamp(52px, 7vw, 84px); }
 .speak-band__in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 28px 48px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
 }
 .speak-band .h2 { margin-bottom: 10px; }
-.speak-band .muted { max-width: 46ch; }
+.speak-band .muted { max-width: 58ch; }
 .speak-band__topics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 0;
+  display: grid;
+  gap: 8px;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
@@ -1090,12 +1088,15 @@ html.mo-fine .brand__mark.mo-mag {
   font-size: 0.98rem;
   line-height: 1.4;
 }
-.speak-band__topics li { display: inline-flex; align-items: center; }
-.speak-band__topics li + li::before {
+.speak-band__topics li {
+  display: flex;
+  align-items: flex-start;
+}
+.speak-band__topics li::before {
   content: "";
   width: 3px;
   height: 3px;
-  margin: 0 12px;
+  margin: 0.55em 12px 0 0;
   border-radius: 50%;
   background: #C5AD82;
   flex: none;
@@ -1105,6 +1106,7 @@ html.mo-fine .brand__mark.mo-mag {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 18px;
+  margin-top: 22px;
 }
 .speak-band__quiet {
   display: inline-flex;
