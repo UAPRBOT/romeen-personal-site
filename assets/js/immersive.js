@@ -111,8 +111,8 @@
   window.addEventListener('pagereveal', function () { root.classList.add('imm-vt-arriving'); setTimeout(function () { root.classList.remove('imm-vt-arriving'); }, 1000); });
 
   // ---------------------------------------------------------------- scroll pinned career timeline
-  // Built on wide screens with a mouse, torn down cleanly below 981px, and rebuilt when the window grows again.
-  var pinWanted = function () { return window.innerWidth >= 981 && mq('(pointer: fine)'); };
+  // Disabled: the homepage now uses compact expandable experience rows, so the pin is not built.
+  var pinWanted = function () { return false; };
   var pin = null;
   var pinBuild = function () {
     var sec = document.getElementById('timeline');

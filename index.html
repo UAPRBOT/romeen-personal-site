@@ -36,10 +36,10 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=20261219d">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 <link rel="stylesheet" href="assets/immersive.css?v=5bab022c">
 <link rel="stylesheet" href="assets/portrait.css?v=c18d9adb">
-<link rel="stylesheet" href="assets/upgrade.css?v=20261219e">
+<link rel="stylesheet" href="assets/upgrade.css?v=20261219k">
 <script src="assets/js/immersive-boot.js?v=5bab022c"></script>
 <script src="assets/js-class.js"></script>
 <script type="application/ld+json">{
@@ -283,16 +283,10 @@ gtag('config', 'G-JCYM26QJLL');</script>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="sec glance" id="glance" aria-labelledby="glance-h">
-    <div class="wrap">
-      <p class="kicker rv"><span>02</span> Career Highlights</p>
-      <h2 class="h2 rv" id="glance-h">Career at a Glance</h2>
+    <div class="wrap bio__glance" id="glance" role="region" aria-labelledby="glance-h">
+      <h2 class="sr-only" id="glance-h">Career at a Glance</h2>
       <ul class="glance__grid">
         <li class="glance__i rv"><span class="glance__v">15+</span><span class="glance__l">Years of B2B SaaS and Technology Experience</span></li>
-        <li class="glance__i rv"><span class="glance__v">$30M</span><span class="glance__l">Enterprise Revenue Portfolio Managed</span></li>
-        <li class="glance__i rv"><span class="glance__v">30%</span><span class="glance__l">Annual Revenue Growth for Four Consecutive Years</span></li>
         <li class="glance__i rv"><span class="glance__v">97%</span><span class="glance__l">Enterprise Client Retention</span></li>
         <li class="glance__i rv"><span class="glance__v">40</span><span class="glance__l">Team Members Led Across Three Countries</span></li>
         <li class="glance__i rv"><span class="glance__v">2023</span><span class="glance__l">President's Club</span></li>
@@ -302,126 +296,169 @@ gtag('config', 'G-JCYM26QJLL');</script>
 
   <section class="sec" id="lead" aria-labelledby="lead-h">
     <div class="wrap">
-      <p class="kicker rv"><span>03</span> Leadership</p>
+      <p class="kicker rv"><span>02</span> Leadership</p>
       <h2 class="h2 rv" id="lead-h">How I Lead</h2>
       <div class="lead__intro rv">
         <p>I've learned that people do their best work when three things are true: they know exactly what good looks like, they believe someone is invested in their growth, and they feel trusted to own the outcome. My job is to make sure all three are true for everyone on my team.</p>
         <p>I'm still learning how to do that well, and some of my best lessons have come from reps who told me what wasn't working.</p>
       </div>
-      <ol class="lead__grid">
-        <li class="lead__card rv">
-          <span class="lead__n">01</span>
-          <h3 class="lead__t">Develop People</h3>
-          <p>Every rep is motivated by something different, so I take the time to learn what drives each person. Good coaching should make people need me less over time, not more.</p>
-        </li>
-        <li class="lead__card rv">
-          <span class="lead__n">02</span>
-          <h3 class="lead__t">Build Trust</h3>
-          <p>Trust comes from small things done consistently: doing what I said I'd do, sharing the reasoning behind decisions, and giving honest feedback even when it's uncomfortable.</p>
-        </li>
-        <li class="lead__card rv">
-          <span class="lead__n">03</span>
-          <h3 class="lead__t">Use Data Thoughtfully</h3>
-          <p>Data shows me where to look. The people closest to the customer usually tell me why. I lean on both, and I'm wary of any decision that ignores either one.</p>
-        </li>
-        <li class="lead__card rv">
-          <span class="lead__n">04</span>
-          <h3 class="lead__t">Stay Curious</h3>
-          <p>The way people buy keeps changing, and AI is changing it faster. I try to learn alongside my team, test new ideas openly, and make it safe to try something that might not work.</p>
-        </li>
-        <li class="lead__card rv">
-          <span class="lead__n">05</span>
-          <h3 class="lead__t">Own the Outcome</h3>
-          <p>When the team wins, the credit is theirs. When we miss, that starts with me. Either way, we look at what happened honestly and get better from it.</p>
-        </li>
-      </ol>
+      <div class="lead__pick" data-lead>
+        <div class="lead__item is-active">
+          <h3 class="lead__h">
+            <button class="lead__tab" type="button" id="lead-tab-01" aria-controls="lead-panel-01" aria-expanded="true" aria-selected="true">
+              <span class="lead__n">01</span><span class="lead__tab-t">Develop People</span>
+            </button>
+          </h3>
+          <div class="lead__panel" id="lead-panel-01" role="region" aria-labelledby="lead-tab-01">
+            <p class="lead__panel-kicker"><span class="lead__n">01</span> Develop People</p>
+            <p>Every rep is motivated by something different, so I take the time to learn what drives each person. Good coaching should make people need me less over time, not more.</p>
+          </div>
+        </div>
+        <div class="lead__item">
+          <h3 class="lead__h">
+            <button class="lead__tab" type="button" id="lead-tab-02" aria-controls="lead-panel-02" aria-expanded="false" aria-selected="false" tabindex="-1">
+              <span class="lead__n">02</span><span class="lead__tab-t">Build Trust</span>
+            </button>
+          </h3>
+          <div class="lead__panel" id="lead-panel-02" role="region" aria-labelledby="lead-tab-02">
+            <p class="lead__panel-kicker"><span class="lead__n">02</span> Build Trust</p>
+            <p>Trust comes from small things done consistently: doing what I said I'd do, sharing the reasoning behind decisions, and giving honest feedback even when it's uncomfortable.</p>
+          </div>
+        </div>
+        <div class="lead__item">
+          <h3 class="lead__h">
+            <button class="lead__tab" type="button" id="lead-tab-03" aria-controls="lead-panel-03" aria-expanded="false" aria-selected="false" tabindex="-1">
+              <span class="lead__n">03</span><span class="lead__tab-t">Use Data Thoughtfully</span>
+            </button>
+          </h3>
+          <div class="lead__panel" id="lead-panel-03" role="region" aria-labelledby="lead-tab-03">
+            <p class="lead__panel-kicker"><span class="lead__n">03</span> Use Data Thoughtfully</p>
+            <p>Data shows me where to look. The people closest to the customer usually tell me why. I lean on both, and I'm wary of any decision that ignores either one.</p>
+          </div>
+        </div>
+        <div class="lead__item">
+          <h3 class="lead__h">
+            <button class="lead__tab" type="button" id="lead-tab-04" aria-controls="lead-panel-04" aria-expanded="false" aria-selected="false" tabindex="-1">
+              <span class="lead__n">04</span><span class="lead__tab-t">Stay Curious</span>
+            </button>
+          </h3>
+          <div class="lead__panel" id="lead-panel-04" role="region" aria-labelledby="lead-tab-04">
+            <p class="lead__panel-kicker"><span class="lead__n">04</span> Stay Curious</p>
+            <p>The way people buy keeps changing, and AI is changing it faster. I try to learn alongside my team, test new ideas openly, and make it safe to try something that might not work.</p>
+          </div>
+        </div>
+        <div class="lead__item">
+          <h3 class="lead__h">
+            <button class="lead__tab" type="button" id="lead-tab-05" aria-controls="lead-panel-05" aria-expanded="false" aria-selected="false" tabindex="-1">
+              <span class="lead__n">05</span><span class="lead__tab-t">Own the Outcome</span>
+            </button>
+          </h3>
+          <div class="lead__panel" id="lead-panel-05" role="region" aria-labelledby="lead-tab-05">
+            <p class="lead__panel-kicker"><span class="lead__n">05</span> Own the Outcome</p>
+            <p>When the team wins, the credit is theirs. When we miss, that starts with me. Either way, we look at what happened honestly and get better from it.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="sec" id="timeline" aria-labelledby="tl-h">
     <div class="wrap">
-      <p class="kicker rv"><span>04</span> Experience</p>
+      <p class="kicker rv"><span>03</span> Experience</p>
       <h2 class="h2 rv" id="tl-h">Career Experience</h2>
       <p class="sec__intro muted rv">I've spent my career in enterprise sales and account leadership, mostly in HR technology, SaaS, and healthcare tech. Along the way I've built teams, led them through change, and learned how large organizations actually buy.</p>
-      <ol class="tl">
-        <span class="tl__track" aria-hidden="true"><span class="tl__fill"></span></span>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2026</span><span class="tl__y tl__y--end">Present</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org"><a href="career/recruitics.html">Recruitics</a></h3>
-          <p class="tl__role">Vice President of Sales</p>
-          <p class="tl__line">I lead a team of six tenured reps focused on new enterprise business, helping employers solve hard hiring problems with recruitment technology and workforce data.</p>
-          <p class="tl__line">Since joining, I've focused on building a repeatable sales process, sharpening pipeline visibility and forecasting, and putting AI to work in account research, prospecting, and proposals.</p>
-          <a class="tl__more" href="career/recruitics.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2018</span><span class="tl__y tl__y--end">2026</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org"><a href="career/ziprecruiter.html">ZipRecruiter</a></h3>
-          <p class="tl__role">Senior Manager, Enterprise Account Management</p>
-          <p class="tl__line">I joined ZipRecruiter as its fifth enterprise sales hire and earned two promotions over seven and a half years, eventually helping build and lead the enterprise account management team. I managed a multimillion dollar client portfolio and helped move enterprise customers from month to month agreements to annual contracts, which made revenue far more predictable ahead of the company's 2021 direct listing on the NYSE.</p>
-          <a class="tl__more" href="career/ziprecruiter.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2016</span><span class="tl__y tl__y--end">2018</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org"><a href="career/careerbuilder.html">CareerBuilder</a></h3>
-          <p class="tl__role">Account Executive, Enterprise Major Accounts</p>
-          <p class="tl__line">I managed a book of Fortune 500 clients, including large healthcare systems hiring clinical staff at scale. Most of my time went into building executive relationships, finding new ways to grow those accounts, and making sure our technology actually supported each client's long term hiring plans.</p>
-          <a class="tl__more" href="career/careerbuilder.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2015</span><span class="tl__y tl__y--end">2016</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org"><a href="career/sequence-health.html">Sequence Health</a></h3>
-          <p class="tl__role">Director, Customer Success</p>
-          <p class="tl__line">I led an international customer success team supporting hospitals and health systems. Most of my time was spent with healthcare executives, making sure our patient acquisition tools actually delivered on their growth and financial goals, and expanding those partnerships over time.</p>
-          <a class="tl__more" href="career/sequence-health.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2012</span><span class="tl__y tl__y--end">2015</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org"><a href="career/azalea-health.html">Azalea Health</a></h3>
-          <p class="tl__role">National Sales Manager</p>
-          <p class="tl__line">I joined Azalea early and helped build its sales function from the ground up. That meant hiring and leading the team, creating the sales process, and opening new partnership channels that became steady sources of recurring revenue.</p>
-          <a class="tl__more" href="career/azalea-health.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2011</span><span class="tl__y tl__y--end">2012</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org"><a href="career/trizetto.html">TriZetto Provider Solutions</a></h3>
-          <p class="tl__role">Account Executive</p>
-          <p class="tl__line">This is where I learned healthcare from the inside. I ran the full sales cycle for revenue cycle software, helping medical practices tighten claims management, speed up payments, and get clearer financial reporting.</p>
-          <a class="tl__more" href="career/trizetto.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </li>
-      <li class="tl__row rv">
-        <div class="tl__years"><span class="tl__y">2007</span><span class="tl__y tl__y--end">2011</span></div>
-        <div class="tl__dot" aria-hidden="true"></div>
-        <div class="tl__body">
-          <h3 class="tl__org">Earlier Experience</h3>
-          <p class="tl__role">Property Management &amp; Operations</p>
-          <p class="tl__line">I started my career at Perennial Properties in property management. Running properties day to day taught me the basics I still rely on: selling, managing a budget, leading a small team, and keeping customers happy when something goes wrong.</p>
-        </div>
-      </li>
+      <ol class="xp" data-xp>
+        <li class="xp__row is-open">
+          <div class="xp__bar">
+            <span class="xp__years">2026 – Present</span>
+            <h3 class="xp__org tl__org"><a href="career/recruitics.html">Recruitics</a></h3>
+            <span class="xp__role">Vice President of Sales</span>
+            <button class="xp__toggle" type="button" aria-expanded="true" aria-controls="xp-recruitics"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Hide Recruitics details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-recruitics"><div class="xp__detail-in">
+            <p class="tl__line">I lead a team of six tenured reps focused on new enterprise business, helping employers solve hard hiring problems with recruitment technology and workforce data.</p>
+            <p class="tl__line">Since joining, I've focused on building a repeatable sales process, sharpening pipeline visibility and forecasting, and putting AI to work in account research, prospecting, and proposals.</p>
+            <a class="tl__more" href="career/recruitics.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
+          </div></div>
+        </li>
+        <li class="xp__row">
+          <div class="xp__bar">
+            <span class="xp__years">2018 – 2026</span>
+            <h3 class="xp__org tl__org"><a href="career/ziprecruiter.html">ZipRecruiter</a></h3>
+            <span class="xp__role">Senior Manager, Enterprise Account Management</span>
+            <button class="xp__toggle" type="button" aria-expanded="false" aria-controls="xp-ziprecruiter"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Show ZipRecruiter details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-ziprecruiter"><div class="xp__detail-in">
+            <p class="tl__line">I joined ZipRecruiter as its fifth enterprise sales hire and earned two promotions over seven and a half years, eventually helping build and lead the enterprise account management team. I managed a multimillion dollar client portfolio and helped move enterprise customers from month to month agreements to annual contracts, which made revenue far more predictable ahead of the company's 2021 direct listing on the NYSE.</p>
+            <a class="tl__more" href="career/ziprecruiter.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
+          </div></div>
+        </li>
+        <li class="xp__row">
+          <div class="xp__bar">
+            <span class="xp__years">2016 – 2018</span>
+            <h3 class="xp__org tl__org"><a href="career/careerbuilder.html">CareerBuilder</a></h3>
+            <span class="xp__role">Account Executive, Enterprise Major Accounts</span>
+            <button class="xp__toggle" type="button" aria-expanded="false" aria-controls="xp-careerbuilder"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Show CareerBuilder details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-careerbuilder"><div class="xp__detail-in">
+            <p class="tl__line">I managed a book of Fortune 500 clients, including large healthcare systems hiring clinical staff at scale. Most of my time went into building executive relationships, finding new ways to grow those accounts, and making sure our technology actually supported each client's long term hiring plans.</p>
+            <a class="tl__more" href="career/careerbuilder.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
+          </div></div>
+        </li>
+        <li class="xp__row">
+          <div class="xp__bar">
+            <span class="xp__years">2015 – 2016</span>
+            <h3 class="xp__org tl__org"><a href="career/sequence-health.html">Sequence Health</a></h3>
+            <span class="xp__role">Director, Customer Success</span>
+            <button class="xp__toggle" type="button" aria-expanded="false" aria-controls="xp-sequence"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Show Sequence Health details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-sequence"><div class="xp__detail-in">
+            <p class="tl__line">I led an international customer success team supporting hospitals and health systems. Most of my time was spent with healthcare executives, making sure our patient acquisition tools actually delivered on their growth and financial goals, and expanding those partnerships over time.</p>
+            <a class="tl__more" href="career/sequence-health.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
+          </div></div>
+        </li>
+        <li class="xp__row">
+          <div class="xp__bar">
+            <span class="xp__years">2012 – 2015</span>
+            <h3 class="xp__org tl__org"><a href="career/azalea-health.html">Azalea Health</a></h3>
+            <span class="xp__role">National Sales Manager</span>
+            <button class="xp__toggle" type="button" aria-expanded="false" aria-controls="xp-azalea"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Show Azalea Health details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-azalea"><div class="xp__detail-in">
+            <p class="tl__line">I joined Azalea early and helped build its sales function from the ground up. That meant hiring and leading the team, creating the sales process, and opening new partnership channels that became steady sources of recurring revenue.</p>
+            <a class="tl__more" href="career/azalea-health.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
+          </div></div>
+        </li>
+        <li class="xp__row">
+          <div class="xp__bar">
+            <span class="xp__years">2011 – 2012</span>
+            <h3 class="xp__org tl__org"><a href="career/trizetto.html">TriZetto Provider Solutions</a></h3>
+            <span class="xp__role">Account Executive</span>
+            <button class="xp__toggle" type="button" aria-expanded="false" aria-controls="xp-trizetto"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Show TriZetto Provider Solutions details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-trizetto"><div class="xp__detail-in">
+            <p class="tl__line">This is where I learned healthcare from the inside. I ran the full sales cycle for revenue cycle software, helping medical practices tighten claims management, speed up payments, and get clearer financial reporting.</p>
+            <a class="tl__more" href="career/trizetto.html">Explore Experience <span aria-hidden="true">&rarr;</span></a>
+          </div></div>
+        </li>
+        <li class="xp__row">
+          <div class="xp__bar">
+            <span class="xp__years">2007 – 2011</span>
+            <h3 class="xp__org tl__org">Earlier Experience</h3>
+            <span class="xp__role">Property Management &amp; Operations</span>
+            <button class="xp__toggle" type="button" aria-expanded="false" aria-controls="xp-earlier"><span class="xp__toggle-icon" aria-hidden="true"></span><span class="sr-only">Show earlier experience details</span></button>
+          </div>
+          <div class="xp__detail" id="xp-earlier"><div class="xp__detail-in">
+            <p class="tl__line">I started my career at Perennial Properties in property management. Running properties day to day taught me the basics I still rely on: selling, managing a budget, leading a small team, and keeping customers happy when something goes wrong.</p>
+          </div></div>
+        </li>
       </ol>
     </div>
   </section>
 
   <section class="sec dash" id="dashboards" aria-labelledby="dash-h">
     <div class="wrap">
-      <p class="kicker rv"><span>05</span> Applied AI</p>
+      <p class="kicker rv"><span>04</span> Applied AI</p>
       <div class="sec__head"><h2 class="h2 rv" id="dash-h">Applied AI &amp; Business Intelligence</h2><p class="muted rv">I build my own AI tools, mostly around the questions my buyers are trying to answer. How hard is it to hire for this role in this market? What does each hire really cost? Where is talent going? Building these myself keeps me close to the data, sharpens how I sell, and shows me where AI genuinely helps and where it doesn't yet.</p></div>
       <ul class="dash__grid">
       <li class="mc dash__card rv"><a href="https://uaprbot.github.io/rn-dashboard/" target="_blank" rel="noopener noreferrer"><span class="mc__thumb"><img src="assets/img/rn-dashboard-720.jpg?v=2" srcset="assets/img/rn-dashboard-720.jpg?v=2 720w, assets/img/rn-dashboard.jpg?v=2 1440w" sizes="(max-width: 899px) 92vw, 560px" alt="Registered Nurse Workforce Analytics dashboard, Overview tab" width="1440" height="900" loading="lazy" decoding="async"></span><span class="mc__meta"><span class="tag">Dashboard</span><span>Registered nurse hiring</span></span><span class="mc__title">Registered Nurse Workforce Analytics</span><span class="mc__ex">A look at the nursing shortage, state by state. It covers how many RNs are working, what they earn, how long roles take to fill, and what each hire costs, so a hospital can see how it stacks up against its market.</span><span class="dash__cta">Open dashboard <span aria-hidden="true">&nearr;</span></span></a></li>
@@ -435,7 +472,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 
   <section class="sec" id="media" aria-labelledby="media-h">
     <div class="wrap">
-      <p class="kicker rv"><span>06</span> Insights</p>
+      <p class="kicker rv"><span>05</span> Insights</p>
       <div class="sec__head sec__head--row"><h2 class="h2 rv" id="media-h">What I&#x27;m Thinking About</h2><a class="more" href="media/index.html">See all insights <span aria-hidden="true">&rarr;</span></a></div>
       <p class="muted rv">Notes from the field on selling to large organizations, hiring in tight labor markets, and how AI is changing the way sales teams work.</p>
       <ul class="mcs mcs--home">
@@ -462,7 +499,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
     <div class="wrap">
       <div class="speak-band__in">
         <div class="speak-band__copy">
-          <p class="kicker rv"><span>07</span> Speaking</p>
+          <p class="kicker rv"><span>06</span> Speaking</p>
           <h2 class="h2 rv" id="speak-h">Speaking &amp; Media</h2>
           <p class="muted rv">I'm glad to join podcasts, panels, and events, or just have a good conversation over coffee in Atlanta. I speak from the field: what's actually working in enterprise sales, how AI is changing hiring, and what I've learned building and leading sales teams.</p>
           <ul class="speak-band__topics rv">
@@ -483,7 +520,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 
   <section class="sec qa" id="questions" aria-labelledby="qa-h">
     <div class="wrap">
-      <p class="kicker rv"><span>08</span> Questions</p>
+      <p class="kicker rv"><span>07</span> Questions</p>
       <h2 class="h2 rv" id="qa-h">Frequently Asked Questions</h2>
       <p class="muted rv">Straight answers about my background, leadership, and work.</p>
       <div class="qa__list">
@@ -529,7 +566,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 
   <section class="sec contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <p class="kicker rv"><span>09</span> Connect</p>
+      <p class="kicker rv"><span>08</span> Connect</p>
       <h2 class="contact__h rv" id="contact-h">Let&#x27;s Connect</h2>
       <p class="contact__p rv">I enjoy conversations with people who are building businesses, developing teams, exploring new technology, or simply challenging conventional thinking.</p>
       <p class="contact__p rv">Whether you're interested in discussing enterprise sales, artificial intelligence, healthcare technology, or the future of hiring, I'd be happy to connect.</p>
@@ -550,7 +587,8 @@ gtag('config', 'G-JCYM26QJLL');</script>
 </footer>
 <script src="assets/js/lenis.min.js?v=1.3.30" defer></script>
 <script src="assets/site.js?v=20261219" defer></script>
-<script src="assets/js/immersive.js?v=5bab022c" defer></script>
+<script src="assets/home-layout.js?v=20261219g" defer></script>
+<script src="assets/js/immersive.js?v=20261219g" defer></script>
 <script src="assets/js/portrait.js?v=5bab022c" defer></script>
 <script defer src="assets/ask-romeen.js" data-endpoint="https://ai.romeenkhakzad.com/chat"></script>
 <script defer src="assets/hiring-calculator.js"></script>
