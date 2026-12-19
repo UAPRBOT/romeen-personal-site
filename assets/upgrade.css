@@ -1188,3 +1188,11 @@ html.mo-fine .brand__mark.mo-mag {
 
 /* Two remaining career stats should fill the row with no empty third column. */
 .stats.stats--pair { grid-template-columns: repeat(2, 1fr); }
+
+/* A single career stat should not sit in an empty three column row. */
+.stats.stats--single { grid-template-columns: minmax(0, 22rem); }
+
+/* Keep a short phrase value on one line in the narrower mobile stat column. */
+@media (max-width: 899px) {
+  .stats__v--phrase { font-size: 1.15rem; }
+}
