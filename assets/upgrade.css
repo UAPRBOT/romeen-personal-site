@@ -892,7 +892,8 @@ html.mo-fine .brand__mark.mo-mag {
 #bio { padding-bottom: clamp(32px, 4vw, 48px); }
 #glance {
   margin-top: clamp(28px, 4vw, 44px);
-  padding: 0;
+  padding-top: 0;
+  padding-bottom: 0;
   background: transparent;
   color: #0C1015;
 }
