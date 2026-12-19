@@ -1,4 +1,4 @@
-/* Homepage layout: How I Lead picker/accordion and compact Career Experience rows.
+/* Homepage layout: How I Lead picker/accordion and Career Experience rail.
    All copy stays in the HTML. Without this file, every principle and role remains visible. */
 (function () {
   var root = document.documentElement;
@@ -107,28 +107,133 @@
   var xp = document.querySelector('[data-xp]');
   if (xp) {
     xp.classList.add('is-ready');
-    var rows = [].slice.call(xp.querySelectorAll('.xp__row'));
-    var setRow = function (row, open) {
-      row.classList.toggle('is-open', open);
-      var btn = row.querySelector('.xp__toggle');
-      var label = btn.querySelector('.sr-only');
-      var org = row.querySelector('.xp__org');
-      var name = org ? org.textContent.trim() : 'role';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (label) label.textContent = (open ? 'Hide ' : 'Show ') + name + ' details';
+    var stops = [].slice.call(xp.querySelectorAll('[data-xp-stop]'));
+    var panels = [].slice.call(xp.querySelectorAll('.xp__panel'));
+    var prevBtn = xp.querySelector('.xp__nav--prev');
+    var nextBtn = xp.querySelector('.xp__nav--next');
+    var startOdo = xp.querySelector('[data-odo="start"]');
+    var finishOdo = xp.querySelector('[data-odo="finish"]');
+    var indexEl = xp.querySelector('[data-xp-index]');
+    var eraEl = xp.querySelector('[data-xp-era]');
+    var liveEl = xp.querySelector('[data-xp-live]');
+    var stage = xp.querySelector('.xp__stage');
+    var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var activeXp = 0;
+    var touchX = 0;
+    var touchY = 0;
+
+    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    var setDigits = function (root, year) {
+      if (!root || !year || year.length !== 4) return;
+      var cols = root.querySelectorAll('.odo__col');
+      for (var i = 0; i < cols.length && i < 4; i++) {
+        cols[i].setAttribute('data-digit', year.charAt(i));
+      }
     };
-    rows.forEach(function (row) {
-      var btn = row.querySelector('.xp__toggle');
-      var bar = row.querySelector('.xp__bar');
-      setRow(row, row.classList.contains('is-open'));
-      btn.addEventListener('click', function () {
-        setRow(row, !row.classList.contains('is-open'));
+
+    var setNavState = function () {
+      if (prevBtn) prevBtn.setAttribute('aria-disabled', activeXp === 0 ? 'true' : 'false');
+      if (nextBtn) nextBtn.setAttribute('aria-disabled', activeXp === stops.length - 1 ? 'true' : 'false');
+    };
+
+    var activateXp = function (index, focusStop) {
+      if (index < 0) index = 0;
+      if (index >= stops.length) index = stops.length - 1;
+      activeXp = index;
+      var stop = stops[index];
+      var panel = panels[index];
+      var start = stop.getAttribute('data-start') || '';
+      var finish = stop.getAttribute('data-finish') || '';
+      xp.setAttribute('data-index', String(index));
+      xp.setAttribute('data-end', finish === 'Present' ? 'present' : 'year');
+      setDigits(startOdo, start);
+      if (finish !== 'Present') setDigits(finishOdo, finish);
+      stops.forEach(function (item, i) {
+        var on = i === index;
+        item.classList.toggle('is-active', on);
+        item.setAttribute('aria-selected', on ? 'true' : 'false');
+        item.tabIndex = on ? 0 : -1;
       });
-      bar.addEventListener('click', function (ev) {
-        if (ev.target.closest('a, button')) return;
-        setRow(row, !row.classList.contains('is-open'));
+      panels.forEach(function (item, i) {
+        var on = i === index;
+        item.classList.toggle('is-active', on);
+        item.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      if (indexEl) indexEl.textContent = pad2(index + 1);
+      if (eraEl) eraEl.textContent = panel.getAttribute('data-years') || '';
+      if (liveEl) {
+        var org = panel.querySelector('.xp__org');
+        var role = panel.querySelector('.xp__role');
+        liveEl.textContent = (org ? org.textContent.trim() : '') + ', ' + (role ? role.textContent.trim() : '') + ', ' + (panel.getAttribute('data-years') || '');
+      }
+      setNavState();
+      if (!isDesktop() && stop.scrollIntoView) {
+        stop.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMq && reduceMq.matches ? 'auto' : 'smooth' });
+      }
+      if (focusStop && stop) stop.focus();
+    };
+
+    stops.forEach(function (stop, i) {
+      stop.addEventListener('click', function () { activateXp(i, false); });
+      stop.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          activateXp(activeXp + 1, true);
+        } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          activateXp(activeXp - 1, true);
+        } else if (ev.key === 'Home') {
+          ev.preventDefault();
+          activateXp(0, true);
+        } else if (ev.key === 'End') {
+          ev.preventDefault();
+          activateXp(stops.length - 1, true);
+        }
       });
     });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () {
+      if (activeXp > 0) activateXp(activeXp - 1, false);
+    });
+    if (nextBtn) nextBtn.addEventListener('click', function () {
+      if (activeXp < stops.length - 1) activateXp(activeXp + 1, false);
+    });
+
+    xp.addEventListener('keydown', function (ev) {
+      if (ev.target.closest('.xp__stop, .xp__nav')) return;
+      if (ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        activateXp(activeXp + 1, false);
+      } else if (ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        activateXp(activeXp - 1, false);
+      } else if (ev.key === 'Home') {
+        ev.preventDefault();
+        activateXp(0, false);
+      } else if (ev.key === 'End') {
+        ev.preventDefault();
+        activateXp(stops.length - 1, false);
+      }
+    });
+
+    if (stage) {
+      stage.addEventListener('touchstart', function (ev) {
+        if (!ev.changedTouches || !ev.changedTouches[0]) return;
+        touchX = ev.changedTouches[0].clientX;
+        touchY = ev.changedTouches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener('touchend', function (ev) {
+        if (!ev.changedTouches || !ev.changedTouches[0]) return;
+        var dx = ev.changedTouches[0].clientX - touchX;
+        var dy = ev.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+        if (dx < 0) activateXp(activeXp + 1, false);
+        else activateXp(activeXp - 1, false);
+      }, { passive: true });
+    }
+
+    activateXp(0, false);
   }
 
   root.classList.add('home-layout-ready');
