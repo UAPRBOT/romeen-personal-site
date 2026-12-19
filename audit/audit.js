@@ -161,6 +161,7 @@
     workingWellGrid: document.getElementById("workingWellGrid"),
     holdingBackList: document.getElementById("holdingBackList"),
     priorityFixesList: document.getElementById("priorityFixesList"),
+    fixesHeading: document.getElementById("fixesHeading"),
     summaryNoteText: document.getElementById("summaryNoteText"),
     headerPdfBtn: document.getElementById("headerPdfBtn"),
     resultsPdfBtn: document.getElementById("resultsPdfBtn"),
@@ -313,9 +314,20 @@
     });
   }
 
+  function priorityFixesHeading(n) {
+    const count = Number(n) || 0;
+    if (count === 0) return "Priority Fixes";
+    if (count === 1) return "Top Priority Fix";
+    return "Top " + count + " Priority Fixes";
+  }
+
   function renderPriorityFixes(items) {
+    const fixes = items || [];
+    if (el.fixesHeading) {
+      el.fixesHeading.textContent = priorityFixesHeading(fixes.length);
+    }
     clearChildren(el.priorityFixesList);
-    items.forEach((item, idx) => {
+    fixes.forEach((item, idx) => {
       const card = document.createElement("article");
       card.className = "fix-card";
 
@@ -764,12 +776,10 @@
       cursorY += cardH + 8;
     });
 
-    // Top 5 Priority Fixes
-    cursorY += 14;
-    drawSectionHeader(doc, "Top 5 Priority Fixes", margin, cursorY);
-    cursorY += 12;
-
     const fixes = (r.priorityFixes || []).slice(0, 5);
+    cursorY += 14;
+    drawSectionHeader(doc, priorityFixesHeading(fixes.length), margin, cursorY);
+    cursorY += 12;
     fixes.forEach((item, idx) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.6);
