@@ -1,6 +1,6 @@
 {
   "name": "Romeen Khakzad Public Profile Agent",
-  "description": "Public profile assistant representing Romeen Khakzad, Vice President of Sales at Recruitics. Grounded strictly in verified public information from romeenkhakzad.com.",
+  "description": "Public profile assistant representing Romeen Khakzad, an Atlanta based enterprise sales leader and Vice President of Sales at Recruitics. Grounded strictly in verified public information from romeenkhakzad.com.",
   "url": "https://ai.romeenkhakzad.com",
   "version": "1.0.0",
   "documentationUrl": "https://romeenkhakzad.com/llms-full.txt",
