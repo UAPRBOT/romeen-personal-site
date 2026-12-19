@@ -263,7 +263,7 @@
       if (h.closest('.hero')) return; addReveal(h, 'words');
     });
     // blocks
-    [].forEach.call(main.querySelectorAll('.rv, .ch, .mc, .mgroup, .glance__i, .facts > div, .stats li, .story__facts > div, .roles li, .chips, .pn a, .lead, .post p, .post__h'), function (el) {
+    [].forEach.call(main.querySelectorAll('.rv, .ch, .mc, .mgroup, .glance__i, .lead__card, .facts > div, .stats li, .story__facts > div, .roles li, .chips, .pn a, .lead, .post p, .post__h'), function (el) {
       if (el.closest('.hero') || el.__mo_r || el.classList.contains('mo-words')) return;
       if (el.matches('.h2, .h1, .contact__h')) return;
       if (el.querySelector('.ch, .mc, .tl__row, .stats li, .facts > div') && !el.matches('.ch, .mc')) return; // containers: animate children

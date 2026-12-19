@@ -921,7 +921,7 @@ html,body{background:#0C1015}
 .foot{background:#0C1015}
 
 /* light sections */
-#bio,#career{
+#bio,#glance,#career{
   background:#F4F2ED;
   --bg:#F4F2ED; --bg-rgb:244 242 237;
   --ink:#0C1015; --ink-2:#2B323C; --muted:#4F5866; --faint:#6A7380;
@@ -931,7 +931,7 @@ html,body{background:#0C1015}
   --panel:#FFFFFF; --panel-2:#FBFAF7;
   color:#0C1015;
 }
-#bio .h2,#career .h2,#bio .bio__text p,#bio .facts dd{color:#0C1015}
+#bio .h2,#glance .h2,#career .h2,#bio .bio__text p,#bio .facts dd{color:#0C1015}
 #bio .facts dt,#career .muted{color:#4F5866}
 #career .ch__link{background:#FFFFFF;border-color:rgba(12,16,21,.10);box-shadow:0 1px 0 rgba(12,16,21,.04),0 18px 40px -28px rgba(12,16,21,.35)}
 #career .ch__link:hover{border-color:#9C8659;background:#FFFFFF}
@@ -957,7 +957,7 @@ html.mo #bio .mo-lit .mo-wi.on{opacity:1}
 .kicker span,.ch__num,.tl__y{color:#C5AD82}
 #career .ch__num{color:#7A6642}
 .hero__line,.tl__line,.mc__meta,.muted{color:#A0A8B5}
-#bio .muted,#career .muted{color:#4F5866}
+#bio .muted,#glance .muted,#career .muted{color:#4F5866}
 
 /* photo frame: champagne hairline, slate offset block; the photo itself is untouched */
 .hero__photo-frame,.story__photo .hero__photo-frame,.team__frame{outline-color:rgba(197,173,130,.75);background:#1B222C}
