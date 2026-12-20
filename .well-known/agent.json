@@ -29,12 +29,17 @@
   "endpoints": {
     "health": "https://ai.romeenkhakzad.com/health",
     "agentProfile": "https://ai.romeenkhakzad.com/agent",
-    "chat": "https://ai.romeenkhakzad.com/chat"
+    "chat": "https://ai.romeenkhakzad.com/chat",
+    "mcp": "https://ai.romeenkhakzad.com/mcp"
   },
   "resources": {
     "llmsTxt": "https://romeenkhakzad.com/llms.txt",
     "llmsFullTxt": "https://romeenkhakzad.com/llms-full.txt",
     "resumeJson": "https://romeenkhakzad.com/resume.json",
+    "did": "did:web:romeenkhakzad.com",
+    "didDocument": "https://romeenkhakzad.com/.well-known/did.json",
+    "resumeJws": "https://romeenkhakzad.com/resume.jws",
+    "resumeProof": "https://romeenkhakzad.com/resume-proof.json",
     "website": "https://romeenkhakzad.com/",
     "linkedin": "https://www.linkedin.com/in/romeen-khakzad-73614349"
   },

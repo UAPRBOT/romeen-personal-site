@@ -44,16 +44,20 @@ Romeen believes effective leadership starts with curiosity, accountability, and 
 
 - [Full Profile Brief (Markdown)](https://romeenkhakzad.com/llms-full.txt): Complete public career history, verified metrics, dashboards, and insights.
 - [Structured Resume (JSON Resume v1)](https://romeenkhakzad.com/resume.json): Machine parseable work history, highlights, skills, education, and projects.
+- [Domain Identity (DID)](https://romeenkhakzad.com/.well-known/did.json): Public DID document for did:web:romeenkhakzad.com.
+- [Signed Resume (JWS)](https://romeenkhakzad.com/resume.jws): Compact JWS of resume.json signed with the domain identity key.
+- [Resume Proof](https://romeenkhakzad.com/resume-proof.json): SHA-256 digest and verification metadata for the signed resume.
 - [Agent Card (A2A)](https://romeenkhakzad.com/.well-known/agent.json): Capabilities and public endpoint metadata for outside AI agents.
+- [Read-only MCP Endpoint](https://ai.romeenkhakzad.com/mcp): Public read-only Model Context Protocol endpoint for outside agents.
 
 ## Career
 
 - [Recruitics, March 2026 to present](https://romeenkhakzad.com/career/recruitics.html): Vice President of Sales. Leads enterprise sales and new business development, helping organizations address complex hiring challenges through recruitment technology, workforce intelligence, and data driven strategies. Also develops repeatable sales processes, improves pipeline visibility and forecasting, and integrates AI into account research, prospect engagement, and proposal development.
-- [ZipRecruiter, August 2018 to January 2026](https://romeenkhakzad.com/career/ziprecruiter.html): Senior Manager, Enterprise Account Management. Fifth enterprise sales hire, earned two promotions over seven and a half years, managed a $30M portfolio across 400 enterprise clients, lifted retention from 85% to 97%, delivered 30% annual revenue growth for four consecutive years, and earned 2023 President's Club recognition. Helped transition enterprise customers from month to month agreements to annual contracts ahead of ZipRecruiter's 2021 direct listing on the NYSE.
-- [CareerBuilder, November 2016 to August 2018](https://romeenkhakzad.com/career/careerbuilder.html): Account Executive, Enterprise Major Accounts. Partnered with Fortune 500 organizations on recruitment technology and workforce solutions, achieved 117% of annual quota, generated $850K in new business on a $1.7M book, and earned President's Council recognition.
-- [Sequence Health, August 2015 to October 2016](https://romeenkhakzad.com/career/sequence-health.html): Director, Customer Success. Led 40 team members across three countries overseeing a $12M portfolio of 34 hospitals and health systems, generating $3M ARR against a $2M goal.
-- [Azalea Health, July 2012 to July 2015](https://romeenkhakzad.com/career/azalea-health.html): National Sales Manager. Helped establish sales and business development operations, built a 6 person sales and BDR team, established 10 vendor partnerships, and added $250K ARR.
-- [TriZetto Provider Solutions, July 2011 to July 2012](https://romeenkhakzad.com/career/trizetto.html): Account Executive. Managed the full sales cycle for healthcare software and achieved 103% of a $750K annual quota.
+- [ZipRecruiter, August 2018 to January 2026](https://romeenkhakzad.com/career/ziprecruiter.html): Senior Manager, Enterprise Account Management. Fifth enterprise sales hire, earned two promotions over seven and a half years, led 11 account managers across 400 enterprise clients, lifted retention from 85% to 97%, grew the enterprise book year after year, and earned 2023 President's Club recognition. Helped transition enterprise customers from month to month agreements to annual contracts ahead of ZipRecruiter's 2021 direct listing on the NYSE.
+- [CareerBuilder, November 2016 to August 2018](https://romeenkhakzad.com/career/careerbuilder.html): Account Executive, Enterprise Major Accounts. Partnered with Fortune 500 organizations on recruitment technology and workforce solutions, achieved 117% of annual quota, managed a book of Fortune 500 clients, and earned President's Council recognition.
+- [Sequence Health, August 2015 to October 2016](https://romeenkhakzad.com/career/sequence-health.html): Director, Customer Success. Led 40 team members across three countries supporting 34 hospitals and health systems, and finished at 150% of the annual revenue goal.
+- [Azalea Health, July 2012 to July 2015](https://romeenkhakzad.com/career/azalea-health.html): National Sales Manager. Helped establish sales and business development operations, built a 6 person sales and BDR team, and established 10 vendor partnerships.
+- [TriZetto Provider Solutions, July 2011 to July 2012](https://romeenkhakzad.com/career/trizetto.html): Account Executive. Managed the full sales cycle for healthcare software and achieved 103% of annual quota.
 - Earlier Experience, 2007 to 2011: Property Management and Operations at Perennial Properties and CVA Realty. Foundation in sales, financial management, team leadership, and customer relationships.
 
 ## Applied AI and Business Intelligence
