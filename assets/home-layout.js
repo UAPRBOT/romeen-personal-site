@@ -111,11 +111,18 @@
     var story = xp.querySelector('.xp__story');
     var indexEl = xp.querySelector('[data-xp-index]');
     var eraEl = xp.querySelector('[data-xp-era]');
+    var eraEndEl = xp.querySelector('[data-xp-era-end]');
+    var odoCols = [].slice.call(xp.querySelectorAll('[data-odo-col]'));
     var liveEl = xp.querySelector('[data-xp-live]');
     var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var activeXp = 0;
     var ticking = false;
     var pinnedJump = -1;
+    var odoPos = [2, 0, 2, 6];
+    var startYears = cards.map(function (card) {
+      var years = card.getAttribute('data-years') || '';
+      return parseInt(years.slice(0, 4), 10) || 0;
+    });
     var reduced = function () { return !!(reduceMq && reduceMq.matches); };
     var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
     var clamp = function (n, min, max) { return Math.max(min, Math.min(max, n)); };
@@ -133,7 +140,11 @@
       activeXp = index;
       var card = cards[index];
       xp.setAttribute('data-index', String(index));
-      cards.forEach(function (item, i) { item.classList.toggle('is-active', i === index); });
+      cards.forEach(function (item, i) {
+        item.classList.toggle('is-active', i === index);
+        item.classList.toggle('is-past', i < index);
+        item.classList.toggle('is-ahead', i > index);
+      });
       jumps.forEach(function (item, i) {
         var on = i === index;
         item.classList.toggle('is-active', on);
@@ -144,6 +155,11 @@
       if (eraEl && card) {
         var nextEra = card.getAttribute('data-years') || '';
         if (eraEl.textContent !== nextEra) eraEl.textContent = nextEra;
+      }
+      if (eraEndEl && card) {
+        var years = card.getAttribute('data-years') || '';
+        var endLabel = years.indexOf('Present') !== -1 ? 'Present' : years.slice(-4);
+        if (eraEndEl.textContent !== endLabel) eraEndEl.textContent = endLabel;
       }
       if (liveEl && card) {
         var org = card.querySelector('.xp__org');
@@ -160,6 +176,64 @@
       var travel = Math.max(1, rect.height - vh * 0.28);
       var progress = clamp((start - rect.top) / travel, 0, 1);
       xp.style.setProperty('--xp-progress', progress.toFixed(4));
+    };
+
+    var followDigit = function (prev, digit) {
+      var current = ((prev % 10) + 10) % 10;
+      var delta = digit - current;
+      if (delta > 5) delta -= 10;
+      if (delta < -5) delta += 10;
+      var next = prev + delta;
+      if (next < 0) next += 10;
+      if (next >= 20) next -= 10;
+      return next;
+    };
+
+    var placeDigit = function (value, place) {
+      if (reduced() || place === 1) {
+        var ones = value % 10;
+        return ones < 0 ? ones + 10 : ones;
+      }
+      var digit = Math.floor(value / place) % 10;
+      var lower = value % place;
+      if (lower > place - 1) digit += lower - (place - 1);
+      return digit;
+    };
+
+    var setOdometer = function (yearValue) {
+      if (!odoCols.length) return;
+      var places = [1000, 100, 10, 1];
+      for (var i = 0; i < 4; i++) {
+        var digit = placeDigit(yearValue, places[i]);
+        if (digit < 0) digit += 10;
+        odoPos[i] = reduced() ? digit : followDigit(odoPos[i], digit);
+        odoCols[i].style.setProperty('--odo-pos', odoPos[i].toFixed(3));
+      }
+    };
+
+    var scrollYear = function () {
+      if (!cards.length) return startYears[0] || 2026;
+      if (pinnedJump >= 0) return startYears[pinnedJump] || startYears[0];
+      var vh = window.innerHeight || 1;
+      var trigger = Math.max(headerOffset() + 18, Math.round(vh * 0.26));
+      if (cards[0].getBoundingClientRect().top >= trigger) return startYears[0];
+      var last = cards.length - 1;
+      if (cards[last].getBoundingClientRect().top <= trigger) return startYears[last];
+      for (var i = 0; i < last; i++) {
+        var topA = cards[i].getBoundingClientRect().top;
+        var topB = cards[i + 1].getBoundingClientRect().top;
+        if (trigger >= topA && trigger < topB) {
+          var span = Math.max(1, topB - topA);
+          var t = clamp((trigger - topA) / span, 0, 1);
+          return startYears[i] + (startYears[i + 1] - startYears[i]) * t;
+        }
+      }
+      return startYears[activeXp] || startYears[0];
+    };
+
+    var updateYearRoll = function () {
+      var yearValue = reduced() ? (startYears[activeXp] || startYears[0]) : scrollYear();
+      setOdometer(yearValue);
     };
 
     var pickActive = function () {
@@ -198,6 +272,7 @@
       ticking = false;
       updateProgress();
       pickActive();
+      updateYearRoll();
     };
 
     var requestTick = function () {
@@ -226,6 +301,7 @@
         ev.preventDefault();
         pinnedJump = i;
         setActive(i);
+        updateYearRoll();
         scrollToCard(card);
         if (history.pushState) history.pushState(null, '', '#' + card.id);
       });
@@ -243,6 +319,7 @@
     }
 
     if (reduced()) cards.forEach(function (card) { card.classList.add('is-in'); });
+    setOdometer(startYears[0] || 2026);
 
     var releasePin = function () { pinnedJump = -1; };
     window.addEventListener('wheel', releasePin, { passive: true });
