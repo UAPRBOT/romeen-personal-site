@@ -29,6 +29,14 @@
   gap: 12px;
 }
 
+.reading-shelf__grid:has(> .reading-card:only-child) {
+  grid-template-columns: minmax(0, 32rem);
+}
+
+.reading-shelf__grid:has(> .reading-card:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .reading-card {
   display: flex;
   flex-direction: column;
@@ -66,6 +74,14 @@
   font-size: 0.95rem;
 }
 
+.reading-shelf__grid:has(> .reading-card:only-child) .reading-card {
+  padding: 24px 24px 22px;
+}
+
+.reading-shelf__grid:has(> .reading-card:only-child) .reading-card__title {
+  font-size: clamp(1.35rem, 1.15rem + 0.5vw, 1.7rem);
+}
+
 .reading-card__take {
   margin: 14px 0 0;
   color: var(--muted);
@@ -99,17 +115,25 @@
 }
 
 @media (max-width: 1100px) {
-  .reading-shelf__grid {
+  .reading-shelf__grid,
+  .reading-shelf__grid:has(> .reading-card:nth-child(2):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reading-shelf__grid:has(> .reading-card:only-child) {
+    grid-template-columns: minmax(0, 32rem);
   }
 }
 
 @media (max-width: 720px) {
-  .reading-shelf__grid {
+  .reading-shelf__grid,
+  .reading-shelf__grid:has(> .reading-card:only-child),
+  .reading-shelf__grid:has(> .reading-card:nth-child(2):last-child) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .reading-card {
+  .reading-card,
+  .reading-shelf__grid:has(> .reading-card:only-child) .reading-card {
     padding: 18px 16px 16px;
   }
 }
