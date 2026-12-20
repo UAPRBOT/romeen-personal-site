@@ -16,7 +16,7 @@
       "publicKeyJwk": {
         "kty": "OKP",
         "crv": "Ed25519",
-        "x": vjf2n_KtzaLR-MqEZt44bwuyZRs6GGD0Zrxr5R4BXL0
+        "x": "vjf2n_KtzaLR-MqEZt44bwuyZRs6GGD0Zrxr5R4BXL0"
       }
     }
   ],
