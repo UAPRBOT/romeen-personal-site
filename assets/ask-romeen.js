@@ -24,7 +24,7 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261220b";
+  const CSS_VERSION = "20261220c";
   const TTS_MAX_CHARS = 1200;
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
@@ -46,17 +46,18 @@
 
   const container = document.createElement("div");
   container.innerHTML = `
-    <button class="launcher" type="button" aria-label="Open Ask Romeen's AI chat" aria-expanded="false">
+    <button class="launcher" type="button" aria-label="Chat or listen with Romeen's AI" aria-expanded="false">
       <span class="launcher-dot" aria-hidden="true"></span>
-      <span>Ask Romeen's AI</span>
+      <span class="launcher-label launcher-label-full">Chat or listen with Romeen's AI</span>
+      <span class="launcher-label launcher-label-short">Romeen's AI · Chat &amp; Audio</span>
     </button>
-    <section class="drawer" role="dialog" aria-label="Ask Romeen's AI" aria-hidden="true" hidden>
+    <section class="drawer" role="dialog" aria-label="Chat or listen with Romeen's AI" aria-hidden="true" hidden>
       <header class="header">
         <div class="header-left">
           <div class="avatar" aria-hidden="true">RK</div>
           <div class="header-text">
             <div class="title">Ask Romeen's AI</div>
-            <div class="subtitle">Public profile assistant · Grok</div>
+            <div class="subtitle">Chat or listen to replies from Romeen's AI</div>
           </div>
         </div>
         <button class="close-btn" type="button" aria-label="Close chat">&times;</button>
