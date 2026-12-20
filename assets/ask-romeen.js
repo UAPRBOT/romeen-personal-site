@@ -24,7 +24,7 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261220c";
+  const CSS_VERSION = "20261220d";
   const TTS_MAX_CHARS = 1200;
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
@@ -46,18 +46,17 @@
 
   const container = document.createElement("div");
   container.innerHTML = `
-    <button class="launcher" type="button" aria-label="Chat or listen with Romeen's AI" aria-expanded="false">
+    <button class="launcher" type="button" aria-label="Talk with Romeen's AI" aria-expanded="false">
       <span class="launcher-dot" aria-hidden="true"></span>
-      <span class="launcher-label launcher-label-full">Chat or listen with Romeen's AI</span>
-      <span class="launcher-label launcher-label-short">Romeen's AI · Chat &amp; Audio</span>
+      <span class="launcher-label">Talk with Romeen's AI</span>
     </button>
-    <section class="drawer" role="dialog" aria-label="Chat or listen with Romeen's AI" aria-hidden="true" hidden>
+    <section class="drawer" role="dialog" aria-label="Talk with Romeen's AI" aria-hidden="true" hidden>
       <header class="header">
         <div class="header-left">
           <div class="avatar" aria-hidden="true">RK</div>
           <div class="header-text">
             <div class="title">Ask Romeen's AI</div>
-            <div class="subtitle">Chat or listen to replies from Romeen's AI</div>
+            <div class="subtitle">Have a conversation with Romeen's AI by text or voice.</div>
           </div>
         </div>
         <button class="close-btn" type="button" aria-label="Close chat">&times;</button>
@@ -68,6 +67,7 @@
           <input class="input" type="text" maxlength="500" placeholder="Ask about Romeen's experience or projects..." autocomplete="off" />
           <button class="send-btn" type="submit">Send</button>
         </div>
+        <p class="mic-note" hidden></p>
         <div class="footer">
           <span>Powered by Grok · Grounded in public profile</span>
           <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -87,6 +87,13 @@
   const form = shadow.querySelector(".composer");
   const input = shadow.querySelector(".input");
   const sendBtn = shadow.querySelector(".send-btn");
+  const inputRow = shadow.querySelector(".input-row");
+  const micNote = shadow.querySelector(".mic-note");
+  const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let micBtn = null;
+  let recognition = null;
+  let listening = false;
+  let speechBase = "";
 
   const history = [];
   let busy = false;
@@ -413,6 +420,125 @@
     }
   }
 
+  function micIcon() {
+    const svg = svgEl("svg", {
+      viewBox: "0 0 16 16",
+      width: "15",
+      height: "15",
+      "aria-hidden": "true",
+      focusable: "false",
+    });
+    svg.appendChild(
+      svgEl("path", {
+        fill: "currentColor",
+        d: "M8 1.6c1.3 0 2.3 1 2.3 2.3v3.4c0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3V3.9C5.7 2.6 6.7 1.6 8 1.6zm-3.7 5.6c.3 0 .6.3.6.6 0 1.7 1.4 3.1 3.1 3.1s3.1-1.4 3.1-3.1c0-.3.3-.6.6-.6s.6.3.6.6c0 2.1-1.5 3.8-3.5 4.2v1.3h1.5c.3 0 .6.3.6.6s-.3.6-.6.6H5.7c-.3 0-.6-.3-.6-.6s.3-.6.6-.6H7.2V12c-2-.4-3.5-2.1-3.5-4.2 0-.3.3-.6.6-.6z",
+      })
+    );
+    return svg;
+  }
+
+  function showMicNote(message) {
+    micNote.hidden = false;
+    micNote.textContent = message;
+  }
+
+  function clearMicNote() {
+    micNote.hidden = true;
+    micNote.textContent = "";
+  }
+
+  function setMicIdle() {
+    listening = false;
+    if (!micBtn) return;
+    micBtn.classList.remove("is-listening");
+    micBtn.setAttribute("aria-pressed", "false");
+    micBtn.setAttribute("aria-label", "Speak your question");
+  }
+
+  function setMicListening() {
+    listening = true;
+    if (!micBtn) return;
+    micBtn.classList.add("is-listening");
+    micBtn.setAttribute("aria-pressed", "true");
+    micBtn.setAttribute("aria-label", "Stop listening");
+  }
+
+  function stopListening() {
+    if (!recognition || !listening) {
+      setMicIdle();
+      return;
+    }
+    try {
+      recognition.stop();
+    } catch {}
+    setMicIdle();
+  }
+
+  function applySpeechTranscript(event) {
+    let spoken = "";
+    for (let i = 0; i < event.results.length; i += 1) {
+      spoken += event.results[i][0].transcript;
+    }
+    const next = (speechBase ? speechBase + " " : "") + spoken.trim();
+    input.value = next.slice(0, 500);
+  }
+
+  function setupSpeechInput() {
+    if (typeof SpeechRecognitionCtor !== "function") return;
+
+    micBtn = document.createElement("button");
+    micBtn.type = "button";
+    micBtn.className = "mic-btn";
+    micBtn.setAttribute("aria-label", "Speak your question");
+    micBtn.setAttribute("aria-pressed", "false");
+    micBtn.appendChild(micIcon());
+    inputRow.insertBefore(micBtn, sendBtn);
+
+    recognition = new SpeechRecognitionCtor();
+    recognition.lang = "en-US";
+    recognition.interimResults = true;
+    recognition.continuous = true;
+    recognition.maxAlternatives = 1;
+
+    recognition.addEventListener("result", (event) => {
+      applySpeechTranscript(event);
+    });
+
+    recognition.addEventListener("error", (event) => {
+      const code = event && event.error;
+      if (code === "not-allowed" || code === "service-not-allowed") {
+        showMicNote("Microphone access was blocked. You can still type your question.");
+      } else if (code === "no-speech") {
+        showMicNote("No speech was heard. You can still type your question.");
+      } else if (code !== "aborted") {
+        showMicNote("Voice input is unavailable right now. You can still type your question.");
+      }
+      setMicIdle();
+    });
+
+    recognition.addEventListener("end", () => {
+      setMicIdle();
+    });
+
+    micBtn.addEventListener("click", () => {
+      if (listening) {
+        stopListening();
+        return;
+      }
+      clearMicNote();
+      stopActivePlayback();
+      speechBase = input.value.trim();
+      try {
+        recognition.start();
+        setMicListening();
+        input.focus();
+      } catch {
+        setMicIdle();
+        showMicNote("Voice input is unavailable right now. You can still type your question.");
+      }
+    });
+  }
+
   function setOpen(next) {
     if (!cssReady) {
       pendingOpen = !!next;
@@ -427,6 +553,7 @@
       void drawer.offsetWidth;
       drawer.classList.add("open");
     } else {
+      stopListening();
       drawer.classList.remove("open");
       closeTimer = setTimeout(() => {
         if (!drawer.classList.contains("open")) drawer.hidden = true;
@@ -515,12 +642,20 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    stopListening();
     sendQuestion(input.value);
   });
 
-  window.addEventListener("pagehide", revokeBlobUrls);
-  window.addEventListener("beforeunload", revokeBlobUrls);
+  window.addEventListener("pagehide", () => {
+    stopListening();
+    revokeBlobUrls();
+  });
+  window.addEventListener("beforeunload", () => {
+    stopListening();
+    revokeBlobUrls();
+  });
 
+  setupSpeechInput();
   renderWelcome();
 
   window.AskRomeenAI = {
@@ -531,6 +666,7 @@
       return sendQuestion(q);
     },
     clear: () => {
+      stopListening();
       revokeBlobUrls();
       history.length = 0;
       messagesEl.replaceChildren();
