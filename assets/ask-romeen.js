@@ -24,7 +24,7 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261220a";
+  const CSS_VERSION = "20261220b";
   const TTS_MAX_CHARS = 1200;
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
@@ -200,6 +200,7 @@
     if (!statusEl) return;
     statusEl.textContent = message;
     statusEl.classList.add("is-error");
+    messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
   function stopActivePlayback() {
