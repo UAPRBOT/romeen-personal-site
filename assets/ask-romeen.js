@@ -5,6 +5,8 @@
   const scriptEl = document.currentScript;
   const endpoint =
     scriptEl?.getAttribute("data-endpoint") || "https://ai.romeenkhakzad.com/chat";
+  const ttsEndpoint =
+    scriptEl?.getAttribute("data-tts-endpoint") || "https://ai.romeenkhakzad.com/tts";
   const demoMode = scriptEl?.getAttribute("data-demo") === "true";
 
   const STARTERS = [
@@ -22,7 +24,8 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261219b";
+  const CSS_VERSION = "20261220a";
+  const TTS_MAX_CHARS = 1200;
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
     if (/[?&]v=/.test(raw)) return raw;
@@ -68,6 +71,7 @@
           <span>Powered by Grok · Grounded in public profile</span>
           <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+        <p class="voice-note">AI voice trained on Romeen's voice.</p>
       </form>
     </section>
   `;
@@ -90,6 +94,10 @@
   let pendingOpen = false;
   let closeTimer = 0;
   const CLOSE_MS = 240;
+  const blobUrls = new Set();
+  const ttsCache = new WeakMap();
+  let activePlayback = null;
+  let ttsRequestId = 0;
 
   drawer.hidden = true;
 
@@ -113,10 +121,254 @@
     }
   }
 
+  function svgEl(name, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attrs)) {
+      el.setAttribute(key, value);
+    }
+    return el;
+  }
+
+  function speakerIcon() {
+    const svg = svgEl("svg", {
+      viewBox: "0 0 16 16",
+      width: "13",
+      height: "13",
+      "aria-hidden": "true",
+      focusable: "false",
+    });
+    svg.appendChild(
+      svgEl("path", {
+        fill: "currentColor",
+        d: "M2.2 6.1h2.1L7.6 3.4c.4-.3 1-.1 1 .4v8.4c0 .5-.6.7-1 .4L4.3 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7zm8.1.3c.3-.3.8-.3 1.1 0 1.2 1.2 1.2 3.1 0 4.3-.3.3-.8.3-1.1 0s-.3-.8 0-1.1c.6-.6.6-1.5 0-2.1-.3-.3-.3-.8 0-1.1zm2.1-2.1c.3-.3.8-.3 1.1 0 2.3 2.3 2.3 6.1 0 8.4-.3.3-.8.3-1.1 0s-.3-.8 0-1.1c1.7-1.7 1.7-4.5 0-6.2-.3-.3-.3-.8 0-1.1z",
+      })
+    );
+    return svg;
+  }
+
+  function stopIcon() {
+    const svg = svgEl("svg", {
+      viewBox: "0 0 16 16",
+      width: "13",
+      height: "13",
+      "aria-hidden": "true",
+      focusable: "false",
+    });
+    svg.appendChild(
+      svgEl("rect", {
+        x: "4",
+        y: "4",
+        width: "8",
+        height: "8",
+        rx: "1.2",
+        fill: "currentColor",
+      })
+    );
+    return svg;
+  }
+
+  function setListenButtonIdle(button) {
+    button.disabled = false;
+    button.classList.remove("is-playing", "is-loading");
+    button.setAttribute("aria-label", "Listen to this reply");
+    button.replaceChildren(speakerIcon(), document.createTextNode("Listen"));
+  }
+
+  function setListenButtonLoading(button) {
+    button.disabled = true;
+    button.classList.remove("is-playing");
+    button.classList.add("is-loading");
+    button.setAttribute("aria-label", "Loading audio");
+    button.replaceChildren(document.createTextNode("Loading audio..."));
+  }
+
+  function setListenButtonPlaying(button) {
+    button.disabled = false;
+    button.classList.remove("is-loading");
+    button.classList.add("is-playing");
+    button.setAttribute("aria-label", "Stop playback");
+    button.replaceChildren(stopIcon(), document.createTextNode("Stop"));
+  }
+
+  function clearStatus(statusEl) {
+    if (!statusEl) return;
+    statusEl.textContent = "";
+    statusEl.classList.remove("is-error");
+  }
+
+  function showStatus(statusEl, message) {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.add("is-error");
+  }
+
+  function stopActivePlayback() {
+    if (!activePlayback) return;
+    const { audio, button, statusEl } = activePlayback;
+    audio.pause();
+    audio.removeAttribute("src");
+    try {
+      audio.load();
+    } catch {}
+    setListenButtonIdle(button);
+    clearStatus(statusEl);
+    activePlayback = null;
+  }
+
+  function revokeBlobUrls() {
+    ttsRequestId += 1;
+    stopActivePlayback();
+    for (const url of blobUrls) {
+      URL.revokeObjectURL(url);
+    }
+    blobUrls.clear();
+  }
+
+  function trimForTts(text) {
+    const raw = String(text || "").trim();
+    if (raw.length <= TTS_MAX_CHARS) return raw;
+    const slice = raw.slice(0, TTS_MAX_CHARS);
+    const sentenceEnd = Math.max(
+      slice.lastIndexOf(". "),
+      slice.lastIndexOf("! "),
+      slice.lastIndexOf("? "),
+      slice.lastIndexOf(".\n"),
+      slice.lastIndexOf("!\n"),
+      slice.lastIndexOf("?\n")
+    );
+    if (sentenceEnd >= 80) return slice.slice(0, sentenceEnd + 1).trim();
+    const lastBreak = Math.max(slice.lastIndexOf(" "), slice.lastIndexOf("\n"));
+    if (lastBreak >= 80) return slice.slice(0, lastBreak).trim();
+    return slice.trim();
+  }
+
+  function ttsErrorMessage(status) {
+    if (status === 503) return "Voice playback is not enabled yet.";
+    if (status === 429) return "Voice limit reached for now. You can keep chatting in text.";
+    return "Audio playback unavailable right now.";
+  }
+
+  async function playCachedAudio(bubble, button, statusEl, blobUrl) {
+    stopActivePlayback();
+    const audio = new Audio(blobUrl);
+    activePlayback = { audio, button, statusEl, bubble };
+    setListenButtonPlaying(button);
+    clearStatus(statusEl);
+
+    const finish = () => {
+      if (activePlayback && activePlayback.audio === audio) {
+        setListenButtonIdle(button);
+        activePlayback = null;
+      }
+    };
+
+    audio.addEventListener("ended", finish);
+    audio.addEventListener("error", () => {
+      if (activePlayback && activePlayback.audio === audio) {
+        setListenButtonIdle(button);
+        showStatus(statusEl, "Audio playback unavailable right now.");
+        activePlayback = null;
+      }
+    });
+
+    try {
+      await audio.play();
+    } catch {
+      if (activePlayback && activePlayback.audio === audio) {
+        setListenButtonIdle(button);
+        showStatus(statusEl, "Audio playback unavailable right now.");
+        activePlayback = null;
+      }
+    }
+  }
+
+  async function onListenClick(bubble, button, statusEl, text) {
+    if (button.disabled) return;
+    if (activePlayback && activePlayback.button === button) {
+      stopActivePlayback();
+      return;
+    }
+
+    const cached = ttsCache.get(bubble);
+    if (cached) {
+      await playCachedAudio(bubble, button, statusEl, cached);
+      return;
+    }
+
+    const requestId = ++ttsRequestId;
+    stopActivePlayback();
+    clearStatus(statusEl);
+    setListenButtonLoading(button);
+
+    try {
+      const res = await fetch(ttsEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: trimForTts(text) }),
+      });
+      if (!res.ok) {
+        const err = new Error(ttsErrorMessage(res.status));
+        err.status = res.status;
+        throw err;
+      }
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) {
+        throw new Error("Audio playback unavailable right now.");
+      }
+      const blobUrl = URL.createObjectURL(blob);
+      blobUrls.add(blobUrl);
+      ttsCache.set(bubble, blobUrl);
+
+      if (requestId !== ttsRequestId) {
+        setListenButtonIdle(button);
+        return;
+      }
+      await playCachedAudio(bubble, button, statusEl, blobUrl);
+    } catch (err) {
+      if (requestId !== ttsRequestId) {
+        setListenButtonIdle(button);
+        return;
+      }
+      setListenButtonIdle(button);
+      showStatus(
+        statusEl,
+        (err && err.message) || "Audio playback unavailable right now."
+      );
+    }
+  }
+
+  function attachListenControls(bubble, text) {
+    const row = document.createElement("div");
+    row.className = "listen-row";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "listen-btn";
+    setListenButtonIdle(button);
+
+    const statusEl = document.createElement("div");
+    statusEl.className = "listen-status";
+    statusEl.setAttribute("role", "status");
+
+    button.addEventListener("click", () => {
+      onListenClick(bubble, button, statusEl, text);
+    });
+
+    row.appendChild(button);
+    row.appendChild(statusEl);
+    bubble.appendChild(row);
+  }
+
   function addMessage(role, text) {
     const bubble = document.createElement("div");
     bubble.className = "msg " + role;
-    appendSafeText(bubble, text);
+    const textEl = document.createElement("div");
+    textEl.className = "msg-text";
+    appendSafeText(textEl, text);
+    bubble.appendChild(textEl);
+    if (role === "assistant") {
+      attachListenControls(bubble, text);
+    }
     messagesEl.appendChild(bubble);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     return bubble;
@@ -264,6 +516,9 @@
     sendQuestion(input.value);
   });
 
+  window.addEventListener("pagehide", revokeBlobUrls);
+  window.addEventListener("beforeunload", revokeBlobUrls);
+
   renderWelcome();
 
   window.AskRomeenAI = {
@@ -272,6 +527,12 @@
     ask: (q) => {
       setOpen(true);
       return sendQuestion(q);
+    },
+    clear: () => {
+      revokeBlobUrls();
+      history.length = 0;
+      messagesEl.replaceChildren();
+      renderWelcome();
     },
   };
 
