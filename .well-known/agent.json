@@ -35,6 +35,10 @@
     "llmsTxt": "https://romeenkhakzad.com/llms.txt",
     "llmsFullTxt": "https://romeenkhakzad.com/llms-full.txt",
     "resumeJson": "https://romeenkhakzad.com/resume.json",
+    "did": "did:web:romeenkhakzad.com",
+    "didDocument": "https://romeenkhakzad.com/.well-known/did.json",
+    "resumeJws": "https://romeenkhakzad.com/resume.jws",
+    "resumeProof": "https://romeenkhakzad.com/resume-proof.json",
     "website": "https://romeenkhakzad.com/",
     "linkedin": "https://www.linkedin.com/in/romeen-khakzad-73614349"
   },

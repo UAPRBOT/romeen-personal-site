@@ -44,6 +44,9 @@ Romeen believes effective leadership starts with curiosity, accountability, and 
 
 - [Full Profile Brief (Markdown)](https://romeenkhakzad.com/llms-full.txt): Complete public career history, verified metrics, dashboards, and insights.
 - [Structured Resume (JSON Resume v1)](https://romeenkhakzad.com/resume.json): Machine parseable work history, highlights, skills, education, and projects.
+- [Domain Identity (DID)](https://romeenkhakzad.com/.well-known/did.json): Public DID document for did:web:romeenkhakzad.com.
+- [Signed Resume (JWS)](https://romeenkhakzad.com/resume.jws): Compact JWS of resume.json signed with the domain identity key.
+- [Resume Proof](https://romeenkhakzad.com/resume-proof.json): SHA-256 digest and verification metadata for the signed resume.
 - [Agent Card (A2A)](https://romeenkhakzad.com/.well-known/agent.json): Capabilities and public endpoint metadata for outside AI agents.
 
 ## Career
