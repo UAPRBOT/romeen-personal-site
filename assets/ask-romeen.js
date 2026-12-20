@@ -22,14 +22,24 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
+  const CSS_VERSION = "20261219b";
+  function versionedCssHref(href) {
+    const raw = href || "assets/ask-romeen.css";
+    if (/[?&]v=/.test(raw)) return raw;
+    return raw + (raw.includes("?") ? "&" : "?") + "v=" + CSS_VERSION;
+  }
+
   const host = document.createElement("div");
   host.id = "ask-romeen-ai-root";
+  host.hidden = true;
   document.body.appendChild(host);
   const shadow = host.attachShadow({ mode: "open" });
 
   const styleLink = document.createElement("link");
   styleLink.rel = "stylesheet";
-  styleLink.href = scriptEl?.getAttribute("data-css") || "assets/ask-romeen.css";
+  styleLink.href = versionedCssHref(scriptEl?.getAttribute("data-css"));
+  styleLink.addEventListener("load", () => revealHost());
+  styleLink.addEventListener("error", () => revealHost());
 
   const container = document.createElement("div");
   container.innerHTML = `
@@ -37,7 +47,7 @@
       <span class="launcher-dot" aria-hidden="true"></span>
       <span>Ask Romeen's AI</span>
     </button>
-    <section class="drawer" role="dialog" aria-label="Ask Romeen's AI" aria-hidden="true">
+    <section class="drawer" role="dialog" aria-label="Ask Romeen's AI" aria-hidden="true" hidden>
       <header class="header">
         <div class="header-left">
           <div class="avatar" aria-hidden="true">RK</div>
@@ -76,6 +86,12 @@
   const history = [];
   let busy = false;
   let chipsEl = null;
+  let cssReady = false;
+  let pendingOpen = false;
+  let closeTimer = 0;
+  const CLOSE_MS = 240;
+
+  drawer.hidden = true;
 
   function appendSafeText(parent, text) {
     const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -133,8 +149,36 @@
     messagesEl.appendChild(chipsEl);
   }
 
+  function revealHost() {
+    if (cssReady) return;
+    cssReady = true;
+    host.hidden = false;
+    if (pendingOpen) {
+      pendingOpen = false;
+      setOpen(true);
+    }
+  }
+
   function setOpen(next) {
-    drawer.classList.toggle("open", next);
+    if (!cssReady) {
+      pendingOpen = !!next;
+      return;
+    }
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = 0;
+    }
+    if (next) {
+      drawer.hidden = false;
+      void drawer.offsetWidth;
+      drawer.classList.add("open");
+    } else {
+      drawer.classList.remove("open");
+      closeTimer = setTimeout(() => {
+        if (!drawer.classList.contains("open")) drawer.hidden = true;
+        closeTimer = 0;
+      }, CLOSE_MS);
+    }
     drawer.setAttribute("aria-hidden", String(!next));
     launcher.setAttribute("aria-expanded", String(next));
     if (next) {
@@ -230,4 +274,7 @@
       return sendQuestion(q);
     },
   };
+
+  if (styleLink.sheet) revealHost();
+  setTimeout(revealHost, 1800);
 })();
