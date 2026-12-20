@@ -50,6 +50,35 @@ Romeen believes effective leadership starts with curiosity, accountability, and 
 - [Agent Card (A2A)](https://romeenkhakzad.com/.well-known/agent.json): Capabilities and public endpoint metadata for outside AI agents.
 - [Read-only MCP Endpoint](https://ai.romeenkhakzad.com/mcp): Public read-only Model Context Protocol endpoint for outside agents.
 
+## Markdown Page Mirrors
+
+Plain Markdown versions of every public HTML page:
+
+- [Home](https://romeenkhakzad.com/index.md)
+- [Speaking and Media](https://romeenkhakzad.com/speaking.md)
+- [Insights](https://romeenkhakzad.com/media.md)
+- [Weekly Video Series](https://romeenkhakzad.com/videos.md)
+- [Hiring Cost Calculator](https://romeenkhakzad.com/calculator.md)
+- [Search and AI Audit Studio](https://romeenkhakzad.com/audit.md)
+- [Recruitics](https://romeenkhakzad.com/career/recruitics.md)
+- [ZipRecruiter](https://romeenkhakzad.com/career/ziprecruiter.md)
+- [CareerBuilder](https://romeenkhakzad.com/career/careerbuilder.md)
+- [Sequence Health](https://romeenkhakzad.com/career/sequence-health.md)
+- [Azalea Health](https://romeenkhakzad.com/career/azalea-health.md)
+- [TriZetto Provider Solutions](https://romeenkhakzad.com/career/trizetto.md)
+- [Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.](https://romeenkhakzad.com/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.md)
+- [Job seekers are using AI to apply. Employers are using AI to screen](https://romeenkhakzad.com/media/2026-12-08-job-seekers-are-using-ai-to-apply-employers-are-using-ai-to.md)
+- [I'm not a techie. I still have a team of helpers](https://romeenkhakzad.com/media/2026-12-04-im-not-a-techie-i-still-have-a-team-of-helpers.md)
+- [The tighter fight in the AI buildout is for electricians](https://romeenkhakzad.com/media/2026-12-02-the-tighter-fight-in-the-ai-buildout-is-for-electricians.md)
+- [AI agents are changing how candidates discover and apply to jobs](https://romeenkhakzad.com/media/2026-11-04-ai-agents-are-changing-how-candidates-discover-and-apply-to.md)
+- [Excited to see Recruitics take this next step](https://romeenkhakzad.com/media/2026-09-15-excited-to-see-recruitics-take-this-next-step.md)
+- [Identity verification is becoming the first checkpoint in hiring](https://romeenkhakzad.com/media/2026-08-04-identity-verification-is-becoming-the-first-checkpoint-in.md)
+- [Healthcare recruiting is facing real pressure](https://romeenkhakzad.com/media/2026-06-02-healthcare-recruiting-is-facing-real-pressure.md)
+- [Candidate fraud and the AdaptiveApply webinar with ID.me](https://romeenkhakzad.com/media/2026-05-12-candidate-fraud-and-the-adaptiveapply-webinar-with-id-me.md)
+- [Exciting news from Recruitics: AdaptiveApply launch](https://romeenkhakzad.com/media/2026-04-28-exciting-news-from-recruitics-adaptiveapply-launch.md)
+- [How I help enterprise teams turn hiring challenges into strategy](https://romeenkhakzad.com/media/2026-04-23-how-i-help-enterprise-teams-turn-hiring-challenges-into.md)
+- [The labor market is getting smarter](https://romeenkhakzad.com/media/2026-03-26-the-labor-market-is-getting-smarter.md)
+
 ## Career
 
 - [Recruitics, March 2026 to present](https://romeenkhakzad.com/career/recruitics.html): Vice President of Sales. Leads enterprise sales and new business development, helping organizations address complex hiring challenges through recruitment technology, workforce intelligence, and data driven strategies. Also develops repeatable sales processes, improves pipeline visibility and forecasting, and integrates AI into account research, prospect engagement, and proposal development.
