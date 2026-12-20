@@ -1,4 +1,4 @@
-/* Homepage layout: How I Lead picker/accordion and Career Experience rail.
+/* Homepage layout: How I Lead picker/accordion and Career Experience story rail.
    All copy stays in the HTML. Without this file, every principle and role remains visible. */
 (function () {
   var root = document.documentElement;
@@ -106,297 +106,167 @@
 
   var xp = document.querySelector('[data-xp]');
   if (xp) {
-    xp.classList.add('is-ready');
-    var stops = [].slice.call(xp.querySelectorAll('[data-xp-stop]'));
-    var panels = [].slice.call(xp.querySelectorAll('.xp__panel'));
-    var prevBtn = xp.querySelector('.xp__nav--prev');
-    var nextBtn = xp.querySelector('.xp__nav--next');
-    var startOdo = xp.querySelector('[data-odo="start"]');
-    var finishOdo = xp.querySelector('[data-odo="finish"]');
+    var cards = [].slice.call(xp.querySelectorAll('[data-xp-card]'));
+    var jumps = [].slice.call(xp.querySelectorAll('[data-xp-jump]'));
+    var story = xp.querySelector('.xp__story');
     var indexEl = xp.querySelector('[data-xp-index]');
     var eraEl = xp.querySelector('[data-xp-era]');
     var liveEl = xp.querySelector('[data-xp-live]');
-    var stage = xp.querySelector('.xp__stage');
-    var track = xp.querySelector('.xp__track');
-    var flowToggle = xp.querySelector('.xp__flow-toggle');
-    var section = document.getElementById('timeline');
     var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var activeXp = 0;
-    var touchX = 0;
-    var touchY = 0;
-    var hoverTimer = 0;
-    var flowTimer = 0;
-    var wheelLock = 0;
-    var scrubbing = false;
-    var inView = false;
-    var userPaused = false;
-    var hoverPaused = false;
-    var focusPaused = false;
+    var ticking = false;
+    var eraTimer = 0;
     var reduced = function () { return !!(reduceMq && reduceMq.matches); };
-
     var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var clamp = function (n, min, max) { return Math.max(min, Math.min(max, n)); };
 
-    var setDigits = function (root, year) {
-      if (!root || !year || year.length !== 4) return;
-      var cols = root.querySelectorAll('.odo__col');
-      for (var i = 0; i < cols.length && i < 4; i++) {
-        cols[i].setAttribute('data-digit', year.charAt(i));
-      }
+    var headerOffset = function () {
+      var top = document.querySelector('.top');
+      return (top ? top.getBoundingClientRect().height : 72) + 16;
     };
 
-    var setNavState = function () {
-      if (prevBtn) prevBtn.setAttribute('aria-disabled', activeXp === 0 ? 'true' : 'false');
-      if (nextBtn) nextBtn.setAttribute('aria-disabled', activeXp === stops.length - 1 ? 'true' : 'false');
-    };
-
-    var activateXp = function (index, focusStop) {
+    var setActive = function (index) {
       if (index < 0) index = 0;
-      if (index >= stops.length) index = stops.length - 1;
-      xp.setAttribute('data-dir', index < activeXp ? 'back' : 'fwd');
+      if (index >= cards.length) index = cards.length - 1;
+      var changed = index !== activeXp || xp.getAttribute('data-index') !== String(index);
+      if (!changed && cards[index] && cards[index].classList.contains('is-active')) return;
       activeXp = index;
-      var stop = stops[index];
-      var panel = panels[index];
-      var start = stop.getAttribute('data-start') || '';
-      var finish = stop.getAttribute('data-finish') || '';
+      var card = cards[index];
       xp.setAttribute('data-index', String(index));
-      xp.setAttribute('data-end', finish === 'Present' ? 'present' : 'year');
-      setDigits(startOdo, start);
-      if (finish !== 'Present') setDigits(finishOdo, finish);
-      stops.forEach(function (item, i) {
+      cards.forEach(function (item, i) { item.classList.toggle('is-active', i === index); });
+      jumps.forEach(function (item, i) {
         var on = i === index;
         item.classList.toggle('is-active', on);
-        item.setAttribute('aria-selected', on ? 'true' : 'false');
-        item.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach(function (item, i) {
-        var on = i === index;
-        item.classList.toggle('is-active', on);
-        item.setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (on) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
       });
       if (indexEl) indexEl.textContent = pad2(index + 1);
-      if (eraEl) eraEl.textContent = panel.getAttribute('data-years') || '';
-      if (liveEl) {
-        var org = panel.querySelector('.xp__org');
-        var role = panel.querySelector('.xp__role');
-        liveEl.textContent = (org ? org.textContent.trim() : '') + ', ' + (role ? role.textContent.trim() : '') + ', ' + (panel.getAttribute('data-years') || '');
-      }
-      setNavState();
-      if (!isDesktop() && stop.scrollIntoView) {
-        stop.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMq && reduceMq.matches ? 'auto' : 'smooth' });
-      }
-      if (focusStop && stop) stop.focus();
-      restartFlow();
-    };
-
-    var stopFlow = function () {
-      if (flowTimer) {
-        window.clearTimeout(flowTimer);
-        flowTimer = 0;
-      }
-      xp.classList.remove('is-flowing');
-      xp.classList.remove('is-flow-paused');
-    };
-
-    var canFlow = function () {
-      return inView && !reduced() && !userPaused && !hoverPaused && !focusPaused && !scrubbing;
-    };
-
-    var restartFlow = function () {
-      stopFlow();
-      if (!canFlow()) return;
-      xp.classList.add('is-flowing');
-      flowTimer = window.setTimeout(function () {
-        flowTimer = 0;
-        if (!canFlow()) return;
-        var next = activeXp + 1;
-        if (next >= stops.length) next = 0;
-        activateXp(next, false);
-      }, 5500);
-    };
-
-    var syncToggle = function () {
-      if (!flowToggle) return;
-      flowToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      flowToggle.textContent = userPaused ? 'Auto' : 'Pause';
-    };
-
-    var pauseForHover = function () {
-      hoverPaused = true;
-      if (xp.classList.contains('is-flowing')) xp.classList.add('is-flow-paused');
-      if (flowTimer) {
-        window.clearTimeout(flowTimer);
-        flowTimer = 0;
-      }
-    };
-
-    var resumeFromHover = function () {
-      hoverPaused = false;
-      restartFlow();
-    };
-
-    stops.forEach(function (stop, i) {
-      stop.addEventListener('click', function () { activateXp(i, false); });
-      stop.addEventListener('mouseenter', function () {
-        if (!isDesktop()) return;
-        if (hoverTimer) window.clearTimeout(hoverTimer);
-        hoverTimer = window.setTimeout(function () {
-          hoverTimer = 0;
-          activateXp(i, false);
-        }, 75);
-      });
-      stop.addEventListener('mouseleave', function () {
-        if (hoverTimer) {
-          window.clearTimeout(hoverTimer);
-          hoverTimer = 0;
+      if (eraEl && card) {
+        var nextEra = card.getAttribute('data-years') || '';
+        if (eraEl.textContent !== nextEra) {
+          if (!reduced() && changed) {
+            xp.classList.add('is-era-shift');
+            if (eraTimer) window.clearTimeout(eraTimer);
+            eraTimer = window.setTimeout(function () {
+              eraEl.textContent = nextEra;
+              xp.classList.remove('is-era-shift');
+              eraTimer = 0;
+            }, 140);
+          } else {
+            eraEl.textContent = nextEra;
+            xp.classList.remove('is-era-shift');
+          }
         }
-      });
-      stop.addEventListener('keydown', function (ev) {
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
-          ev.preventDefault();
-          activateXp(activeXp + 1, true);
-        } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
-          ev.preventDefault();
-          activateXp(activeXp - 1, true);
-        } else if (ev.key === 'Home') {
-          ev.preventDefault();
-          activateXp(0, true);
-        } else if (ev.key === 'End') {
-          ev.preventDefault();
-          activateXp(stops.length - 1, true);
-        }
-      });
-    });
-
-    if (prevBtn) prevBtn.addEventListener('click', function () {
-      if (activeXp > 0) activateXp(activeXp - 1, false);
-    });
-    if (nextBtn) nextBtn.addEventListener('click', function () {
-      if (activeXp < stops.length - 1) activateXp(activeXp + 1, false);
-    });
-
-    xp.addEventListener('keydown', function (ev) {
-      if (ev.target.closest('.xp__stop, .xp__nav')) return;
-      if (ev.key === 'ArrowRight') {
-        ev.preventDefault();
-        activateXp(activeXp + 1, false);
-      } else if (ev.key === 'ArrowLeft') {
-        ev.preventDefault();
-        activateXp(activeXp - 1, false);
-      } else if (ev.key === 'Home') {
-        ev.preventDefault();
-        activateXp(0, false);
-      } else if (ev.key === 'End') {
-        ev.preventDefault();
-        activateXp(stops.length - 1, false);
       }
-    });
+      if (liveEl && card) {
+        var org = card.querySelector('.xp__org');
+        var role = card.querySelector('.xp__role');
+        liveEl.textContent = (org ? org.textContent.trim() : '') + ', ' + (role ? role.textContent.trim() : '') + ', ' + (card.getAttribute('data-years') || '');
+      }
+    };
 
-    if (stage) {
-      stage.addEventListener('touchstart', function (ev) {
-        if (!ev.changedTouches || !ev.changedTouches[0]) return;
-        touchX = ev.changedTouches[0].clientX;
-        touchY = ev.changedTouches[0].clientY;
-        pauseForHover();
-      }, { passive: true });
-      stage.addEventListener('touchend', function (ev) {
-        if (!ev.changedTouches || !ev.changedTouches[0]) return;
-        var dx = ev.changedTouches[0].clientX - touchX;
-        var dy = ev.changedTouches[0].clientY - touchY;
-        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) {
-          resumeFromHover();
+    var updateProgress = function () {
+      if (!story) return;
+      var rect = story.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      var start = vh * 0.34;
+      var travel = Math.max(1, rect.height - vh * 0.28);
+      var progress = clamp((start - rect.top) / travel, 0, 1);
+      xp.style.setProperty('--xp-progress', progress.toFixed(4));
+    };
+
+    var pickActive = function () {
+      var vh = window.innerHeight || 1;
+      var mark = vh * 0.38;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var rect = cards[i].getBoundingClientRect();
+        if (rect.bottom < 80 || rect.top > vh - 40) continue;
+        var dist = Math.abs(rect.top + Math.min(rect.height * 0.28, 72) - mark);
+        if (rect.top <= mark && rect.bottom >= mark) dist *= 0.35;
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      }
+      setActive(best);
+    };
+
+    var onScrollFrame = function () {
+      ticking = false;
+      updateProgress();
+      pickActive();
+    };
+
+    var requestTick = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(onScrollFrame);
+    };
+
+    var scrollToCard = function (card) {
+      if (!card) return;
+      var lenis = window.__moLenis;
+      if (lenis && typeof lenis.scrollTo === 'function' && !reduced()) {
+        try {
+          lenis.scrollTo(card, { offset: -headerOffset(), duration: 1.15 });
           return;
-        }
-        if (dx < 0) activateXp(activeXp + 1, false);
-        else activateXp(activeXp - 1, false);
-        resumeFromHover();
-      }, { passive: true });
-      stage.addEventListener('wheel', function (ev) {
-        if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) || Math.abs(ev.deltaX) < 28) return;
+        } catch (err) { /* native scrolling stays */ }
+      }
+      var top = (window.scrollY || window.pageYOffset || 0) + card.getBoundingClientRect().top - headerOffset();
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reduced() ? 'auto' : 'smooth' });
+    };
+
+    jumps.forEach(function (jump, i) {
+      jump.addEventListener('click', function (ev) {
+        var card = cards[i];
+        if (!card) return;
         ev.preventDefault();
-        var now = Date.now();
-        if (now < wheelLock) return;
-        wheelLock = now + 520;
-        if (ev.deltaX > 0) activateXp(Math.min(stops.length - 1, activeXp + 1), false);
-        else activateXp(Math.max(0, activeXp - 1), false);
-      }, { passive: false });
-    }
-
-    if (track) {
-      var scrubTo = function (clientX) {
-        var rect = track.getBoundingClientRect();
-        if (!rect.width) return;
-        var ratio = (clientX - rect.left) / rect.width;
-        if (ratio < 0) ratio = 0;
-        if (ratio > 0.999) ratio = 0.999;
-        activateXp(Math.floor(ratio * stops.length), false);
-      };
-      track.addEventListener('pointerdown', function (ev) {
-        if (!isDesktop()) return;
-        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-        scrubbing = true;
-        pauseForHover();
-        if (track.setPointerCapture) track.setPointerCapture(ev.pointerId);
-        scrubTo(ev.clientX);
+        setActive(i);
+        scrollToCard(card);
+        if (history.pushState) history.pushState(null, '', '#' + card.id);
       });
-      track.addEventListener('pointermove', function (ev) {
-        if (!scrubbing) return;
-        scrubTo(ev.clientX);
-      });
-      var endScrub = function () {
-        if (!scrubbing) return;
-        scrubbing = false;
-        resumeFromHover();
-      };
-      track.addEventListener('pointerup', endScrub);
-      track.addEventListener('pointercancel', endScrub);
-    }
-
-    xp.addEventListener('mouseenter', pauseForHover);
-    xp.addEventListener('mouseleave', resumeFromHover);
-    xp.addEventListener('focusin', function (ev) {
-      var keyboard = false;
-      try { keyboard = !!(ev.target && ev.target.matches && ev.target.matches(':focus-visible')); } catch (e) { keyboard = true; }
-      if (!keyboard) return;
-      focusPaused = true;
-      pauseForHover();
-    });
-    xp.addEventListener('focusout', function (ev) {
-      if (xp.contains(ev.relatedTarget)) return;
-      focusPaused = false;
-      resumeFromHover();
     });
 
-    if (flowToggle) {
-      flowToggle.addEventListener('click', function () {
-        userPaused = !userPaused;
-        syncToggle();
-        if (userPaused) stopFlow();
-        else restartFlow();
-      });
-    }
-
-    if (section && window.IntersectionObserver) {
-      var io = new IntersectionObserver(function (entries) {
+    if (window.IntersectionObserver) {
+      var reveal = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          inView = entry.isIntersecting && entry.intersectionRatio >= 0.35;
-          if (inView) restartFlow();
-          else stopFlow();
+          if (entry.isIntersecting) entry.target.classList.add('is-in');
         });
-      }, { threshold: [0, 0.35, 0.6] });
-      io.observe(section);
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.18 });
+      cards.forEach(function (card) { reveal.observe(card); });
+    } else {
+      cards.forEach(function (card) { card.classList.add('is-in'); });
+    }
+
+    if (reduced()) cards.forEach(function (card) { card.classList.add('is-in'); });
+
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', requestTick);
+    if (window.__moLenis && window.__moLenis.on) {
+      try { window.__moLenis.on('scroll', requestTick); } catch (e) {}
+    } else {
+      window.setTimeout(function () {
+        if (window.__moLenis && window.__moLenis.on) {
+          try { window.__moLenis.on('scroll', requestTick); } catch (e) {}
+        }
+      }, 0);
     }
 
     if (reduceMq) {
       var onReduce = function () {
-        if (reduced()) stopFlow();
-        else restartFlow();
+        if (reduced()) cards.forEach(function (card) { card.classList.add('is-in'); });
+        requestTick();
       };
       if (reduceMq.addEventListener) reduceMq.addEventListener('change', onReduce);
       else if (reduceMq.addListener) reduceMq.addListener(onReduce);
     }
 
-    syncToggle();
-    activateXp(0, false);
+    cards.forEach(function (card, i) {
+      if (location.hash === '#' + card.id) setActive(i);
+    });
+    requestTick();
   }
 
   root.classList.add('home-layout-ready');
