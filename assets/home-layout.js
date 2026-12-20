@@ -115,7 +115,7 @@
     var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var activeXp = 0;
     var ticking = false;
-    var eraTimer = 0;
+    var pinnedJump = -1;
     var reduced = function () { return !!(reduceMq && reduceMq.matches); };
     var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
     var clamp = function (n, min, max) { return Math.max(min, Math.min(max, n)); };
@@ -143,20 +143,7 @@
       if (indexEl) indexEl.textContent = pad2(index + 1);
       if (eraEl && card) {
         var nextEra = card.getAttribute('data-years') || '';
-        if (eraEl.textContent !== nextEra) {
-          if (!reduced() && changed) {
-            xp.classList.add('is-era-shift');
-            if (eraTimer) window.clearTimeout(eraTimer);
-            eraTimer = window.setTimeout(function () {
-              eraEl.textContent = nextEra;
-              xp.classList.remove('is-era-shift');
-              eraTimer = 0;
-            }, 140);
-          } else {
-            eraEl.textContent = nextEra;
-            xp.classList.remove('is-era-shift');
-          }
-        }
+        if (eraEl.textContent !== nextEra) eraEl.textContent = nextEra;
       }
       if (liveEl && card) {
         var org = card.querySelector('.xp__org');
@@ -176,19 +163,33 @@
     };
 
     var pickActive = function () {
+      if (pinnedJump >= 0) {
+        setActive(pinnedJump);
+        return;
+      }
       var vh = window.innerHeight || 1;
-      var mark = vh * 0.38;
+      var trigger = Math.max(headerOffset() + 18, Math.round(vh * 0.26));
       var best = 0;
       var bestDist = Infinity;
+      var seen = false;
       for (var i = 0; i < cards.length; i++) {
         var rect = cards[i].getBoundingClientRect();
-        if (rect.bottom < 80 || rect.top > vh - 40) continue;
-        var dist = Math.abs(rect.top + Math.min(rect.height * 0.28, 72) - mark);
-        if (rect.top <= mark && rect.bottom >= mark) dist *= 0.35;
+        if (rect.bottom < headerOffset() || rect.top > vh - 48) continue;
+        seen = true;
+        var dist = Math.abs(rect.top - trigger);
         if (dist < bestDist) {
           bestDist = dist;
           best = i;
         }
+      }
+      if (!seen && story) {
+        var storyRect = story.getBoundingClientRect();
+        setActive(storyRect.bottom < headerOffset() ? cards.length - 1 : 0);
+        return;
+      }
+      if (cards.length) {
+        var lastRect = cards[cards.length - 1].getBoundingClientRect();
+        if (lastRect.top < vh * 0.46 && lastRect.bottom > headerOffset()) best = cards.length - 1;
       }
       setActive(best);
     };
@@ -223,6 +224,7 @@
         var card = cards[i];
         if (!card) return;
         ev.preventDefault();
+        pinnedJump = i;
         setActive(i);
         scrollToCard(card);
         if (history.pushState) history.pushState(null, '', '#' + card.id);
@@ -242,6 +244,12 @@
 
     if (reduced()) cards.forEach(function (card) { card.classList.add('is-in'); });
 
+    var releasePin = function () { pinnedJump = -1; };
+    window.addEventListener('wheel', releasePin, { passive: true });
+    window.addEventListener('touchstart', releasePin, { passive: true });
+    window.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'PageDown' || ev.key === 'PageUp' || ev.key === 'Home' || ev.key === 'End' || ev.key === ' ') releasePin();
+    });
     window.addEventListener('scroll', requestTick, { passive: true });
     window.addEventListener('resize', requestTick);
     if (window.__moLenis && window.__moLenis.on) {

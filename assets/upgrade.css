@@ -1304,12 +1304,6 @@ html.mo-fine .brand__mark.mo-mag {
   letter-spacing: -0.04em;
   color: #E9DCC3;
   font-variant-numeric: tabular-nums;
-  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.xp.is-era-shift .xp__era {
-  opacity: 0.28;
-  transform: translateY(6px);
 }
 
 .xp__jumps {
@@ -1493,15 +1487,8 @@ html.js .xp__card.is-in {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp__era,
   html.js .xp__card {
     transition: none;
-  }
-  html.js .xp__card {
-    opacity: 1;
-    transform: none;
-  }
-  .xp.is-era-shift .xp__era {
     opacity: 1;
     transform: none;
   }
