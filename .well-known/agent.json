@@ -29,7 +29,8 @@
   "endpoints": {
     "health": "https://ai.romeenkhakzad.com/health",
     "agentProfile": "https://ai.romeenkhakzad.com/agent",
-    "chat": "https://ai.romeenkhakzad.com/chat"
+    "chat": "https://ai.romeenkhakzad.com/chat",
+    "mcp": "https://ai.romeenkhakzad.com/mcp"
   },
   "resources": {
     "llmsTxt": "https://romeenkhakzad.com/llms.txt",
