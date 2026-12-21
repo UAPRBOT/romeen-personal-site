@@ -40,6 +40,7 @@ Romeen believes effective leadership starts with curiosity, accountability, and 
 8. Speaking and Media
 9. Frequently Asked Questions
 10. Connect
+11. How this site is verified: https://romeenkhakzad.com/verify/
 
 ## Career at a Glance
 
@@ -128,11 +129,11 @@ Supporting:
 Romeen builds tools that explore workforce trends, recruitment economics, and business intelligence.
 
 1. **Registered Nurse Workforce Analytics**
-   - URL: https://uaprbot.github.io/rn-dashboard/
+   - URL: https://romeenkhakzad.com/rn-dashboard/
    - Coverage: Workforce availability, hiring demand, recruitment costs, and geographic trends affecting registered nurse recruitment across the United States.
 
 2. **Automotive Technician Workforce Analytics**
-   - URL: https://uaprbot.github.io/auto-tech-dashboard/
+   - URL: https://romeenkhakzad.com/auto-tech-dashboard/
    - Coverage: Regional talent availability, hiring costs, and labor market trends affecting automotive technician recruitment.
 
 3. **Search and AI Audit Studio**

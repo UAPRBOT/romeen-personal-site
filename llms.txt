@@ -47,6 +47,7 @@ Romeen believes effective leadership starts with curiosity, accountability, and 
 - [Domain Identity (DID)](https://romeenkhakzad.com/.well-known/did.json): Public DID document for did:web:romeenkhakzad.com.
 - [Signed Resume (JWS)](https://romeenkhakzad.com/resume.jws): Compact JWS of resume.json signed with the domain identity key.
 - [Resume Proof](https://romeenkhakzad.com/resume-proof.json): SHA-256 digest and verification metadata for the signed resume.
+- [How this site is verified](https://romeenkhakzad.com/verify/): Plain language guide to the public identity files and how to check the signed resume.
 - [Agent Card (A2A)](https://romeenkhakzad.com/.well-known/agent.json): Capabilities and public endpoint metadata for outside AI agents.
 - [Read-only MCP Endpoint](https://ai.romeenkhakzad.com/mcp): Public read-only Model Context Protocol endpoint for outside agents.
 
@@ -55,6 +56,7 @@ Romeen believes effective leadership starts with curiosity, accountability, and 
 Plain Markdown versions of every public HTML page:
 
 - [Home](https://romeenkhakzad.com/index.md)
+- [How this site is verified](https://romeenkhakzad.com/verify.md)
 - [Speaking and Media](https://romeenkhakzad.com/speaking.md)
 - [Insights](https://romeenkhakzad.com/media.md)
 - [Weekly Video Series](https://romeenkhakzad.com/videos.md)
@@ -91,8 +93,8 @@ Plain Markdown versions of every public HTML page:
 
 ## Applied AI and Business Intelligence
 
-- [Registered Nurse Workforce Analytics](https://uaprbot.github.io/rn-dashboard/): Workforce availability, hiring demand, recruitment costs, and geographic trends affecting registered nurse recruitment across the United States.
-- [Automotive Technician Workforce Analytics](https://uaprbot.github.io/auto-tech-dashboard/): Regional talent availability, hiring costs, and labor market trends affecting automotive technician recruitment.
+- [Registered Nurse Workforce Analytics](https://romeenkhakzad.com/rn-dashboard/): Workforce availability, hiring demand, recruitment costs, and geographic trends affecting registered nurse recruitment across the United States.
+- [Automotive Technician Workforce Analytics](https://romeenkhakzad.com/auto-tech-dashboard/): Regional talent availability, hiring costs, and labor market trends affecting automotive technician recruitment.
 - [Search and AI Audit Studio](https://romeenkhakzad.com/audit/): Evaluate a website's technical SEO, search accessibility, and readiness for AI powered discovery through an interactive assessment and downloadable report.
 - [Hiring Cost Calculator](https://romeenkhakzad.com/calculator/): Estimate the financial impact of vacant positions and explore potential savings from reducing hiring costs and time to fill. Starting numbers are editable examples, not benchmarks or client results.
 - Ask Romeen: An AI powered assistant on the site that answers questions about professional background, leadership philosophy, industry perspectives, and projects.

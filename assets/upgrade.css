@@ -2462,3 +2462,81 @@ html.js .xp__card.is-active {
   .kit__grid { grid-template-columns: 1fr; }
   .kit__photo { max-width: 148px; }
 }
+
+/* Identity, ownership, and Ask Romeen clearance */
+.hero__id { margin: 14px 0 0; }
+.id-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(197, 173, 130, 0.42);
+  border-radius: 999px;
+  color: #C5AD82;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.id-badge:hover,
+.id-badge:focus-visible { color: #F4F2ED; border-color: rgba(244, 242, 237, 0.45); }
+.bio__own,
+.contact__own {
+  margin: 18px 0 0;
+  color: #A0A8B5;
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+.contact__own { margin-top: 14px; }
+.foot__in { align-items: flex-start; }
+.foot__id {
+  flex: 1 1 100%;
+  color: #8A93A1;
+  font-size: 0.8rem;
+}
+.foot__id a { color: #C5AD82; }
+.foot__id a:hover { color: #F4F2ED; }
+.verify-page .post { margin-top: 18px; }
+.verify-files {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(244, 242, 237, 0.12);
+}
+.verify-files li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(244, 242, 237, 0.12);
+}
+.verify-files a { color: #C5AD82; border-bottom: 1px solid rgba(197, 173, 130, 0.35); }
+.verify-files a:hover { color: #F4F2ED; }
+.verify-files span { color: #A0A8B5; font-size: 0.95rem; }
+.verify-note { margin-top: 22px; color: #A0A8B5; max-width: 62ch; }
+
+html.has-ask-romeen { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+body.has-ask-romeen { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+body.has-ask-romeen .foot { padding-bottom: calc(28px + 84px + env(safe-area-inset-bottom, 0px)); }
+
+@media (min-width: 900px) {
+  body.has-ask-romeen .lead__intro { padding-right: 28px; }
+}
+
+@media (max-width: 720px) {
+  html.has-ask-romeen { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body.has-ask-romeen { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body.has-ask-romeen .foot { padding-bottom: calc(24px + 80px + env(safe-area-inset-bottom, 0px)); }
+  body.has-ask-romeen .wrap {
+    padding-right: max(96px, var(--m), env(safe-area-inset-right, 0px));
+  }
+  body.has-ask-romeen #intro.hero {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-ask-romeen #bio,
+  body.has-ask-romeen #lead,
+  body.has-ask-romeen #dashboards,
+  body.has-ask-romeen #contact {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .hero__id { margin-top: 12px; }
+}

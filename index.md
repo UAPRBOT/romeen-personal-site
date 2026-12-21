@@ -12,6 +12,8 @@ B2B SaaS | Healthcare Technology | Talent Acquisition | AI
 
 VP of Sales at Recruitics
 
+Verified identity: December 20, 2026. See [How this site is verified](https://romeenkhakzad.com/verify/).
+
 ## About
 
 Current Leadership: Vice President of Sales at Recruitics
@@ -23,6 +25,8 @@ Industry Experience: 15+ Years in B2B SaaS and Technology
 At Recruitics, I lead a team of six tenured reps focused on new enterprise business. I'm also hands on with how we use AI in our sales process, especially in prospect research, account planning, and preparing for executive conversations.
 
 Before that, I spent several years at ZipRecruiter, where I moved from Senior Account Executive to building and leading the enterprise account management team. That meant hiring the team, shaping how we managed our largest clients, and keeping those relationships growing year after year.
+
+This is my own site, on my own domain.
 
 ### Career at a Glance
 
@@ -134,7 +138,7 @@ Dashboard. Registered nurse hiring.
 
 A look at the nursing shortage, state by state. It covers how many RNs are working, what they earn, how long roles take to fill, and what each hire costs, so a hospital can see how it stacks up against its market.
 
-[Open dashboard](https://uaprbot.github.io/rn-dashboard/)
+[Open dashboard](https://romeenkhakzad.com/rn-dashboard/)
 
 ### Automotive Technician Workforce Analytics
 
@@ -142,7 +146,7 @@ Dashboard. Automotive technician hiring.
 
 The same framework applied to a completely different labor market. It shows talent supply, pay, turnover, and hiring costs for auto technicians, an industry where finding and keeping skilled people is a constant struggle.
 
-[Open dashboard](https://uaprbot.github.io/auto-tech-dashboard/)
+[Open dashboard](https://romeenkhakzad.com/auto-tech-dashboard/)
 
 ### Search and AI Audit Studio
 
