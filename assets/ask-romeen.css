@@ -347,6 +347,11 @@
       40% { opacity: 1; transform: scale(1); }
     }
 
+    @media (max-width: 820px) {
+      .launcher-label--full { display: none; }
+      .launcher-label--short { display: inline; }
+    }
+
     @media (max-width: 720px) {
       .launcher {
         right: max(12px, env(safe-area-inset-right, 0px));
@@ -358,8 +363,6 @@
         gap: 8px;
         max-width: calc(100vw - 24px);
       }
-      .launcher-label--full { display: none; }
-      .launcher-label--short { display: inline; }
       .drawer {
         right: 0;
         left: 0;
