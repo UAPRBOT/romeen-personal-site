@@ -81,14 +81,14 @@
     {
       "title": "Registered Nurse Workforce Analytics",
       "section": "Projects",
-      "url": "/#dashboards",
+      "url": "/rn-dashboard/",
       "excerpt": "A look at the nursing shortage, state by state, including how many RNs are working, what they earn, and what each hire costs.",
       "keywords": "nurse rn healthcare dashboard workforce"
     },
     {
       "title": "Automotive Technician Workforce Analytics",
       "section": "Projects",
-      "url": "/#dashboards",
+      "url": "/auto-tech-dashboard/",
       "excerpt": "Talent supply, pay, turnover, and hiring costs for auto technicians.",
       "keywords": "automotive technician dashboard workforce"
     },
@@ -546,6 +546,13 @@
       "url": "/videos/",
       "excerpt": "Beginning in January 2027, weekly videos exploring AI agents, enterprise sales, recruitment technology, and practical applications of emerging technology.",
       "keywords": "videos series archive"
+    },
+    {
+      "title": "How this site is verified",
+      "section": "Identity",
+      "url": "/verify/",
+      "excerpt": "Public identity files for this domain, including the DID document, structured resume, signed resume, and verification proof.",
+      "keywords": "verified identity did resume jws proof signature"
     }
   ]
 }

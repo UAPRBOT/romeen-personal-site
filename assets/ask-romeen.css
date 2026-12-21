@@ -24,6 +24,8 @@
 
     * { box-sizing: border-box; }
 
+    .launcher-label--short { display: none; }
+
     .launcher {
       position: fixed;
       right: 24px;
@@ -345,21 +347,27 @@
       40% { opacity: 1; transform: scale(1); }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 720px) {
       .launcher {
-        right: 16px;
-        bottom: 16px;
-        padding: 11px 16px;
-        font-size: 13.5px;
+        right: max(12px, env(safe-area-inset-right, 0px));
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        padding: 0 14px;
+        min-width: 48px;
+        min-height: 48px;
+        font-size: 13px;
+        gap: 8px;
+        max-width: calc(100vw - 24px);
       }
+      .launcher-label--full { display: none; }
+      .launcher-label--short { display: inline; }
       .drawer {
         right: 0;
         left: 0;
         bottom: 0;
         width: 100%;
         max-width: 100%;
-        height: 82vh;
-        max-height: 82vh;
+        height: min(82vh, calc(100dvh - 12px));
+        max-height: min(82vh, calc(100dvh - 12px));
         border-radius: 18px 18px 0 0;
       }
     }
