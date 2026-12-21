@@ -19,12 +19,12 @@
     "What is Romeen's sales leadership background?":
       "Romeen Khakzad is Vice President of Sales at Recruitics with 15+ years in B2B SaaS, talent acquisition technology, and healthcare technology. Previously at ZipRecruiter, he was the fifth enterprise sales hire, earned two promotions, led 11 account managers across a $30M portfolio of 400 enterprise clients, delivered 30% annual growth for four consecutive years, and improved client retention from 85% to 97%. Earlier leadership roles include CareerBuilder, Sequence Health (40 professionals across three countries), Azalea Health, and TriZetto Provider Solutions.",
     "Tell me about his workforce dashboards":
-      "Romeen built two public interactive workforce analytics dashboards:\n\n• Automotive Technician Workforce Analytics: https://uaprbot.github.io/auto-tech-dashboard/\n• Registered Nurse Workforce Analytics: https://uaprbot.github.io/rn-dashboard/\n\nBoth explore workforce availability, hiring demand, recruitment costs, and geographic or regional labor market trends.",
+      "Romeen built two public interactive workforce analytics dashboards:\n\n• Automotive Technician Workforce Analytics: https://romeenkhakzad.com/auto-tech-dashboard/\n• Registered Nurse Workforce Analytics: https://romeenkhakzad.com/rn-dashboard/\n\nBoth explore workforce availability, hiring demand, recruitment costs, and geographic or regional labor market trends.",
     "How do I get in touch?":
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261220d";
+  const CSS_VERSION = "20261221h";
   const TTS_MAX_CHARS = 1200;
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
@@ -36,6 +36,8 @@
   host.id = "ask-romeen-ai-root";
   host.hidden = true;
   document.body.appendChild(host);
+  document.documentElement.classList.add("has-ask-romeen");
+  document.body.classList.add("has-ask-romeen");
   const shadow = host.attachShadow({ mode: "open" });
 
   const styleLink = document.createElement("link");

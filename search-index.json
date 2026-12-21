@@ -1,0 +1,558 @@
+{
+  "generated": "2026-12-20",
+  "items": [
+    {
+      "title": "Romeen Khakzad",
+      "section": "Home",
+      "url": "/",
+      "excerpt": "Atlanta based enterprise sales leader with experience in B2B SaaS, healthcare technology, talent acquisition, and AI.",
+      "keywords": "enterprise sales revenue leadership recruitics atlanta healthcare"
+    },
+    {
+      "title": "About",
+      "section": "Home",
+      "url": "/#bio",
+      "excerpt": "At Recruitics, I lead a team of six tenured reps focused on new enterprise business. I am also hands on with how we use AI in our sales process.",
+      "keywords": "about bio leadership recruitics ziprecruiter"
+    },
+    {
+      "title": "Career at a Glance",
+      "section": "Home",
+      "url": "/#glance",
+      "excerpt": "15+ years of B2B SaaS and technology experience, enterprise client retention, and team leadership across three countries.",
+      "keywords": "glance career highlights retention presidents club"
+    },
+    {
+      "title": "How I Lead",
+      "section": "Leadership",
+      "url": "/#lead",
+      "excerpt": "People do their best work when they know what good looks like, believe someone is invested in their growth, and feel trusted to own the outcome.",
+      "keywords": "leadership develop people build trust data curious outcome"
+    },
+    {
+      "title": "Develop People",
+      "section": "Leadership",
+      "url": "/#lead",
+      "excerpt": "Every rep is motivated by something different, so I take the time to learn what drives each person.",
+      "keywords": "leadership develop people"
+    },
+    {
+      "title": "Build Trust",
+      "section": "Leadership",
+      "url": "/#lead",
+      "excerpt": "Trust comes from small things done consistently: doing what I said I would do, sharing the reasoning behind decisions, and giving honest feedback.",
+      "keywords": "leadership build trust"
+    },
+    {
+      "title": "Use Data Thoughtfully",
+      "section": "Leadership",
+      "url": "/#lead",
+      "excerpt": "Data shows me where to look. The people closest to the customer usually tell me why.",
+      "keywords": "leadership use data thoughtfully"
+    },
+    {
+      "title": "Stay Curious",
+      "section": "Leadership",
+      "url": "/#lead",
+      "excerpt": "The way people buy keeps changing, and AI is changing it faster. I try to learn alongside my team.",
+      "keywords": "leadership stay curious"
+    },
+    {
+      "title": "Own the Outcome",
+      "section": "Leadership",
+      "url": "/#lead",
+      "excerpt": "When the team wins, the credit is theirs. When we miss, that starts with me.",
+      "keywords": "leadership own the outcome"
+    },
+    {
+      "title": "Career Experience",
+      "section": "Experience",
+      "url": "/#timeline",
+      "excerpt": "Enterprise sales and account leadership across HR technology, SaaS, and healthcare tech.",
+      "keywords": "experience career timeline recruitics ziprecruiter careerbuilder sequence azalea trizetto healthcare"
+    },
+    {
+      "title": "Applied AI and Business Intelligence",
+      "section": "Projects",
+      "url": "/#dashboards",
+      "excerpt": "Workforce analytics dashboards, a hiring cost calculator, a search and AI audit studio, and the Ask Romeen assistant.",
+      "keywords": "projects dashboards ai calculator audit nurse automotive healthcare"
+    },
+    {
+      "title": "Registered Nurse Workforce Analytics",
+      "section": "Projects",
+      "url": "/rn-dashboard/",
+      "excerpt": "A look at the nursing shortage, state by state, including how many RNs are working, what they earn, and what each hire costs.",
+      "keywords": "nurse rn healthcare dashboard workforce"
+    },
+    {
+      "title": "Automotive Technician Workforce Analytics",
+      "section": "Projects",
+      "url": "/auto-tech-dashboard/",
+      "excerpt": "Talent supply, pay, turnover, and hiring costs for auto technicians.",
+      "keywords": "automotive technician dashboard workforce"
+    },
+    {
+      "title": "Insights",
+      "section": "Insights",
+      "url": "/#media",
+      "excerpt": "Notes from the field on selling to large organizations, hiring in tight labor markets, and how AI is changing the way sales teams work.",
+      "keywords": "insights media articles commentary videos"
+    },
+    {
+      "title": "Speaking and Media",
+      "section": "Speaking",
+      "url": "/#speaking",
+      "excerpt": "Podcasts, panels, and events on enterprise sales, how AI is changing hiring, and building sales teams.",
+      "keywords": "speaking media atlanta podcasts panels"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "section": "Home",
+      "url": "/#questions",
+      "excerpt": "Straight answers about background, leadership, and work.",
+      "keywords": "faq questions"
+    },
+    {
+      "title": "Who is Romeen Khakzad?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "Romeen Khakzad is an enterprise sales leader based in Atlanta with more than 15 years of experience in B2B SaaS, healthcare technology, and talent acquisition...",
+      "keywords": "faq Who is Romeen Khakzad? healthcare"
+    },
+    {
+      "title": "What is Romeen known for professionally?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "He is known for building and scaling enterprise account management at ZipRecruiter and helping move enterprise customers from month to month agreements to...",
+      "keywords": "faq What is Romeen known for professionally?"
+    },
+    {
+      "title": "How does Romeen use artificial intelligence?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "At Recruitics he uses artificial intelligence for prospect research, account planning, preparing for executive conversations, prospecting, and proposals. He...",
+      "keywords": "faq How does Romeen use artificial intelligence?"
+    },
+    {
+      "title": "What is Romeen's leadership style?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "He leads by making expectations clear, coaching each person based on what drives them, and taking responsibility when the team falls short. He treats curiosity...",
+      "keywords": "faq What is Romeen's leadership style?"
+    },
+    {
+      "title": "What experience does Romeen have in talent acquisition?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "He has worked with enterprise employers through CareerBuilder, ZipRecruiter, and Recruitics. At CareerBuilder he partnered with Fortune 500 organizations on...",
+      "keywords": "faq What experience does Romeen have in talent acquisition?"
+    },
+    {
+      "title": "What experience does Romeen have in healthcare technology?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "His healthcare technology experience includes revenue cycle software at TriZetto Provider Solutions, electronic health record and revenue cycle software at...",
+      "keywords": "faq What experience does Romeen have in healthcare technology?"
+    },
+    {
+      "title": "What is Romeen's perspective on the future of AI?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "He believes AI will increasingly influence how organizations sell, hire, manage information, and make decisions. He advocates for practical adoption...",
+      "keywords": "faq What is Romeen's perspective on the future of AI?"
+    },
+    {
+      "title": "Is Romeen available for speaking engagements?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "Yes. He is glad to join podcasts, panels, and events, or have a conversation over coffee in Atlanta. He speaks from the field about enterprise sales, how AI is...",
+      "keywords": "faq Is Romeen available for speaking engagements?"
+    },
+    {
+      "title": "How can I contact Romeen?",
+      "section": "Questions",
+      "url": "/#questions",
+      "excerpt": "He welcomes conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. Connect with him on LinkedIn or on...",
+      "keywords": "faq How can I contact Romeen? healthcare"
+    },
+    {
+      "title": "Contact",
+      "section": "Contact",
+      "url": "/#contact",
+      "excerpt": "Conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring.",
+      "keywords": "contact connect linkedin atlanta healthcare"
+    },
+    {
+      "title": "Perspectives on Business and Technology",
+      "section": "Insights",
+      "url": "/media/",
+      "excerpt": "Thoughts and observations drawn from experience in enterprise sales, healthcare technology, talent acquisition, and artificial intelligence.",
+      "keywords": "insights media articles commentary videos healthcare"
+    },
+    {
+      "title": "Videos",
+      "section": "Insights",
+      "url": "/media/#videos",
+      "excerpt": "Short, practical conversations about AI, leadership, hiring, and the changing ways we work.",
+      "keywords": "videos insights"
+    },
+    {
+      "title": "Articles",
+      "section": "Insights",
+      "url": "/media/#blog",
+      "excerpt": "Original analysis of enterprise sales, business strategy, emerging technology, and the future of work.",
+      "keywords": "articles blog insights"
+    },
+    {
+      "title": "Industry Commentary",
+      "section": "Insights",
+      "url": "/media/#ideas",
+      "excerpt": "Perspective on developments in SaaS, recruitment technology, healthcare, and artificial intelligence.",
+      "keywords": "commentary ideas insights healthcare"
+    },
+    {
+      "title": "The labor market is getting smarter",
+      "section": "Insights",
+      "url": "/media/2026-03-26-the-labor-market-is-getting-smarter.html",
+      "excerpt": "The labor market is not slowing down. It is getting smarter. Hiring volumes are down. Costs are still up.",
+      "keywords": "insights article commentary The labor market is getting smarter"
+    },
+    {
+      "title": "How I help enterprise teams turn hiring challenges into strategy",
+      "section": "Insights",
+      "url": "/media/2026-04-23-how-i-help-enterprise-teams-turn-hiring-challenges-into.html",
+      "excerpt": "Hiring has become more complex, more competitive, and far more data driven than it was just a few years ago.",
+      "keywords": "insights article commentary How I help enterprise teams turn hiring challenges into strategy"
+    },
+    {
+      "title": "Exciting news from Recruitics: AdaptiveApply launch",
+      "section": "Insights",
+      "url": "/media/2026-04-28-exciting-news-from-recruitics-adaptiveapply-launch.html",
+      "excerpt": "One of the biggest challenges in hiring today is not just finding candidates. It is knowing which candidates are real, qualified, and worth moving forward.",
+      "keywords": "insights article commentary Exciting news from Recruitics: AdaptiveApply launch"
+    },
+    {
+      "title": "Candidate fraud and the AdaptiveApply webinar with ID.me",
+      "section": "Insights",
+      "url": "/media/2026-05-12-candidate-fraud-and-the-adaptiveapply-webinar-with-id-me.html",
+      "excerpt": "Candidate fraud is becoming a real challenge for hiring teams, from bots and duplicate applications to AI generated submissions.",
+      "keywords": "insights article commentary Candidate fraud and the AdaptiveApply webinar with ID.me"
+    },
+    {
+      "title": "Healthcare recruiting is facing real pressure",
+      "section": "Insights",
+      "url": "/media/2026-06-02-healthcare-recruiting-is-facing-real-pressure.html",
+      "excerpt": "Healthcare recruiting is facing real pressure right now, from workforce shortages and hard to fill roles to the growing need for stronger candidate trust and...",
+      "keywords": "insights article commentary Healthcare recruiting is facing real pressure"
+    },
+    {
+      "title": "Identity verification is becoming the first checkpoint in hiring",
+      "section": "Insights",
+      "url": "/media/2026-08-04-identity-verification-is-becoming-the-first-checkpoint-in.html",
+      "excerpt": "Really interesting conversation between our CEO, Adam Stafford, and Bloomberg on a shift I've been watching closely: identity verification is no longer a final...",
+      "keywords": "insights article commentary Identity verification is becoming the first checkpoint in hiring"
+    },
+    {
+      "title": "Excited to see Recruitics take this next step",
+      "section": "Insights",
+      "url": "/media/2026-09-15-excited-to-see-recruitics-take-this-next-step.html",
+      "excerpt": "The new brand is more than just a new logo and look. It reflects how much the company and our platform have evolved.",
+      "keywords": "insights article commentary Excited to see Recruitics take this next step"
+    },
+    {
+      "title": "AI agents are changing how candidates discover and apply to jobs",
+      "section": "Insights",
+      "url": "/media/2026-11-04-ai-agents-are-changing-how-candidates-discover-and-apply-to.html",
+      "excerpt": "The future of hiring isn't just about how AI can help employers find talent. It's also about how AI will fundamentally change the way candidates discover...",
+      "keywords": "insights article commentary AI agents are changing how candidates discover and apply to jobs"
+    },
+    {
+      "title": "The tighter fight in the AI buildout is for electricians",
+      "section": "Insights",
+      "url": "/media/2026-12-02-the-tighter-fight-in-the-ai-buildout-is-for-electricians.html",
+      "excerpt": "I've spent over ten years selling hiring tech to enterprise employers, at CareerBuilder, ZipRecruiter, and now at Recruitics.",
+      "keywords": "insights article commentary The tighter fight in the AI buildout is for electricians"
+    },
+    {
+      "title": "I'm not a techie. I still have a team of helpers",
+      "section": "Insights",
+      "url": "/media/2026-12-04-im-not-a-techie-i-still-have-a-team-of-helpers.html",
+      "excerpt": "Animated video by Romeen Khakzad about handing everyday personal and work tasks to an AI assistant.",
+      "keywords": "insights article commentary I'm not a techie. I still have a team of helpers"
+    },
+    {
+      "title": "Job seekers are using AI to apply. Employers are using AI to screen",
+      "section": "Insights",
+      "url": "/media/2026-12-08-job-seekers-are-using-ai-to-apply-employers-are-using-ai-to.html",
+      "excerpt": "Job seekers are using AI to apply. Employers are using AI to screen.",
+      "keywords": "insights article commentary Job seekers are using AI to apply. Employers are using AI to screen"
+    },
+    {
+      "title": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "section": "Insights",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html",
+      "excerpt": "Every week someone posts that SaaS is dead and outcomes are the future, usually sounding like they're seeing pay for performance for the first time.",
+      "keywords": "insights article commentary Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "What the argument usually sounds like",
+      "section": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html#argument",
+      "excerpt": "Satya Nadella said in late 2024 that the very idea of business applications could collapse in the age of AI agents.",
+      "keywords": "insights Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "Recruiting already ran this experiment",
+      "section": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html#recruiting-experiment",
+      "excerpt": "In October 2022, Indeed announced it would move employers toward pay per application, paying when a candidate applied instead of when someone clicked.",
+      "keywords": "insights Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "The same question is showing up in AI pricing",
+      "section": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html#ai-pricing",
+      "excerpt": "Outcome based pricing is real, but it is being sold ahead of any agreed way to score it.",
+      "keywords": "insights Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "What this looks like from the seller's side",
+      "section": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html#sellers-side",
+      "excerpt": "Having sold both subscription SaaS and results based advertising, I think the biggest change is the renewal conversation.",
+      "keywords": "insights Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "What I'd want agreed before the first invoice",
+      "section": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html#before-invoice",
+      "excerpt": "Buying or selling on outcomes, I would want four things settled in writing: what counts as an outcome, who counts it, what happens when nobody responds, and a cap.",
+      "keywords": "insights Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "So is SaaS dead?",
+      "section": "Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.",
+      "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html#saas-dead",
+      "excerpt": "I do not think so, and I do not think that is the interesting question. More buyers ask what they are paying for.",
+      "keywords": "insights Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "Recruitics",
+      "section": "Experience",
+      "url": "/career/recruitics.html",
+      "excerpt": "I lead enterprise sales and new business development, helping organizations address complex hiring challenges through recruitment technology, workforce...",
+      "keywords": "Recruitics Vice President of Sales career experience healthcare sales"
+    },
+    {
+      "title": "Leadership and Business Impact",
+      "section": "Recruitics",
+      "url": "/career/recruitics.html#role-h",
+      "excerpt": "I lead enterprise sales and new business development, helping organizations address complex hiring challenges through recruitment technology, workforce intelligence...",
+      "keywords": "Recruitics Leadership and Business Impact"
+    },
+    {
+      "title": "About Recruitics",
+      "section": "Recruitics",
+      "url": "/career/recruitics.html#co-h",
+      "excerpt": "Recruitics is a recruitment marketing technology company founded in 2012. Its platform helps enterprise employers attract and convert candidates.",
+      "keywords": "Recruitics About Recruitics"
+    },
+    {
+      "title": "ZipRecruiter",
+      "section": "Experience",
+      "url": "/career/ziprecruiter.html",
+      "excerpt": "I joined ZipRecruiter as its fifth enterprise sales hire and earned two promotions over seven and a half years, eventually leading a team of 11 account managers.",
+      "keywords": "ZipRecruiter Senior Manager, Enterprise Account Management career experience healthcare sales"
+    },
+    {
+      "title": "Leadership and Business Impact",
+      "section": "ZipRecruiter",
+      "url": "/career/ziprecruiter.html#role-h",
+      "excerpt": "I joined ZipRecruiter as its fifth enterprise sales hire and earned two promotions over seven and a half years, eventually leading a team of 11 account managers.",
+      "keywords": "ZipRecruiter Leadership and Business Impact"
+    },
+    {
+      "title": "About ZipRecruiter",
+      "section": "ZipRecruiter",
+      "url": "/career/ziprecruiter.html#co-h",
+      "excerpt": "ZipRecruiter was founded in 2010 and is headquartered in Santa Monica, California. It runs an online employment marketplace that matches employers with candidates.",
+      "keywords": "ZipRecruiter About ZipRecruiter"
+    },
+    {
+      "title": "CareerBuilder",
+      "section": "Experience",
+      "url": "/career/careerbuilder.html",
+      "excerpt": "I partnered with Fortune 500 organizations to address complex hiring challenges through recruitment technology and workforce solutions.",
+      "keywords": "CareerBuilder Account Executive, Enterprise Major Accounts career experience healthcare sales"
+    },
+    {
+      "title": "Responsibilities and Achievements",
+      "section": "CareerBuilder",
+      "url": "/career/careerbuilder.html#role-h",
+      "excerpt": "I partnered with Fortune 500 organizations to address complex hiring challenges through recruitment technology and workforce solutions.",
+      "keywords": "CareerBuilder Responsibilities and Achievements"
+    },
+    {
+      "title": "About CareerBuilder",
+      "section": "CareerBuilder",
+      "url": "/career/careerbuilder.html#co-h",
+      "excerpt": "CareerBuilder is a recruitment technology company founded in 1995. It provides talent acquisition software and recruiting services for employers.",
+      "keywords": "CareerBuilder About CareerBuilder"
+    },
+    {
+      "title": "Sequence Health",
+      "section": "Experience",
+      "url": "/career/sequence-health.html",
+      "excerpt": "I led an international customer success team of 40 people across three countries, supporting 34 hospitals and health systems.",
+      "keywords": "Sequence Health Director, Customer Success career experience healthcare sales"
+    },
+    {
+      "title": "Leadership and Business Impact",
+      "section": "Sequence Health",
+      "url": "/career/sequence-health.html#role-h",
+      "excerpt": "I led an international customer success team of 40 people across three countries, supporting 34 hospitals and health systems.",
+      "keywords": "Sequence Health Leadership and Business Impact healthcare"
+    },
+    {
+      "title": "About Sequence Health",
+      "section": "Sequence Health",
+      "url": "/career/sequence-health.html#co-h",
+      "excerpt": "Sequence Health provided digital marketing and patient access technology for hospitals and health systems.",
+      "keywords": "Sequence Health About Sequence Health healthcare"
+    },
+    {
+      "title": "Azalea Health",
+      "section": "Experience",
+      "url": "/career/azalea-health.html",
+      "excerpt": "I joined Azalea Health early and helped build its sales function from the ground up. We sold a cloud platform that gave medical practices everything they...",
+      "keywords": "Azalea Health National Sales Manager career experience healthcare sales"
+    },
+    {
+      "title": "Leadership and Business Impact",
+      "section": "Azalea Health",
+      "url": "/career/azalea-health.html#role-h",
+      "excerpt": "I joined Azalea Health early and helped build its sales function from the ground up.",
+      "keywords": "Azalea Health Leadership and Business Impact healthcare"
+    },
+    {
+      "title": "About Azalea Health",
+      "section": "Azalea Health",
+      "url": "/career/azalea-health.html#co-h",
+      "excerpt": "Cloud based health records, electronic prescribing, and billing services for medical practices and healthcare organizations.",
+      "keywords": "Azalea Health About Azalea Health healthcare"
+    },
+    {
+      "title": "TriZetto Provider Solutions",
+      "section": "Experience",
+      "url": "/career/trizetto.html",
+      "excerpt": "This was my first role in healthcare technology. I ran the full sales cycle for revenue cycle software, helping medical practices manage claims, get paid...",
+      "keywords": "TriZetto Provider Solutions Account Executive career experience healthcare sales"
+    },
+    {
+      "title": "Responsibilities and Achievements",
+      "section": "TriZetto Provider Solutions",
+      "url": "/career/trizetto.html#role-h",
+      "excerpt": "This was my first role in healthcare technology. I ran the full sales cycle for revenue cycle software.",
+      "keywords": "TriZetto Provider Solutions Responsibilities and Achievements healthcare"
+    },
+    {
+      "title": "About TriZetto Provider Solutions",
+      "section": "TriZetto Provider Solutions",
+      "url": "/career/trizetto.html#co-h",
+      "excerpt": "Revenue cycle software that helps medical practices and health systems manage claims, payments, and billing.",
+      "keywords": "TriZetto Provider Solutions About TriZetto Provider Solutions healthcare"
+    },
+    {
+      "title": "Speaking and Media",
+      "section": "Speaking",
+      "url": "/speaking/",
+      "excerpt": "Podcast interviews, industry panels, professional events, and advisory conversations.",
+      "keywords": "speaking media bio atlanta"
+    },
+    {
+      "title": "The Practical Application of AI in Enterprise Sales",
+      "section": "Speaking",
+      "url": "/speaking/#ai-enterprise-sales",
+      "excerpt": "How sales teams can use artificial intelligence for research, engagement, and proposal work while keeping human judgment in the process.",
+      "keywords": "speaking topic The Practical Application of AI in Enterprise Sales"
+    },
+    {
+      "title": "Building and Developing High Performing Sales Teams",
+      "section": "Speaking",
+      "url": "/speaking/#sales-teams",
+      "excerpt": "How leaders set clear expectations, coach for independence, and help people take ownership of results.",
+      "keywords": "speaking topic Building and Developing High Performing Sales Teams"
+    },
+    {
+      "title": "The Future of Recruiting in an AI Driven Economy",
+      "section": "Speaking",
+      "url": "/speaking/#future-of-recruiting",
+      "excerpt": "How hiring teams, employers, and technology providers are adapting as artificial intelligence changes the way people find and fill roles.",
+      "keywords": "speaking topic The Future of Recruiting in an AI Driven Economy"
+    },
+    {
+      "title": "Why Customer Retention Starts Before the Sale",
+      "section": "Speaking",
+      "url": "/speaking/#customer-retention",
+      "excerpt": "Why realistic expectations, a clear understanding of the customer's business, and consistent communication shape retention from the first conversation.",
+      "keywords": "speaking topic Why Customer Retention Starts Before the Sale"
+    },
+    {
+      "title": "The Evolution of SaaS and Outcome Based Pricing",
+      "section": "Speaking",
+      "url": "/speaking/#outcome-pricing",
+      "excerpt": "What changes when software is sold on results, and why both sides need a shared definition of the outcome.",
+      "keywords": "speaking topic The Evolution of SaaS and Outcome Based Pricing"
+    },
+    {
+      "title": "Healthcare Technology and Workforce Challenges",
+      "section": "Speaking",
+      "url": "/speaking/#healthcare-workforce",
+      "excerpt": "How hospitals, health systems, and healthcare technology companies work through staffing, patient access, and operational pressure.",
+      "keywords": "speaking topic Healthcare Technology and Workforce Challenges"
+    },
+    {
+      "title": "What AI Agents Mean for Business Leadership",
+      "section": "Speaking",
+      "url": "/speaking/#ai-agents-leadership",
+      "excerpt": "What leaders should consider as AI agents take on more research, communication, and decision support work.",
+      "keywords": "speaking topic What AI Agents Mean for Business Leadership"
+    },
+    {
+      "title": "Host and Event Kit",
+      "section": "Speaking",
+      "url": "/speaking/#host-kit",
+      "excerpt": "A professional speaker biography a host or MC can read, and a headshot to download.",
+      "keywords": "speaker bio headshot kit"
+    },
+    {
+      "title": "Hiring Cost Calculator",
+      "section": "Projects",
+      "url": "/calculator/",
+      "excerpt": "See what open roles cost, and what changes if they are filled sooner. Example inputs you can replace with your own numbers.",
+      "keywords": "calculator hiring cost vacant roles time to fill"
+    },
+    {
+      "title": "Search and AI Audit Studio",
+      "section": "Projects",
+      "url": "/audit/",
+      "excerpt": "Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects.",
+      "keywords": "audit seo ai search google chatgpt claude"
+    },
+    {
+      "title": "Weekly Video Series",
+      "section": "Insights",
+      "url": "/videos/",
+      "excerpt": "Beginning in January 2027, weekly videos exploring AI agents, enterprise sales, recruitment technology, and practical applications of emerging technology.",
+      "keywords": "videos series archive"
+    },
+    {
+      "title": "How this site is verified",
+      "section": "Identity",
+      "url": "/verify/",
+      "excerpt": "Public identity files for this domain, including the DID document, structured resume, signed resume, and verification proof.",
+      "keywords": "verified identity did resume jws proof signature"
+    }
+  ]
+}
