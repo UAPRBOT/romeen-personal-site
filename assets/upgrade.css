@@ -2487,10 +2487,17 @@ html.js .xp__card.is-active {
   font-size: 0.95rem;
   max-width: 46ch;
 }
-.contact__own { margin-top: 14px; }
+.contact__own {
+  margin-top: 14px;
+  color: #D0D7DF;
+}
 .foot__in { align-items: flex-start; }
 .foot__id {
   flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
   color: #8A93A1;
   font-size: 0.8rem;
 }
@@ -2523,11 +2530,12 @@ body.has-ask-romeen .foot { padding-bottom: calc(28px + 84px + env(safe-area-ins
 }
 
 @media (max-width: 720px) {
-  html.has-ask-romeen { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body.has-ask-romeen { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body.has-ask-romeen .foot { padding-bottom: calc(24px + 80px + env(safe-area-inset-bottom, 0px)); }
+  html.has-ask-romeen { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body.has-ask-romeen { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body.has-ask-romeen .foot { padding-bottom: calc(28px + 96px + env(safe-area-inset-bottom, 0px)); }
   body.has-ask-romeen .wrap {
-    padding-right: max(96px, var(--m), env(safe-area-inset-right, 0px));
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
   body.has-ask-romeen #intro.hero {
     padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
@@ -2536,7 +2544,7 @@ body.has-ask-romeen .foot { padding-bottom: calc(28px + 84px + env(safe-area-ins
   body.has-ask-romeen #lead,
   body.has-ask-romeen #dashboards,
   body.has-ask-romeen #contact {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
   }
   .hero__id { margin-top: 12px; }
 }
