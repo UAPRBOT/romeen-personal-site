@@ -2548,3 +2548,64 @@ body.has-ask-romeen .foot { padding-bottom: calc(28px + 84px + env(safe-area-ins
   }
   .hero__id { margin-top: 12px; }
 }
+
+/* Owned & Found early access bar beneath the Applied AI project grid. */
+.dash__early {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 18px;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(12, 16, 21, 0.16);
+  border-radius: 8px;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+.dash__early-tag {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A6642;
+  white-space: nowrap;
+}
+.dash__early-copy {
+  margin: 0;
+  min-width: 0;
+  color: #2B323C;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.dash__early-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #7A6642;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dash__early-link:hover,
+.dash__early-link:focus-visible {
+  color: #0C1015;
+}
+.foot__links {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+@media (max-width: 899px) {
+  .dash__early {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 6px;
+    padding: 12px 12px 8px;
+  }
+  .dash__early-link {
+    white-space: normal;
+  }
+}
