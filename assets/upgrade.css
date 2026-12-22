@@ -2596,7 +2596,9 @@ body.has-ask-romeen .foot { padding-bottom: calc(28px + 84px + env(safe-area-ins
 }
 .foot__links {
   max-width: 100%;
-  overflow-wrap: break-word;
+}
+.foot__nowrap {
+  white-space: nowrap;
 }
 @media (max-width: 899px) {
   .dash__early {
