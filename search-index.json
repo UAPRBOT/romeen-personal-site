@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-22",
   "items": [
     {
       "title": "Romeen Khakzad",
@@ -294,6 +294,27 @@
       "url": "/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html",
       "excerpt": "Every week someone posts that SaaS is dead and outcomes are the future, usually sounding like they're seeing pay for performance for the first time.",
       "keywords": "insights article commentary Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard."
+    },
+    {
+      "title": "Point of View Articles",
+      "section": "Insights",
+      "url": "/insights/",
+      "excerpt": "Longer articles on healthcare SaaS sales, building sales and BDR teams, and selling talent acquisition software in healthcare.",
+      "keywords": "insights point of view articles healthcare saas sales bdr talent acquisition"
+    },
+    {
+      "title": "Building a Healthcare SaaS Sales and BDR Team From Scratch",
+      "section": "Insights",
+      "url": "/insights/building-healthcare-saas-sales-and-bdr-teams",
+      "excerpt": "What I learned joining Azalea Health early and building a six person sales and BDR team, plus ten vendor partnerships, from the ground up.",
+      "keywords": "insights article healthcare saas sales bdr team azalea health vendor partnerships"
+    },
+    {
+      "title": "Why Healthcare Recruiting Software Sells Differently Than General SaaS",
+      "section": "Insights",
+      "url": "/insights/talent-acquisition-saas-in-healthcare",
+      "excerpt": "Healthcare recruiting has its own pressures, buyers, and stakes. Here is why selling talent acquisition software into healthcare is different from general SaaS.",
+      "keywords": "insights article healthcare recruiting talent acquisition saas software"
     },
     {
       "title": "What the argument usually sounds like",
