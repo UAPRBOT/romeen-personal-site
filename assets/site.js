@@ -55,6 +55,24 @@
   };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var headerH = function () { var t = document.querySelector('.top'); return t ? t.offsetHeight : 64; };
+  var headerHoldUntil = 0;
+  var anchorOffset = function () { return headerH() + 20; };
+  var scrollToAnchor = function (t) {
+    if (!t) return;
+    var header = document.querySelector('.top');
+    headerHoldUntil = Date.now() + 1800;
+    if (header) header.classList.remove('mo-tuck');
+    var offset = anchorOffset();
+    var lenis = window.__moLenis;
+    if (lenis && typeof lenis.scrollTo === 'function') {
+      var cssPad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      var cssMargin = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      lenis.scrollTo(t, { offset: -(offset - cssPad - cssMargin), duration: 1.3 });
+      return;
+    }
+    var y = (window.scrollY || window.pageYOffset || 0) + t.getBoundingClientRect().top - offset;
+    window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'smooth' });
+  };
 
   try {
     root.classList.add('mo');
@@ -345,7 +363,6 @@
 
     // ---------- hero scroll depth ----------
     var l1 = document.querySelector('.hero__l1'), l2 = document.querySelector('.hero__l2');
-    var meta = document.querySelector('.hero__meta');
     frameFns.push(function () {
       if (!hero) return;
       var y = window.scrollY || window.pageYOffset;
@@ -353,7 +370,6 @@
       if (p === frameFns.__lp) return; frameFns.__lp = p;
       if (l1) l1.style.translate = (-3.5 * p).toFixed(3) + 'vw ' + (-2 * p).toFixed(3) + 'vh';
       if (l2) l2.style.translate = '0 ' + (-5 * p).toFixed(3) + 'vh';
-      if (meta) meta.style.translate = '0 ' + (-3 * p).toFixed(3) + 'vh';
       if (heroPhoto) heroPhoto.style.setProperty('--sy', (3 * p).toFixed(3) + 'vh');
     });
 
@@ -374,7 +390,7 @@
     frameFns.push(function () {
       if (!top) return;
       var y = window.scrollY || 0;
-      if (root.classList.contains('menu-open') || y < 240 || y < lastY - 2) top.classList.remove('mo-tuck');
+      if (Date.now() < headerHoldUntil || root.classList.contains('menu-open') || y < 240 || y < lastY - 2) top.classList.remove('mo-tuck');
       else if (y > lastY + 4) top.classList.add('mo-tuck');
       lastY = y;
     });
@@ -420,19 +436,27 @@
         var lr = function (t) { lenis.raf(t); requestAnimationFrame(lr); };
         requestAnimationFrame(lr);
         lenis.on('scroll', request);
-        document.addEventListener('click', function (ev) {
-          var a = ev.target.closest && ev.target.closest('a[href*="#"]');
-          if (!a || a.classList.contains('skip') || ev.defaultPrevented) return;
-          var u = new URL(a.href, location.href);
-          if (u.pathname !== location.pathname || !u.hash) return;
-          var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
-          if (!t) return;
-          ev.preventDefault();
-          lenis.scrollTo(t, { offset: -(headerH() + 16), duration: 1.3 });
-          if (history.pushState) history.pushState(null, '', u.hash);
-        });
       } catch (err) { /* native scrolling stays */ }
     }
+
+    // ---------- in-page anchors land below the sticky header ----------
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href*="#"]');
+      if (!a || a.classList.contains('skip') || ev.defaultPrevented) return;
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.pathname !== location.pathname || !u.hash) return;
+      var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (!t) return;
+      ev.preventDefault();
+      scrollToAnchor(t);
+      if (history.pushState) history.pushState(null, '', u.hash);
+    });
+    window.addEventListener('load', function () {
+      if (!location.hash) return;
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t) scrollToAnchor(t);
+    });
 
     // ---------- desktop pointer extras ----------
     if (fine) {
