@@ -2463,8 +2463,21 @@ html.js .xp__card.is-active {
   .kit__photo { max-width: 148px; }
 }
 
+/* Keep homepage nav targets clear of the sticky header. */
+#intro,
+#bio,
+#lead,
+#timeline,
+#dashboards,
+#media,
+#speaking,
+#questions,
+#contact {
+  scroll-margin-top: calc(var(--header-h, 64px) + 20px);
+}
+
 /* Identity, ownership, and Ask Romeen clearance */
-.hero__id { margin: 14px 0 0; }
+.hero__id { margin: 14px 0 12px; }
 .id-badge {
   display: inline-flex;
   align-items: center;
@@ -2546,7 +2559,7 @@ body.has-ask-romeen .foot { padding-bottom: calc(28px + 84px + env(safe-area-ins
   body.has-ask-romeen #contact {
     padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
   }
-  .hero__id { margin-top: 12px; }
+  .hero__id { margin-top: 12px; margin-bottom: 12px; }
 }
 
 /* Owned & Found early access bar beneath the Applied AI project grid. */
