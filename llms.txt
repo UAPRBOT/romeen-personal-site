@@ -59,6 +59,9 @@ Plain Markdown versions of every public HTML page:
 - [How this site is verified](https://romeenkhakzad.com/verify.md)
 - [Speaking and Media](https://romeenkhakzad.com/speaking.md)
 - [Insights](https://romeenkhakzad.com/media.md)
+- [Point of View Articles](https://romeenkhakzad.com/insights.md)
+- [Building a Healthcare SaaS Sales and BDR Team From Scratch](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams.md)
+- [Why Healthcare Recruiting Software Sells Differently Than General SaaS](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare.md)
 - [Weekly Video Series](https://romeenkhakzad.com/videos.md)
 - [Hiring Cost Calculator](https://romeenkhakzad.com/calculator.md)
 - [Search and AI Audit Studio](https://romeenkhakzad.com/audit.md)
@@ -143,3 +146,8 @@ Beginning in January 2027, Romeen will share weekly videos exploring AI agents, 
 - [Exciting news from Recruitics: AdaptiveApply launch](https://romeenkhakzad.com/media/2026-04-28-exciting-news-from-recruitics-adaptiveapply-launch.html) (2026-04-28)
 - [How I help enterprise teams turn hiring challenges into strategy](https://romeenkhakzad.com/media/2026-04-23-how-i-help-enterprise-teams-turn-hiring-challenges-into.html) (2026-04-23)
 - [The labor market is getting smarter](https://romeenkhakzad.com/media/2026-03-26-the-labor-market-is-getting-smarter.html) (2026-03-26)
+
+## Point of View Articles
+
+- [Building a Healthcare SaaS Sales and BDR Team From Scratch](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams): How Romeen joined Azalea Health early, built and led a six person sales and BDR team, and developed ten vendor partnerships.
+- [Why Healthcare Recruiting Software Sells Differently Than General SaaS](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare): Romeen's view on why healthcare recruiting software sells differently, drawn from healthcare technology and talent acquisition roles.

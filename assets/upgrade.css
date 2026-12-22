@@ -430,6 +430,23 @@ html.mo-fine .brand__mark.mo-mag {
   .qa__item summary::after { transition: none; }
 }
 
+/* Insight article FAQs sit on the dark page background. */
+.prose .qa__list { border-top-color: var(--line); }
+.prose .qa__item { border-bottom-color: var(--line); }
+.prose .qa__item summary { color: var(--ink); }
+.prose .qa__item summary:hover { color: var(--accent); }
+.prose .qa__a { color: var(--ink-2); }
+.prose .post ul,
+.prose .post ol {
+  margin: 0 0 1.15em;
+  padding-left: 1.25em;
+  color: var(--ink-2);
+}
+.prose .post li {
+  margin: 0 0 0.55em;
+  line-height: 1.7;
+}
+
 /* ----- Weekly video series note ----- */
 .series {
   display: grid;
