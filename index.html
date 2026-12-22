@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI=' 'sha256-J1JGPQfXSFCy+0b5cXVghfk1IofXmaTicQDurVjcZzk=' 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://ai.romeenkhakzad.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI=' 'sha256-wB3JdVue7KINJ/cjQ9Z269e9eY1Y/MtFsbDrHTzjqo0=' 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://ai.romeenkhakzad.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCYM26QJLL"></script>
 <script>window.dataLayer = window.dataLayer || [];
@@ -40,7 +40,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <link rel="stylesheet" href="assets/style.css?v=20261219k">
 <link rel="stylesheet" href="assets/immersive.css?v=5bab022c">
 <link rel="stylesheet" href="assets/portrait.css?v=c18d9adb">
-<link rel="stylesheet" href="assets/upgrade.css?v=20261221h">
+<link rel="stylesheet" href="assets/upgrade.css?v=20261222c">
 <script src="assets/js/immersive-boot.js?v=5bab022c"></script>
 <script src="assets/js-class.js"></script>
 <script type="application/ld+json">{
@@ -71,7 +71,12 @@ gtag('config', 'G-JCYM26QJLL');</script>
       },
       "hasOccupation": {
         "@type": "Occupation",
-        "name": "Vice President of Sales"
+        "name": "Vice President of Sales",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Atlanta, Georgia"
+        },
+        "skills": "Enterprise sales leadership, healthcare technology sales, talent acquisition technology, sales team development"
       },
       "url": "https://romeenkhakzad.com/",
       "mainEntityOfPage": "https://romeenkhakzad.com/",
@@ -99,7 +104,12 @@ gtag('config', 'G-JCYM26QJLL');</script>
         "Client retention",
         "Sales team development",
         "Workforce analytics",
-        "Business intelligence"
+        "Business intelligence",
+        "Healthcare SaaS sales",
+        "Building sales and BDR teams",
+        "Healthcare recruiting technology",
+        "BDR team leadership",
+        "Vendor partnerships"
       ],
       "subjectOf": [
         {
@@ -113,8 +123,28 @@ gtag('config', 'G-JCYM26QJLL');</script>
           "name": "Romeen Khakzad Structured Resume",
           "url": "https://romeenkhakzad.com/resume.json",
           "encodingFormat": "application/json"
+        },
+        {
+          "@type": "Article",
+          "name": "Building a Healthcare SaaS Sales and BDR Team From Scratch",
+          "url": "https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams"
+        },
+        {
+          "@type": "Article",
+          "name": "Why Healthcare Recruiting Software Sells Differently Than General SaaS",
+          "url": "https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare"
         }
-      ]
+      ],
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Atlanta, Georgia, United States",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Atlanta",
+          "addressRegion": "GA",
+          "addressCountry": "US"
+        }
+      }
     },
     {
       "@type": "WebApplication",
@@ -492,6 +522,11 @@ gtag('config', 'G-JCYM26QJLL');</script>
       <li class="mc dash__card rv"><a href="/calculator/"><span class="mc__thumb mc__thumb--text" aria-hidden="true"><span>What does an open role really cost per day?</span></span><span class="mc__meta"><span class="tag">Calculator</span><span>Hiring economics</span></span><span class="mc__title">Hiring Cost Calculator</span><span class="mc__ex">Estimate the financial impact of vacant positions and explore potential savings from reducing hiring costs and time to fill.</span><span class="dash__cta">Open calculator <span aria-hidden="true">&rarr;</span></span></a></li>
       <li class="mc dash__card rv"><button type="button" class="dash__ask" data-open-ask><span class="mc__thumb mc__thumb--text" aria-hidden="true"><span>Ask about my background, leadership style, or how I use AI.</span></span><span class="mc__meta"><span class="tag">Assistant</span><span>On this site</span></span><span class="mc__title">Ask Romeen</span><span class="mc__ex">An AI powered assistant designed to answer questions about my professional background, leadership philosophy, industry perspectives, and projects.</span><span class="dash__cta">Open Ask Romeen <span aria-hidden="true">&rarr;</span></span></button></li>
       </ul>
+      <aside class="dash__early rv" aria-labelledby="dash-early-h">
+        <p class="dash__early-tag" id="dash-early-h">Early access</p>
+        <p class="dash__early-copy">Owned &amp; Found: Exploring a calmer way to prove who you are online and apply without the noise.</p>
+        <a class="dash__early-link" href="https://ownedandfound.com/" target="_blank" rel="noopener noreferrer">Visit ownedandfound.com <span aria-hidden="true">&rarr;</span></a>
+      </aside>
     </div>
   </section>
 
@@ -608,12 +643,12 @@ gtag('config', 'G-JCYM26QJLL');</script>
   <div class="wrap foot__in">
     <p>&copy; 2026 Romeen Khakzad</p>
     <p class="foot__tag">People First. Technology With Purpose.</p>
-    <p><a href="speaking/index.html">Speaking</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" rel="me noopener noreferrer" target="_blank">LinkedIn</a> <span aria-hidden="true">&middot;</span> <a href="https://x.com/rombomann" rel="me noopener noreferrer" target="_blank">X</a> <span aria-hidden="true">&middot;</span> <a href="media/index.html">Insights</a></p>
+    <p class="foot__links"><a href="speaking/index.html">Speaking</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/romeen-khakzad-73614349" rel="me noopener noreferrer" target="_blank">LinkedIn</a> <span aria-hidden="true">&middot;</span> <a href="https://x.com/rombomann" rel="me noopener noreferrer" target="_blank">X</a> <span aria-hidden="true">&middot;</span> <a href="media/index.html">Insights</a> <span class="foot__nowrap"><span aria-hidden="true">&middot;</span> <a href="https://ownedandfound.com/" rel="noopener noreferrer" target="_blank">Owned &amp; Found</a></span></p>
     <p class="foot__id"><a href="/verify/">How this site is verified</a><a href="/.well-known/did.json">DID</a><a href="/resume.json">Resume JSON</a><a href="/resume.jws">Signed resume</a><a href="/resume-proof.json">Proof</a></p>
   </div>
 </footer>
 <script src="assets/js/lenis.min.js?v=1.3.30" defer></script>
-<script src="assets/site.js?v=20261219" defer></script>
+<script src="assets/site.js?v=20261222a" defer></script>
 <script src="assets/home-layout.js?v=20261220x" defer></script>
 <script src="assets/js/immersive.js?v=20261219g" defer></script>
 <script src="assets/js/portrait.js?v=5bab022c" defer></script>

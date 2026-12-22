@@ -1,7 +1,7 @@
 # Perspectives on Business and Technology
 
 Canonical URL: https://romeenkhakzad.com/media/
-Last updated: 2026-12-15
+Last updated: 2026-12-22
 Markdown version: https://romeenkhakzad.com/media.md
 
 Thoughts and observations drawn from my experience in enterprise sales, healthcare technology, talent acquisition, and the growing role of artificial intelligence in business.
@@ -17,10 +17,14 @@ Short, practical conversations about AI, leadership, hiring, and the changing wa
 
 ## Articles
 
-1 post
+3 posts
 
-Original analysis of enterprise sales, business strategy, emerging technology, and the decisions shaping the future of work.
+Original analysis of enterprise sales, business strategy, emerging technology, and the decisions shaping the future of work. [Point of view articles](https://romeenkhakzad.com/insights/)
 
+- Article, December 22, 2026: [Building a Healthcare SaaS Sales and BDR Team From Scratch](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams) | [Markdown](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams.md)
+  What I learned joining Azalea Health early and building a six person sales and BDR team, plus ten vendor partnerships, from the ground up.
+- Article, December 22, 2026: [Why Healthcare Recruiting Software Sells Differently Than General SaaS](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare) | [Markdown](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare.md)
+  Healthcare recruiting has its own pressures, buyers, and stakes. Here is why selling talent acquisition software into healthcare is different from general SaaS, from Romeen Khakzad.
 - Article, December 14, 2026: [Selling Outcomes Is the Easy Part. Agreeing on What Counts as One Is Hard.](https://romeenkhakzad.com/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.html) | [Markdown](https://romeenkhakzad.com/media/2026-12-14-selling-outcomes-is-the-easy-part-agreeing-on-what-one-is.md)
   Every week someone posts that SaaS is dead and outcomes are the future, usually sounding like they're seeing pay for performance...
 
