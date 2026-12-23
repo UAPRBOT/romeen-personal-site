@@ -142,7 +142,8 @@ Romeen builds tools that explore workforce trends, recruitment economics, and bu
 
 4. **Hiring Cost Calculator**
    - URL: https://romeenkhakzad.com/calculator/
-   - Coverage: Estimate the financial impact of vacant positions and explore potential savings from reducing hiring costs and time to fill. Default figures are editable examples, not benchmarks or client results.
+   - Markdown: https://romeenkhakzad.com/calculator.md
+   - Coverage: Estimate current vacancy cost and hiring spend for open roles, then model savings from fewer days to fill and a lower cost per hire. Current vacancy cost equals roles times days to fill times daily vacancy cost. Vacancy cost recovered equals roles times days saved times daily vacancy cost. Direct hiring spend saved equals roles times cost per hire times the reduction percent. Total modeled savings adds those two savings amounts. Default figures are editable examples, not benchmarks or client results.
 
 5. **Ask Romeen**
    - An AI powered assistant on the site that answers questions about professional background, leadership philosophy, industry perspectives, and projects.
@@ -165,6 +166,12 @@ All pieces are archived at https://romeenkhakzad.com/media/:
 - **The labor market is getting smarter** (Commentary, 2026-03-26): https://romeenkhakzad.com/media/2026-03-26-the-labor-market-is-getting-smarter.html
 
 Insights cover original analysis of enterprise sales, business strategy, emerging technology, and the decisions shaping the future of work; commentary on SaaS, recruitment technology, healthcare, and artificial intelligence; and short practical conversations about AI, leadership, hiring, and the changing ways we work.
+
+## Point of View Articles
+
+- **From 85% to 97%: How Enterprise Client Retention Grows Through Executive Relationships** (Article, 2026-12-23): https://romeenkhakzad.com/insights/enterprise-client-retention-executive-relationships
+- **Building a Healthcare SaaS Sales and BDR Team From Scratch** (Article, 2026-12-22): https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams
+- **Why Healthcare Recruiting Software Sells Differently Than General SaaS** (Article, 2026-12-22): https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare
 
 ## Questions and Answers
 

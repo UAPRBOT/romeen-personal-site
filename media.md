@@ -1,7 +1,7 @@
 # Perspectives on Business and Technology
 
 Canonical URL: https://romeenkhakzad.com/media/
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 Markdown version: https://romeenkhakzad.com/media.md
 
 Thoughts and observations drawn from my experience in enterprise sales, healthcare technology, talent acquisition, and the growing role of artificial intelligence in business.
@@ -17,10 +17,12 @@ Short, practical conversations about AI, leadership, hiring, and the changing wa
 
 ## Articles
 
-3 posts
+4 posts
 
 Original analysis of enterprise sales, business strategy, emerging technology, and the decisions shaping the future of work. [Point of view articles](https://romeenkhakzad.com/insights/)
 
+- Article, December 23, 2026: [From 85% to 97%: How Enterprise Client Retention Grows Through Executive Relationships](https://romeenkhakzad.com/insights/enterprise-client-retention-executive-relationships) | [Markdown](https://romeenkhakzad.com/insights/enterprise-client-retention-executive-relationships.md)
+  How Romeen Khakzad and his enterprise account management team at ZipRecruiter moved enterprise client retention from 85% to 97%, and the principles behind it.
 - Article, December 22, 2026: [Building a Healthcare SaaS Sales and BDR Team From Scratch](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams) | [Markdown](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams.md)
   What I learned joining Azalea Health early and building a six person sales and BDR team, plus ten vendor partnerships, from the ground up.
 - Article, December 22, 2026: [Why Healthcare Recruiting Software Sells Differently Than General SaaS](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare) | [Markdown](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare.md)
