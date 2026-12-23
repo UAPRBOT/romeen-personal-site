@@ -1088,6 +1088,7 @@ a:hover {
     width: 100%;
   }
 
+  .verdict-grid,
   .snapshot-grid,
   .working-grid,
   .platform-highlight,
