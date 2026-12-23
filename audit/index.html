@@ -33,7 +33,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="audit.css">
+  <link rel="stylesheet" href="audit.css?v=20261223b">
 <link rel="stylesheet" href="/assets/search.css?v=20261220a">
 </head>
 <body>
@@ -82,24 +82,35 @@ gtag('config', 'G-JCYM26QJLL');</script>
             <input
               id="urlInput"
               name="url"
-              type="url"
+              type="text"
               inputmode="url"
               autocomplete="url"
-              placeholder="Enter any domain, such as romeenkhakzad.com"
-              value="romeenkhakzad.com"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="yourdomain.com"
               required
             >
+            <button
+              id="clearUrlBtn"
+              class="input-clear is-hidden"
+              type="button"
+              aria-label="Clear website address"
+            >×</button>
           </div>
           <button id="runAuditBtn" class="btn btn-accent" type="submit">
             <span class="btn-label">Run Audit</span>
           </button>
         </form>
 
+        <p id="urlPrompt" class="url-prompt is-hidden" role="status" aria-live="polite">Enter a website above or pick an example below.</p>
+
         <div class="sample-row" aria-label="Sample websites">
-          <span class="sample-label">Try an example:</span>
-          <button class="sample-chip" type="button" data-sample-url="romeenkhakzad.com">romeenkhakzad.com</button>
-          <button class="sample-chip" type="button" data-sample-url="stripe.com">stripe.com</button>
-          <button class="sample-chip" type="button" data-sample-url="linear.app">linear.app</button>
+          <span class="sample-label">Or try an example:</span>
+          <button class="sample-chip" type="button" data-sample-url="romeenkhakzad.com" aria-pressed="false">romeenkhakzad.com</button>
+          <button class="sample-chip" type="button" data-sample-url="stripe.com" aria-pressed="false">stripe.com</button>
+          <button class="sample-chip" type="button" data-sample-url="linear.app" aria-pressed="false">linear.app</button>
+          <button class="sample-chip" type="button" data-sample-url="mozilla.org" aria-pressed="false">mozilla.org</button>
+          <button class="sample-chip" type="button" data-sample-url="berkshirehathaway.com" aria-pressed="false">berkshirehathaway.com</button>
         </div>
 
         <div id="statusNotice" class="status-notice is-hidden" role="status" aria-live="polite"></div>
@@ -292,7 +303,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
   </footer>
 
   <script src="vendor/jspdf.umd.min.js" defer></script>
-  <script src="audit.js?v=20261223a" defer></script>
+  <script src="audit.js?v=20261223b" defer></script>
 <script src="/assets/search.js?v=20261221d" defer></script>
 </body>
 </html>

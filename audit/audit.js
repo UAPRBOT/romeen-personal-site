@@ -134,6 +134,8 @@
   const el = {
     form: document.getElementById("auditForm"),
     urlInput: document.getElementById("urlInput"),
+    clearUrlBtn: document.getElementById("clearUrlBtn"),
+    urlPrompt: document.getElementById("urlPrompt"),
     runAuditBtn: document.getElementById("runAuditBtn"),
     statusNotice: document.getElementById("statusNotice"),
     errorBanner: document.getElementById("errorBanner"),
@@ -207,6 +209,55 @@
   function hideNotice() {
     el.statusNotice.textContent = "";
     el.statusNotice.classList.add("is-hidden");
+  }
+
+  function normalizeDomainInput(value) {
+    return String(value || "")
+      .trim()
+      .replace(/^https?:\/\//i, "")
+      .replace(/\/+$/, "")
+      .toLowerCase();
+  }
+
+  function sampleChips() {
+    return Array.prototype.slice.call(document.querySelectorAll(".sample-chip"));
+  }
+
+  function syncClearButton() {
+    if (!el.clearUrlBtn) return;
+    const hasText = Boolean(String(el.urlInput.value || "").trim());
+    el.clearUrlBtn.classList.toggle("is-hidden", !hasText);
+  }
+
+  function showUrlPrompt() {
+    if (!el.urlPrompt) return;
+    el.urlPrompt.classList.remove("is-hidden");
+  }
+
+  function hideUrlPrompt() {
+    if (!el.urlPrompt) return;
+    el.urlPrompt.classList.add("is-hidden");
+  }
+
+  function setSelectedSample(domain) {
+    const target = normalizeDomainInput(domain);
+    sampleChips().forEach((chip) => {
+      const sample = normalizeDomainInput(chip.getAttribute("data-sample-url"));
+      const selected = Boolean(target) && sample === target;
+      chip.classList.toggle("is-selected", selected);
+      chip.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+  }
+
+  function clearSelectedSamples() {
+    setSelectedSample("");
+  }
+
+  function syncInputChrome() {
+    syncClearButton();
+    if (String(el.urlInput.value || "").trim()) {
+      hideUrlPrompt();
+    }
   }
 
   function setLoading(isLoading, domainLabel) {
@@ -508,12 +559,16 @@
   async function runAuditForInput(rawUrl) {
     const cleaned = String(rawUrl || "").trim();
     if (!cleaned) {
-      showError("Please enter a website address such as romeenkhakzad.com.");
+      hideError();
+      showUrlPrompt();
+      el.urlInput.focus();
       return;
     }
 
     hideError();
     hideNotice();
+    hideUrlPrompt();
+    setSelectedSample(cleaned);
     setLoading(true, cleaned.replace(/^https?:\/\//i, ""));
 
     const endpoint = getApiEndpoint();
@@ -958,11 +1013,30 @@
     runAuditForInput(el.urlInput.value);
   });
 
-  document.querySelectorAll(".sample-chip").forEach((chip) => {
+  el.urlInput.addEventListener("input", () => {
+    syncInputChrome();
+    clearSelectedSamples();
+  });
+
+  if (el.clearUrlBtn) {
+    el.clearUrlBtn.addEventListener("click", () => {
+      el.urlInput.value = "";
+      syncClearButton();
+      clearSelectedSamples();
+      hideUrlPrompt();
+      hideError();
+      el.urlInput.focus();
+    });
+  }
+
+  sampleChips().forEach((chip) => {
     chip.addEventListener("click", () => {
       const sampleUrl = chip.getAttribute("data-sample-url");
       if (!sampleUrl) return;
       el.urlInput.value = sampleUrl;
+      syncClearButton();
+      hideUrlPrompt();
+      setSelectedSample(sampleUrl);
       runAuditForInput(sampleUrl);
     });
   });
@@ -986,6 +1060,17 @@
     if (btn) btn.addEventListener("click", downloadPdfReport);
   });
 
-  // Initial audit on load
-  runAuditForInput(el.urlInput.value || "romeenkhakzad.com");
+  const initialParams = new URLSearchParams(window.location.search);
+  const initialUrl = String(initialParams.get("url") || "").trim();
+  if (initialUrl) {
+    el.urlInput.value = initialUrl.replace(/^https?:\/\//i, "");
+    syncClearButton();
+    setSelectedSample(el.urlInput.value);
+    runAuditForInput(el.urlInput.value);
+  } else {
+    el.urlInput.value = "";
+    syncClearButton();
+    clearSelectedSamples();
+    hideUrlPrompt();
+  }
 })();
