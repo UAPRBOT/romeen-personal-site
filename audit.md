@@ -1,7 +1,7 @@
 # Search and AI Audit Studio
 
 Canonical URL: https://romeenkhakzad.com/audit/
-Last updated: 2026-12-18
+Last updated: 2026-12-23
 Markdown version: https://romeenkhakzad.com/audit.md
 
 Applied AI and Business Intelligence
@@ -10,7 +10,7 @@ Applied AI and Business Intelligence
 
 Live Technical Diagnostic
 
-Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean two page PDF report.
+Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean executive PDF report.
 
 The HTML page includes a website URL field, a Run Audit button, and example sites:
 
@@ -20,17 +20,45 @@ The HTML page includes a website URL field, a Run Audit button, and example site
 
 ## What the live audit checks
 
-Running live technical audit checks HTTPS, raw HTML readability, robots.txt, sitemap.xml, llms.txt, JSON-LD schema, and 404 responses.
+The audit scores 18 checks. Google SEO and AI search each add those checks to 100, with no hidden caps. Each check shows its exact Google points and AI points. Priority fixes sort by points lost.
 
-After a run, the report can include:
+The 18 checks cover:
+
+- HTTPS delivery
+- Raw HTML content for bots
+- Title and meta description
+- H1 and heading structure
+- Mobile viewport
+- Canonical URL, including relative canonicals
+- Open Graph and social metadata
+- Googlebot crawl access
+- AI crawler access for OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, and Google-Extended
+- XML sitemap discovery, including sitemap indexes
+- llms.txt, llms-full.txt, and Markdown mirrors
+- Structured data JSON-LD, including nested @graph
+- Entity details such as sameAs, knowsAbout, and jobTitle
+- FAQ and Q&A structure
+- Freshness signals such as dateModified, time elements, and sitemap lastmod
+- Redirects and true 404s
+- Login wall and soft 404 detection
+- Indexability and language
+
+Missing robots.txt counts as allowed by default. Bot-specific robots.txt groups override the wildcard group.
+
+## AI Readiness by Platform
+
+After a run, the report can include ChatGPT, Perplexity, Claude, and Google AI Overviews scores out of 100. Those scores use each platform's crawler rules and the same structured and content signals. They measure technical readiness, not live search rankings. The report highlights Best prepared and Biggest gap.
+
+## What the report includes
 
 - Audited Site, Reviewed date, HTTP status, Response time, and HTML Words
-- Overall Verdict with Google SEO and AI / LLM Search scores from 0 to 100 based on live crawlability, structured context, and technical health
-- Quick Technical Snapshot: Eight core checks across crawl files, HTML delivery, structured data, and routing
+- Overall Verdict with Google SEO and AI / LLM Search scores from 0 to 100
+- AI Readiness by Platform
+- 18 Check Snapshot with exact Google and AI points
 - What Is Working Well
 - What Is Holding the Site Back
-- Priority Fixes
-- Download PDF Report, including a 2 page PDF report
+- Priority Fixes sorted by points lost
+- Download PDF Report
 
 Scores and findings appear after a live audit on the HTML page. This Markdown mirror describes the public page and does not invent audit results.
 

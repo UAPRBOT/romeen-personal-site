@@ -157,6 +157,12 @@
     aiSummaryText: document.getElementById("aiSummaryText"),
     aiGaugeArc: document.getElementById("aiGaugeArc"),
     aiScoreNum: document.getElementById("aiScoreNum"),
+    scoringMethodNote: document.getElementById("scoringMethodNote"),
+    platformSection: document.getElementById("platformSection"),
+    platformDisclaimer: document.getElementById("platformDisclaimer"),
+    platformHighlight: document.getElementById("platformHighlight"),
+    platformGrid: document.getElementById("platformGrid"),
+    snapshotNote: document.getElementById("snapshotNote"),
     snapshotGrid: document.getElementById("snapshotGrid"),
     workingWellGrid: document.getElementById("workingWellGrid"),
     holdingBackList: document.getElementById("holdingBackList"),
@@ -258,6 +264,14 @@
 
       card.appendChild(top);
       card.appendChild(detail);
+      if (typeof item.googlePoints === "number" && typeof item.aiPoints === "number") {
+        const points = document.createElement("p");
+        points.className = "snapshot-points";
+        points.textContent =
+          "Google " + item.googlePoints + "/" + (item.googleMax || 0) +
+          "  ·  AI " + item.aiPoints + "/" + (item.aiMax || 0);
+        card.appendChild(points);
+      }
       el.snapshotGrid.appendChild(card);
     }
   }
@@ -321,8 +335,79 @@
     return "Top " + count + " Priority Fixes";
   }
 
+  function renderPlatforms(report) {
+    const readiness = report && report.platformReadiness;
+    if (!el.platformSection || !readiness || !Array.isArray(readiness.platforms) || readiness.platforms.length === 0) {
+      if (el.platformSection) el.platformSection.classList.add("is-hidden");
+      return;
+    }
+    el.platformSection.classList.remove("is-hidden");
+    if (el.platformDisclaimer) {
+      el.platformDisclaimer.textContent = readiness.disclaimer ||
+        "These scores measure technical readiness for each platform's crawlers and signals, not live search rankings.";
+    }
+    clearChildren(el.platformHighlight);
+    const best = readiness.bestPrepared;
+    const gap = readiness.biggestGap;
+    const tied = Boolean(readiness.tied) || (best && gap && best.score === gap.score);
+    const bestCard = document.createElement("article");
+    bestCard.className = "platform-callout";
+    const gapCard = document.createElement("article");
+    gapCard.className = "platform-callout";
+    if (tied) {
+      const bestTitle = document.createElement("strong");
+      bestTitle.textContent = "Best prepared";
+      const bestText = document.createElement("p");
+      bestText.textContent = "All four platforms scored " + best.score + "/100 on this run.";
+      bestCard.appendChild(bestTitle);
+      bestCard.appendChild(bestText);
+      const gapTitle = document.createElement("strong");
+      gapTitle.textContent = "Biggest gap";
+      const gapText = document.createElement("p");
+      gapText.textContent = "No single platform lagged behind the others on crawler access or page signals.";
+      gapCard.appendChild(gapTitle);
+      gapCard.appendChild(gapText);
+    } else {
+      const bestTitle = document.createElement("strong");
+      bestTitle.textContent = "Best prepared: " + best.name;
+      const bestText = document.createElement("p");
+      bestText.textContent = best.name + " scored " + best.score + "/100. " + (best.note || "");
+      bestCard.appendChild(bestTitle);
+      bestCard.appendChild(bestText);
+      const gapTitle = document.createElement("strong");
+      gapTitle.textContent = "Biggest gap: " + gap.name;
+      const gapText = document.createElement("p");
+      gapText.textContent = gap.name + " scored " + gap.score + "/100. " + (gap.note || "");
+      gapCard.appendChild(gapTitle);
+      gapCard.appendChild(gapText);
+    }
+    el.platformHighlight.appendChild(bestCard);
+    el.platformHighlight.appendChild(gapCard);
+
+    clearChildren(el.platformGrid);
+    for (const item of readiness.platforms) {
+      const card = document.createElement("article");
+      card.className = "platform-card";
+      const kicker = document.createElement("p");
+      kicker.className = "platform-kicker";
+      kicker.textContent = (item.crawlers || []).join(", ");
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+      const score = document.createElement("p");
+      score.className = "platform-score";
+      score.textContent = String(item.score) + " / 100";
+      const note = document.createElement("p");
+      note.textContent = item.note || "";
+      card.appendChild(kicker);
+      card.appendChild(title);
+      card.appendChild(score);
+      card.appendChild(note);
+      el.platformGrid.appendChild(card);
+    }
+  }
+
   function renderPriorityFixes(items) {
-    const fixes = items || [];
+    const fixes = (items || []).slice().sort((a, b) => (Number(b.pointsLost) || 0) - (Number(a.pointsLost) || 0));
     if (el.fixesHeading) {
       el.fixesHeading.textContent = priorityFixesHeading(fixes.length);
     }
@@ -348,7 +433,9 @@
       const pill = document.createElement("span");
       const isHigh = String(item.impact || "").toUpperCase().includes("HIGH");
       pill.className = isHigh ? "badge badge-missing" : "badge badge-warn";
-      pill.textContent = item.impact || "MEDIUM IMPACT";
+      pill.textContent = typeof item.pointsLost === "number"
+        ? item.pointsLost + " PTS LOST"
+        : (item.impact || "MEDIUM IMPACT");
 
       topRow.appendChild(heading);
       topRow.appendChild(pill);
@@ -396,6 +483,21 @@
     el.aiSummaryText.textContent = report.aiSummary || "";
     updateGauge(el.aiGaugeArc, el.aiScoreNum, report.aiSearchScore, aTone);
 
+    if (el.scoringMethodNote) {
+      if (report.scoring && report.scoring.method) {
+        el.scoringMethodNote.textContent = report.scoring.method +
+          " Google earned " + report.googleSeoScore + "/100. AI earned " + report.aiSearchScore + "/100.";
+      } else {
+        el.scoringMethodNote.textContent = "This report is using the current live audit API. After the updated Worker is deployed, each check will show exact Google and AI points that add to 100.";
+      }
+    }
+    if (el.snapshotNote) {
+      el.snapshotNote.textContent = (report.snapshot && report.snapshot.length === 18)
+        ? "Each card shows the exact Google points and AI points earned on this run."
+        : "Live technical checks across crawl files, HTML delivery, structured data, and routing.";
+    }
+
+    renderPlatforms(report);
     renderSnapshot(report.snapshot || []);
     renderWorkingWell(report.workingWell || []);
     renderHoldingBack(report.holdingBack || []);
@@ -776,7 +878,7 @@
       cursorY += cardH + 8;
     });
 
-    const fixes = (r.priorityFixes || []).slice(0, 5);
+    const fixes = (r.priorityFixes || []).slice().sort((a, b) => (Number(b.pointsLost) || 0) - (Number(a.pointsLost) || 0)).slice(0, 5);
     cursorY += 14;
     drawSectionHeader(doc, priorityFixesHeading(fixes.length), margin, cursorY);
     cursorY += 12;
