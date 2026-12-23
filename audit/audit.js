@@ -515,6 +515,7 @@
     setPreRunPreviewVisible(false);
     el.resultsRoot.classList.remove("is-hidden");
     el.headerPdfBtn.disabled = false;
+    el.headerPdfBtn.classList.remove("is-hidden");
 
     el.auditedUrlLink.textContent = report.auditedUrl || report.domain;
     el.auditedUrlLink.href = report.auditedUrl || ("https://" + report.domain);
@@ -543,12 +544,9 @@
     updateGauge(el.aiGaugeArc, el.aiScoreNum, report.aiSearchScore, aTone);
 
     if (el.scoringMethodNote) {
-      if (report.scoring && report.scoring.method) {
-        el.scoringMethodNote.textContent = report.scoring.method +
-          " Google earned " + report.googleSeoScore + "/100. AI earned " + report.aiSearchScore + "/100.";
-      } else {
-        el.scoringMethodNote.textContent = "This report is using the current live audit API. After the updated Worker is deployed, each check will show exact Google and AI points that add to 100.";
-      }
+      el.scoringMethodNote.textContent =
+        "Google earned " + report.googleSeoScore + " out of 100. AI earned " + report.aiSearchScore + " out of 100.";
+      el.scoringMethodNote.classList.remove("is-hidden");
     }
     if (el.snapshotNote) {
       el.snapshotNote.textContent = (report.snapshot && report.snapshot.length === 18)
