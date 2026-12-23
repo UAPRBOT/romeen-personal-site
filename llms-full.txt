@@ -138,7 +138,7 @@ Romeen builds tools that explore workforce trends, recruitment economics, and bu
 
 3. **Search and AI Audit Studio**
    - URL: https://romeenkhakzad.com/audit/
-   - Coverage: Technical SEO, search accessibility, and readiness for AI powered discovery, with a downloadable report.
+   - Coverage: 18 scored checks for Google SEO and AI search, platform readiness for ChatGPT, Perplexity, Claude, and Google AI Overviews, and a downloadable report.
 
 4. **Hiring Cost Calculator**
    - URL: https://romeenkhakzad.com/calculator/
