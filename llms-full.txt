@@ -142,7 +142,8 @@ Romeen builds tools that explore workforce trends, recruitment economics, and bu
 
 4. **Hiring Cost Calculator**
    - URL: https://romeenkhakzad.com/calculator/
-   - Coverage: Estimate the financial impact of vacant positions and explore potential savings from reducing hiring costs and time to fill. Default figures are editable examples, not benchmarks or client results.
+   - Markdown: https://romeenkhakzad.com/calculator.md
+   - Coverage: Estimate current vacancy cost and hiring spend for open roles, then model savings from fewer days to fill and a lower cost per hire. Current vacancy cost equals roles times days to fill times daily vacancy cost. Vacancy cost recovered equals roles times days saved times daily vacancy cost. Direct hiring spend saved equals roles times cost per hire times the reduction percent. Total modeled savings adds those two savings amounts. Default figures are editable examples, not benchmarks or client results.
 
 5. **Ask Romeen**
    - An AI powered assistant on the site that answers questions about professional background, leadership philosophy, industry perspectives, and projects.

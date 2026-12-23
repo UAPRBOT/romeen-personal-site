@@ -594,7 +594,7 @@ html.mo-fine .brand__mark.mo-mag {
 }
 
 /* ----- Dedicated calculator page: one desktop screen, no inner scroll ----- */
-.calc-page.page { padding: 16px 0 28px; }
+.calc-page.page { padding: 16px 0 96px; }
 .calc-page #calculator {
   background: transparent;
   padding: 0;
@@ -634,6 +634,30 @@ html.mo-fine .brand__mark.mo-mag {
 .calc-page .calc__range { height: 32px; }
 .calc-page .calc__metrics > div { padding: 11px 14px; }
 .calc-page .calc__note { margin-top: 12px; }
+.calc-page .calc__work {
+  margin: 12px 0 0;
+  color: #A0A8B5;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.calc-page .calc__faq {
+  margin: 36px auto 0;
+  padding: 8px 0 28px;
+  background: transparent;
+  color: #F4F2ED;
+}
+.calc-page .calc__faq .h2 {
+  margin: 0 0 8px;
+  color: #F4F2ED;
+  font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.7rem);
+}
+.calc-page .qa__list { border-top-color: rgba(244, 242, 237, 0.12); }
+.calc-page .qa__item { border-bottom-color: rgba(244, 242, 237, 0.12); }
+.calc-page .qa__item summary { color: #F4F2ED; }
+.calc-page .qa__item summary:hover { color: #C5AD82; }
+.calc-page .qa__item summary::after { border-color: #C5AD82; }
+.calc-page .qa__item summary:focus-visible { outline-color: #C5AD82; }
+.calc-page .qa__a { color: #A0A8B5; }
 .calc-page ::selection { background: #C5AD82; color: #0C1015; }
 @media (max-width: 899px) {
   .calc-page.page { padding: 28px 0 56px; }

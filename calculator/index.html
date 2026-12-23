@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI=' 'sha256-Bp3ToW3pSYraj7fo0gzjNMfHWo0Iuy1RwlMBHtYLhOo='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://ai.romeenkhakzad.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-8kqqe6yjT/p4mrgtmvVjYLbFbontLHAXlA6dW43+5WI=' 'sha256-JK/+eZWfUIV5P4UhgxV/PKHfTcV/1RPbxsPl0EKoWt4='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google-analytics.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://ai.romeenkhakzad.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCYM26QJLL"></script>
 <script>window.dataLayer = window.dataLayer || [];
@@ -13,13 +13,13 @@ gtag('js', new Date());
 
 gtag('config', 'G-JCYM26QJLL');</script>
 <title>Hiring Cost Calculator | Romeen Khakzad</title>
-<meta name="description" content="Estimate what open roles cost, and what changes if they are filled sooner. Example inputs you can replace with your own numbers.">
+<meta name="description" content="Estimate current vacancy cost and hiring spend, then see modeled savings if roles fill sooner or cost per hire falls. Editable examples, not benchmarks.">
 <link rel="canonical" href="https://romeenkhakzad.com/calculator/">
 <link rel="alternate" type="text/markdown" href="/calculator.md" title="Markdown version">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Romeen Khakzad">
 <meta property="og:title" content="Hiring Cost Calculator | Romeen Khakzad">
-<meta property="og:description" content="Estimate what open roles cost, and what changes if they are filled sooner. Example inputs you can replace with your own numbers.">
+<meta property="og:description" content="Estimate current vacancy cost and hiring spend, then see modeled savings if roles fill sooner or cost per hire falls. Editable examples, not benchmarks.">
 <meta property="og:url" content="https://romeenkhakzad.com/calculator/">
 <meta property="og:image" content="https://romeenkhakzad.com/assets/og-image.png?v=17">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <meta property="og:image:alt" content="Romeen Khakzad, Vice President of Sales at Recruitics">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hiring Cost Calculator | Romeen Khakzad">
-<meta name="twitter:description" content="Estimate what open roles cost, and what changes if they are filled sooner. Example inputs you can replace with your own numbers.">
+<meta name="twitter:description" content="Estimate current vacancy cost and hiring spend, then see modeled savings if roles fill sooner or cost per hire falls. Editable examples, not benchmarks.">
 <meta name="twitter:image" content="https://romeenkhakzad.com/assets/og-image.png?v=17">
 <meta name="twitter:image:alt" content="Romeen Khakzad, Vice President of Sales at Recruitics">
 <meta name="theme-color" content="#0C1015">
@@ -40,7 +40,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <link rel="stylesheet" href="../assets/style.css?v=5bab022c">
 <link rel="stylesheet" href="../assets/immersive.css?v=5bab022c">
 <link rel="stylesheet" href="../assets/portrait.css?v=5bab022c">
-<link rel="stylesheet" href="../assets/upgrade.css?v=20261222c">
+<link rel="stylesheet" href="../assets/upgrade.css?v=20261223a">
 <script src="../assets/js/immersive-boot.js?v=5bab022c"></script>
 <script src="../assets/js-class.js"></script>
 <script type="application/ld+json">{
@@ -51,16 +51,111 @@ gtag('config', 'G-JCYM26QJLL');</script>
       "@id": "https://romeenkhakzad.com/calculator/#webpage",
       "url": "https://romeenkhakzad.com/calculator/",
       "name": "Hiring Cost Calculator",
-      "description": "Estimate what open roles cost, and what changes if they are filled sooner. Example inputs you can replace with your own numbers.",
+      "description": "Estimate current vacancy cost and hiring spend, then see modeled savings if roles fill sooner or cost per hire falls. Editable examples, not benchmarks.",
       "isPartOf": { "@id": "https://romeenkhakzad.com/#website" },
       "about": { "@id": "https://romeenkhakzad.com/#person" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://romeenkhakzad.com/#person",
+        "name": "Romeen Khakzad",
+        "url": "https://romeenkhakzad.com/"
+      },
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://romeenkhakzad.com/calculator/#app",
+      "name": "Hiring Cost Calculator",
+      "url": "https://romeenkhakzad.com/calculator/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Estimate current vacancy cost and hiring spend for open roles, then model savings from fewer days to fill and a lower cost per hire. Starting numbers are editable examples, not benchmarks or client results.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://romeenkhakzad.com/#person",
+        "name": "Romeen Khakzad",
+        "url": "https://romeenkhakzad.com/"
+      },
+      "creator": {
+        "@id": "https://romeenkhakzad.com/#person"
+      },
+      "dateModified": "2026-12-23",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Romeen Khakzad", "item": "https://romeenkhakzad.com/" },
         { "@type": "ListItem", "position": 2, "name": "Hiring Cost Calculator", "item": "https://romeenkhakzad.com/calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://romeenkhakzad.com/calculator/#faq",
+      "url": "https://romeenkhakzad.com/calculator/#calc-questions",
+      "isPartOf": { "@id": "https://romeenkhakzad.com/calculator/#webpage" },
+      "author": {
+        "@type": "Person",
+        "@id": "https://romeenkhakzad.com/#person",
+        "name": "Romeen Khakzad",
+        "url": "https://romeenkhakzad.com/"
+      },
+      "dateModified": "2026-12-23",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does this hiring cost calculator estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It estimates the current vacancy cost and current hiring spend for the roles you enter, then the modeled savings if those roles fill sooner and if cost per hire falls. The results apply to the roles in the model. They are not an annual forecast unless you enter a full year of hiring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is current vacancy cost calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Current vacancy cost equals open roles times current average days to fill times the estimated daily cost of a vacant role. Current hiring spend equals open roles times current cost per hire. With the default example, 24 roles times 60 days times $800 equals $1,152,000 vacancy cost, and 24 times $4,500 equals $108,000 hiring spend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are vacancy cost recovered and hiring spend saved calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vacancy days saved equals open roles times days saved per hire. Vacancy cost recovered equals those days times the daily cost of a vacant role. Direct hiring spend saved equals open roles times current cost per hire times the reduction percent. Total modeled savings adds vacancy cost recovered and direct hiring spend saved after each amount is rounded to the nearest dollar. With the default example, that is $230,400 plus $10,800, for $241,200."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the default numbers industry benchmarks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every default is an editable example so you can enter your own numbers. The Registered Nurses, Auto Technicians, and Enterprise Sales starting points are illustrations, not benchmarks, client results, or a promise of savings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens with zero, negative, or out of range inputs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Empty or invalid inputs count as zero until you enter a number. Negative values are raised to zero. Values above the model limits are capped. Days saved cannot exceed current days to fill. Fractional inputs are rounded to the nearest whole number. Dollar results are rounded to the nearest dollar, and the total equals the two displayed savings amounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who created this calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Romeen Khakzad built this hiring cost calculator for romeenkhakzad.com. It is a public planning tool. It does not store the numbers you enter."
+          }
+        }
       ]
     }
   ]
@@ -94,7 +189,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
       <p class="crumbs"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> Calculator</p>
       <div class="calc__intro">
         <h1 class="h1" id="calc-h">Hiring Cost Calculator</h1>
-        <p class="muted">See what open roles cost, and what changes if they are filled sooner.</p>
+        <p class="muted">See what open roles cost now, and what changes if they fill sooner or cost less to hire.</p>
       </div>
       <p class="calc__flag">Example inputs. Change any number.</p>
       <fieldset class="calc__presets">
@@ -141,6 +236,14 @@ gtag('config', 'G-JCYM26QJLL');</script>
           <p class="calc__status" data-calc-status></p>
           <dl class="calc__metrics">
             <div>
+              <dt>Current Vacancy Cost</dt>
+              <dd data-out="current-vacancy">$1,152,000</dd>
+            </div>
+            <div>
+              <dt>Current Hiring Spend</dt>
+              <dd data-out="current-spend">$108,000</dd>
+            </div>
+            <div>
               <dt>Total Vacancy Days Saved</dt>
               <dd data-out="days">288 days</dd>
             </div>
@@ -153,13 +256,25 @@ gtag('config', 'G-JCYM26QJLL');</script>
               <dd data-out="direct">$10,800</dd>
             </div>
             <div class="calc__total">
-              <dt>Total Annual Impact</dt>
+              <dt>Total Modeled Savings</dt>
               <dd data-out="total">$241,200</dd>
             </div>
           </dl>
+          <p class="calc__work" data-calc-work>24 roles x 60 days x $800 = $1,152,000 current vacancy cost. 24 x $4,500 = $108,000 current hiring spend. Saving 12 days per hire recovers 288 days and $230,400. A 10% cost per hire cut saves $10,800. Combined modeled savings: $241,200.</p>
         </div>
       </div>
-      <p class="calc__note" id="calc-note">Every default is an editable example so you can enter your own numbers. These are not benchmarks, client results, or a promise of savings. Vacancy days saved equals open roles times days saved per hire. Vacancy cost recovered multiplies those days by the daily cost of a vacant role. Direct hiring spend saved equals open roles times the current cost per hire times the reduction percent. Total annual impact adds those two amounts for the roles in this model.</p>
+      <p class="calc__note" id="calc-note">Every default is an editable example so you can enter your own numbers. These are not benchmarks, client results, or a promise of savings. Current vacancy cost equals open roles times current days to fill times the daily cost of a vacant role. Current hiring spend equals open roles times current cost per hire. Vacancy days saved equals open roles times days saved per hire. Vacancy cost recovered multiplies those days by the daily cost of a vacant role. Direct hiring spend saved equals open roles times the current cost per hire times the reduction percent. Total modeled savings adds those two savings amounts after each is rounded to the nearest dollar. The total is for the roles in this model. It is annual only if the roles you enter are a full year of hiring.</p>
+    </div>
+  </section>
+  <section class="calc__faq wrap" id="calc-questions" aria-labelledby="calc-faq-h">
+    <h2 class="h2" id="calc-faq-h">Questions about this calculator</h2>
+    <div class="qa__list">
+      <details class="qa__item"><summary>What does this hiring cost calculator estimate?</summary><div class="qa__a"><p>It estimates the current vacancy cost and current hiring spend for the roles you enter, then the modeled savings if those roles fill sooner and if cost per hire falls. The results apply to the roles in the model. They are not an annual forecast unless you enter a full year of hiring.</p></div></details>
+      <details class="qa__item"><summary>How is current vacancy cost calculated?</summary><div class="qa__a"><p>Current vacancy cost equals open roles times current average days to fill times the estimated daily cost of a vacant role. Current hiring spend equals open roles times current cost per hire. With the default example, 24 roles times 60 days times $800 equals $1,152,000 vacancy cost, and 24 times $4,500 equals $108,000 hiring spend.</p></div></details>
+      <details class="qa__item"><summary>How are vacancy cost recovered and hiring spend saved calculated?</summary><div class="qa__a"><p>Vacancy days saved equals open roles times days saved per hire. Vacancy cost recovered equals those days times the daily cost of a vacant role. Direct hiring spend saved equals open roles times current cost per hire times the reduction percent. Total modeled savings adds vacancy cost recovered and direct hiring spend saved after each amount is rounded to the nearest dollar. With the default example, that is $230,400 plus $10,800, for $241,200.</p></div></details>
+      <details class="qa__item"><summary>Are the default numbers industry benchmarks?</summary><div class="qa__a"><p>No. Every default is an editable example so you can enter your own numbers. The Registered Nurses, Auto Technicians, and Enterprise Sales starting points are illustrations, not benchmarks, client results, or a promise of savings.</p></div></details>
+      <details class="qa__item"><summary>What happens with zero, negative, or out of range inputs?</summary><div class="qa__a"><p>Empty or invalid inputs count as zero until you enter a number. Negative values are raised to zero. Values above the model limits are capped. Days saved cannot exceed current days to fill. Fractional inputs are rounded to the nearest whole number. Dollar results are rounded to the nearest dollar, and the total equals the two displayed savings amounts.</p></div></details>
+      <details class="qa__item"><summary>Who created this calculator?</summary><div class="qa__a"><p>Romeen Khakzad built this hiring cost calculator for romeenkhakzad.com. It is a public planning tool. It does not store the numbers you enter.</p></div></details>
     </div>
   </section>
 </main>
@@ -176,7 +291,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <script src="../assets/js/immersive.js?v=5bab022c" defer></script>
 <script src="../assets/js/portrait.js?v=5bab022c" defer></script>
 <script defer src="../assets/ask-romeen.js?v=20261221f" data-endpoint="https://ai.romeenkhakzad.com/chat" data-css="../assets/ask-romeen.css?v=20261221f"></script>
-<script defer src="../assets/hiring-calculator.js"></script>
+<script defer src="../assets/hiring-calculator.js?v=20261223a"></script>
 <script src="/assets/search.js?v=20261221d" defer></script>
 </body>
 </html>

@@ -100,7 +100,7 @@ Plain Markdown versions of every public HTML page:
 - [Registered Nurse Workforce Analytics](https://romeenkhakzad.com/rn-dashboard/): Workforce availability, hiring demand, recruitment costs, and geographic trends affecting registered nurse recruitment across the United States.
 - [Automotive Technician Workforce Analytics](https://romeenkhakzad.com/auto-tech-dashboard/): Regional talent availability, hiring costs, and labor market trends affecting automotive technician recruitment.
 - [Search and AI Audit Studio](https://romeenkhakzad.com/audit/): Evaluate a website's technical SEO, search accessibility, and readiness for AI powered discovery through an interactive assessment and downloadable report.
-- [Hiring Cost Calculator](https://romeenkhakzad.com/calculator/): Estimate the financial impact of vacant positions and explore potential savings from reducing hiring costs and time to fill. Starting numbers are editable examples, not benchmarks or client results.
+- [Hiring Cost Calculator](https://romeenkhakzad.com/calculator/): Estimate current vacancy cost and hiring spend for open roles, then model savings from fewer days to fill and a lower cost per hire. Starting numbers are editable examples, not benchmarks or client results. Markdown: https://romeenkhakzad.com/calculator.md
 - Ask Romeen: An AI powered assistant on the site that answers questions about professional background, leadership philosophy, industry perspectives, and projects.
 
 ## Speaking and Media
