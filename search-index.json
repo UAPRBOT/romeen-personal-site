@@ -565,8 +565,8 @@
       "title": "Search and AI Audit Studio",
       "section": "Projects",
       "url": "/audit/",
-      "excerpt": "Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects.",
-      "keywords": "audit seo ai search google chatgpt claude"
+      "excerpt": "Run 18 scored checks for Google SEO and AI search, plus ChatGPT, Perplexity, Claude, and Google AI Overviews readiness.",
+      "keywords": "audit seo ai search google chatgpt claude perplexity"
     },
     {
       "title": "Weekly Video Series",

@@ -14,7 +14,21 @@ gtag('config', 'G-JCYM26QJLL');</script>
   <link rel="alternate" type="text/markdown" href="/audit.md" title="Markdown version">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Google SEO &amp; AI Search Audit | Romeen Khakzad</title>
-  <meta name="description" content="Run a live Google SEO and AI search visibility audit on any website and download a clean 2 page executive PDF report.">
+  <meta name="description" content="Run a live Google SEO and AI search visibility audit on any website and download a clean executive PDF report.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Romeen Khakzad">
+  <meta property="og:title" content="Google SEO and AI Search Audit | Romeen Khakzad">
+  <meta property="og:description" content="Run a live Google SEO and AI search visibility audit on any website and download a clean executive PDF report.">
+  <meta property="og:url" content="https://romeenkhakzad.com/audit/">
+  <meta property="og:image" content="https://romeenkhakzad.com/assets/og-image.png?v=17">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Romeen Khakzad, Vice President of Sales at Recruitics">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google SEO and AI Search Audit | Romeen Khakzad">
+  <meta name="twitter:description" content="Run a live Google SEO and AI search visibility audit on any website and download a clean executive PDF report.">
+  <meta name="twitter:image" content="https://romeenkhakzad.com/assets/og-image.png?v=17">
+  <meta name="twitter:image:alt" content="Romeen Khakzad, Vice President of Sales at Recruitics">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,7 +71,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
           <p class="eyebrow">Live Technical Diagnostic</p>
           <h1>See how Google and AI assistants read any website</h1>
           <p class="hero-sub">
-            Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean two page PDF report.
+            Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean executive PDF report.
           </p>
         </div>
 
@@ -99,7 +113,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
           <div class="spinner" aria-hidden="true"></div>
           <div>
             <h2 id="loadingTitle">Running live technical audit...</h2>
-            <p class="loading-sub">Checking HTTPS, raw HTML readability, robots.txt, sitemap.xml, llms.txt, JSON-LD schema, and 404 responses.</p>
+            <p class="loading-sub">Checking 18 scored items across HTTPS, raw HTML, robots.txt crawlers, sitemap, llms.txt, JSON-LD, and page access.</p>
           </div>
         </div>
       </div>
@@ -140,7 +154,8 @@ gtag('config', 'G-JCYM26QJLL');</script>
         <div class="container">
           <div class="section-head">
             <h2 class="section-title">Overall Verdict</h2>
-            <p class="section-note">Scores run from 0 to 100 based on live crawlability, structured context, and technical health.</p>
+            <p class="section-note">Google and AI scores each add 18 checks to 100. Every check shows its exact Google points and AI points.</p>
+            <p id="scoringMethodNote" class="section-note scoring-method"></p>
           </div>
 
           <div class="verdict-grid">
@@ -193,12 +208,24 @@ gtag('config', 'G-JCYM26QJLL');</script>
         </div>
       </section>
 
+      <section id="platformSection" class="report-section is-hidden">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">AI Readiness by Platform</h2>
+            <p class="section-note">ChatGPT, Perplexity, Claude, and Google AI Overviews are scored out of 100 from each platform's crawler rules and the same structured and content signals.</p>
+            <p id="platformDisclaimer" class="section-note">These scores measure technical readiness for each platform's crawlers and signals, not live search rankings.</p>
+          </div>
+          <div id="platformHighlight" class="platform-highlight"></div>
+          <div id="platformGrid" class="platform-grid"></div>
+        </div>
+      </section>
+
       <section class="report-section">
         <div class="container">
           <div class="section-head section-head-split">
             <div>
-              <h2 class="section-title">Quick Technical Snapshot</h2>
-              <p class="section-note">Eight core checks across crawl files, HTML delivery, structured data, and routing.</p>
+              <h2 class="section-title">18 Check Snapshot</h2>
+              <p class="section-note" id="snapshotNote">Each card shows the exact Google points and AI points earned on this run.</p>
             </div>
             <div class="filter-bar" role="tablist" aria-label="Filter technical checks">
               <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Checks</button>
@@ -248,7 +275,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
             </div>
             <div class="summary-callout-action">
               <button id="footerPdfBtn" class="btn btn-primary" type="button">
-                Download 2 Page PDF Report
+                Download PDF Report
               </button>
             </div>
           </div>
@@ -265,7 +292,7 @@ gtag('config', 'G-JCYM26QJLL');</script>
   </footer>
 
   <script src="vendor/jspdf.umd.min.js" defer></script>
-  <script src="audit.js?v=20261219b" defer></script>
+  <script src="audit.js?v=20261223a" defer></script>
 <script src="/assets/search.js?v=20261221d" defer></script>
 </body>
 </html>
