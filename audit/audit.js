@@ -141,6 +141,7 @@
     errorBanner: document.getElementById("errorBanner"),
     loadingSection: document.getElementById("loadingSection"),
     loadingTitle: document.getElementById("loadingTitle"),
+    preRunPreview: document.getElementById("preRunPreview"),
     resultsRoot: document.getElementById("resultsRoot"),
     auditedUrlLink: document.getElementById("auditedUrlLink"),
     reviewedDateVal: document.getElementById("reviewedDateVal"),
@@ -260,6 +261,11 @@
     }
   }
 
+  function setPreRunPreviewVisible(visible) {
+    if (!el.preRunPreview) return;
+    el.preRunPreview.classList.toggle("is-hidden", !visible);
+  }
+
   function setLoading(isLoading, domainLabel) {
     el.runAuditBtn.disabled = isLoading;
     const btnLabel = el.runAuditBtn.querySelector(".btn-label");
@@ -267,6 +273,7 @@
     if (isLoading) {
       el.loadingTitle.textContent = "Running live technical audit for " + domainLabel + "...";
       el.loadingSection.classList.remove("is-hidden");
+      setPreRunPreviewVisible(false);
     } else {
       el.loadingSection.classList.add("is-hidden");
     }
@@ -505,6 +512,7 @@
 
   function renderReport(report) {
     currentReport = report;
+    setPreRunPreviewVisible(false);
     el.resultsRoot.classList.remove("is-hidden");
     el.headerPdfBtn.disabled = false;
 
@@ -591,6 +599,7 @@
         renderReport(FALLBACK_SAMPLE);
       } else {
         showError(String(err && err.message ? err.message : err));
+        if (!currentReport) setPreRunPreviewVisible(true);
       }
     } finally {
       setLoading(false, cleaned);
@@ -1063,6 +1072,7 @@
   const initialParams = new URLSearchParams(window.location.search);
   const initialUrl = String(initialParams.get("url") || "").trim();
   if (initialUrl) {
+    setPreRunPreviewVisible(false);
     el.urlInput.value = initialUrl.replace(/^https?:\/\//i, "");
     syncClearButton();
     setSelectedSample(el.urlInput.value);
