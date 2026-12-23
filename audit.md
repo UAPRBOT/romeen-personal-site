@@ -22,6 +22,14 @@ The HTML page includes an empty website URL field, a Run Audit button, and examp
 
 The URL field starts empty so visitors can enter their own domain. Example pills stay unselected until a visitor clicks one or runs that exact domain.
 
+Before a run, the page shows a compact preview of what the 18-check diagnostic inspects:
+
+- Google and Crawl Health: raw HTML delivery, robots.txt permissions, canonical tags, sitemap health, and redirect chains
+- AI and LLM Readiness: llms.txt discovery, structured JSON-LD identity, clean readable copy, and how AI assistants parse the site
+- Prioritized Fixes and PDF Export: instant 0–100 dual score across 18 live technical checks, clear fix priorities, and a clean executive PDF report
+
+That preview hides as soon as an audit starts, including when `?url=` auto-runs on load, and stays hidden while results are displayed.
+
 ## What the live audit checks
 
 The audit scores 18 checks. Google SEO and AI search each add those checks to 100, with no hidden caps. Each check shows its exact Google points and AI points. Priority fixes sort by points lost.
