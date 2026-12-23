@@ -62,6 +62,7 @@ Plain Markdown versions of every public HTML page:
 - [Point of View Articles](https://romeenkhakzad.com/insights.md)
 - [Building a Healthcare SaaS Sales and BDR Team From Scratch](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams.md)
 - [Why Healthcare Recruiting Software Sells Differently Than General SaaS](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare.md)
+- [From 85% to 97%: How Enterprise Client Retention Grows Through Executive Relationships](https://romeenkhakzad.com/insights/enterprise-client-retention-executive-relationships.md)
 - [Weekly Video Series](https://romeenkhakzad.com/videos.md)
 - [Hiring Cost Calculator](https://romeenkhakzad.com/calculator.md)
 - [Search and AI Audit Studio](https://romeenkhakzad.com/audit.md)
@@ -151,3 +152,4 @@ Beginning in January 2027, Romeen will share weekly videos exploring AI agents, 
 
 - [Building a Healthcare SaaS Sales and BDR Team From Scratch](https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams): How Romeen joined Azalea Health early, built and led a six person sales and BDR team, and developed ten vendor partnerships.
 - [Why Healthcare Recruiting Software Sells Differently Than General SaaS](https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare): Romeen's view on why healthcare recruiting software sells differently, drawn from healthcare technology and talent acquisition roles.
+- [From 85% to 97%: How Enterprise Client Retention Grows Through Executive Relationships](https://romeenkhakzad.com/insights/enterprise-client-retention-executive-relationships): How Romeen and his enterprise account management team at ZipRecruiter moved enterprise client retention from 85% to 97%, and the principles behind it.
