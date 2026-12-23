@@ -166,6 +166,12 @@ All pieces are archived at https://romeenkhakzad.com/media/:
 
 Insights cover original analysis of enterprise sales, business strategy, emerging technology, and the decisions shaping the future of work; commentary on SaaS, recruitment technology, healthcare, and artificial intelligence; and short practical conversations about AI, leadership, hiring, and the changing ways we work.
 
+## Point of View Articles
+
+- **From 85% to 97%: How Enterprise Client Retention Grows Through Executive Relationships** (Article, 2026-12-23): https://romeenkhakzad.com/insights/enterprise-client-retention-executive-relationships
+- **Building a Healthcare SaaS Sales and BDR Team From Scratch** (Article, 2026-12-22): https://romeenkhakzad.com/insights/building-healthcare-saas-sales-and-bdr-teams
+- **Why Healthcare Recruiting Software Sells Differently Than General SaaS** (Article, 2026-12-22): https://romeenkhakzad.com/insights/talent-acquisition-saas-in-healthcare
+
 ## Questions and Answers
 
 The home page questions section answers:

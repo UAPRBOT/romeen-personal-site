@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "items": [
     {
       "title": "Romeen Khakzad",
@@ -299,8 +299,15 @@
       "title": "Point of View Articles",
       "section": "Insights",
       "url": "/insights/",
-      "excerpt": "Longer articles on healthcare SaaS sales, building sales and BDR teams, and selling talent acquisition software in healthcare.",
-      "keywords": "insights point of view articles healthcare saas sales bdr talent acquisition"
+      "excerpt": "Longer articles on enterprise client retention, healthcare SaaS sales, building sales and BDR teams, and selling talent acquisition software in healthcare.",
+      "keywords": "insights point of view articles enterprise client retention healthcare saas sales bdr talent acquisition"
+    },
+    {
+      "title": "From 85% to 97%: How Enterprise Client Retention Grows Through Executive Relationships",
+      "section": "Insights",
+      "url": "/insights/enterprise-client-retention-executive-relationships",
+      "excerpt": "How Romeen Khakzad and his enterprise account management team at ZipRecruiter moved enterprise client retention from 85% to 97%, and the principles behind it.",
+      "keywords": "insights article enterprise client retention ziprecruiter account management executive relationships"
     },
     {
       "title": "Building a Healthcare SaaS Sales and BDR Team From Scratch",
