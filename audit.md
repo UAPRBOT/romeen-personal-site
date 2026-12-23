@@ -17,7 +17,7 @@ The HTML page includes an empty website URL field, a Run Audit button, and examp
 - romeenkhakzad.com
 - stripe.com
 - linear.app
-- wikipedia.org
+- mozilla.org
 - berkshirehathaway.com
 
 The URL field starts empty so visitors can enter their own domain. Example pills stay unselected until a visitor clicks one or runs that exact domain.
