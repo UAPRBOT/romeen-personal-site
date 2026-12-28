@@ -41,6 +41,35 @@
     });
   }
 
+  var seal = document.querySelector("[data-of-seal]");
+  if (seal) {
+    var sealBtn = seal.querySelector(".of-seal__btn");
+    var panel = seal.querySelector(".of-seal__panel");
+    var setSeal = function (open) {
+      if (!sealBtn || !panel) return;
+      sealBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.hidden = !open;
+      if (open) panel.focus();
+    };
+    if (panel) panel.setAttribute("tabindex", "-1");
+    if (sealBtn) {
+      sealBtn.addEventListener("click", function () {
+        setSeal(sealBtn.getAttribute("aria-expanded") !== "true");
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && sealBtn && sealBtn.getAttribute("aria-expanded") === "true") {
+        setSeal(false);
+        sealBtn.focus();
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      if (!seal.contains(ev.target) && sealBtn && sealBtn.getAttribute("aria-expanded") === "true") {
+        setSeal(false);
+      }
+    });
+  }
+
   var teaser = document.querySelector("[data-audit-teaser]");
   if (!teaser) return;
   var input = teaser.querySelector("#dash-audit-url");

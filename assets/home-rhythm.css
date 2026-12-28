@@ -1,6 +1,157 @@
 /* Homepage rhythm: shared slate and brushed gold surfaces,
    quieter section chrome, and an editorial Career Experience timeline. */
 
+.of-seal {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.of-seal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 10px 0 8px;
+  border: 1px solid rgba(197, 173, 130, 0.9);
+  border-radius: 6px;
+  background:
+    linear-gradient(165deg, rgba(197, 173, 130, 0.28), rgba(197, 173, 130, 0.06) 42%, rgba(12, 16, 21, 0.2)),
+    #141A22;
+  color: #F4F2ED;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 242, 237, 0.2),
+    inset 0 -7px 10px rgba(12, 16, 21, 0.35),
+    0 1px 1px rgba(0, 0, 0, 0.4);
+  font: inherit;
+  cursor: pointer;
+}
+
+.of-seal__btn:hover,
+.of-seal__btn[aria-expanded="true"] {
+  border-color: #C5AD82;
+}
+
+.of-seal__btn:focus-visible {
+  outline: 2px solid #C5AD82;
+  outline-offset: 3px;
+}
+
+.of-seal__mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: #C5AD82;
+}
+
+.of-seal__mark svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.of-seal__label {
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.of-seal__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  width: min(320px, calc(100vw - 24px));
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(197, 173, 130, 0.35);
+  border-radius: 8px;
+  background: #141A22;
+  color: #F4F2ED;
+  box-shadow: 0 16px 32px rgba(8, 10, 14, 0.42);
+}
+
+.of-seal__panel[hidden] {
+  display: none;
+}
+
+.of-seal__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.of-seal__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C5AD82;
+  flex: 0 0 8px;
+}
+
+.of-seal__host {
+  margin: 0 0 8px;
+  color: #C5AD82;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+.of-seal__copy {
+  margin: 0 0 10px;
+  color: #D9DDE3;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.of-seal__link {
+  color: #C5AD82;
+  font-size: 0.88rem;
+}
+
+.of-seal__link:hover,
+.of-seal__link:focus-visible {
+  color: #F4E6C8;
+}
+
+@media (min-width: 900px) {
+  .of-seal { margin-left: 8px; }
+  .top .search-open { margin-left: 8px; }
+}
+
+@media (max-width: 899px) {
+  .top { gap: 8px; }
+  .of-seal { margin-left: auto; }
+  .of-seal__btn {
+    width: 36px;
+    padding: 0;
+  }
+  .of-seal__label { display: none; }
+  .of-seal__panel {
+    position: fixed;
+    top: 58px;
+    right: 12px;
+    left: auto;
+    width: min(320px, calc(100vw - 24px));
+  }
+  .top .search-open { margin-left: 0; }
+  html.menu-ready .menu-btn { margin-left: 0; }
+}
+
+@media (max-width: 380px) {
+  .brand span:last-child {
+    max-width: 11.5ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 #main .kicker span {
   display: none;
 }
