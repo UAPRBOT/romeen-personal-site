@@ -10,7 +10,7 @@ Applied AI and Business Intelligence
 
 Live Technical Diagnostic
 
-Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean executive PDF report.
+Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, optional llms.txt, structured data, and redirects, then export a clean executive PDF report.
 
 The HTML page includes an empty website URL field, a Run Audit button, and example sites:
 
@@ -25,7 +25,7 @@ The URL field starts empty so visitors can enter their own domain. Example pills
 Before a run, the page shows a compact preview of what the 18-check diagnostic inspects:
 
 - Google and Crawl Health: raw HTML delivery, robots.txt permissions, canonical tags, sitemap health, and redirect chains
-- AI and LLM Readiness: llms.txt discovery, structured JSON-LD identity, clean readable copy, and how AI assistants parse the site
+- AI and LLM Readiness: AI search crawler access, optional llms.txt, structured JSON-LD identity, clean readable copy, and how AI assistants parse the site
 - Prioritized Fixes and PDF Export: instant 0–100 dual score across 18 live technical checks, clear fix priorities, and a clean executive PDF report
 
 That preview hides as soon as an audit starts, including when `?url=` auto-runs on load, and stays hidden while results are displayed.
@@ -44,9 +44,9 @@ The 18 checks cover:
 - Canonical URL, including relative canonicals
 - Open Graph and social metadata
 - Googlebot crawl access
-- AI crawler access for OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, and Google-Extended
+- AI search crawler access for OAI-SearchBot, Claude-SearchBot, and PerplexityBot. GPTBot, ClaudeBot, and Google-Extended are labeled training crawlers, and blocking only those training crawlers does not reduce the AI search score
 - XML sitemap discovery, including sitemap indexes
-- llms.txt, llms-full.txt, and Markdown mirrors
+- Optional llms.txt, worth 2 AI points and no Google points. llms-full.txt and Markdown copies are noted when found and are not required
 - Structured data JSON-LD, including nested @graph
 - Entity details such as sameAs, knowsAbout, and jobTitle
 - FAQ and Q&A structure

@@ -35,8 +35,28 @@ test("live audit of example.com handles missing robots.txt as allowed by default
   assert.equal(report.metrics.robotsAllowedByDefault, true);
   assert.equal(report.metrics.robotsCrawlers.Googlebot, "allowed");
   assert.equal(report.metrics.robotsCrawlers["OAI-SearchBot"], "allowed");
+  assert.equal(report.metrics.robotsCrawlers["Claude-SearchBot"], "allowed");
   const googleRobots = report.snapshot.find((item) => item.id === "robots-google");
   const aiRobots = report.snapshot.find((item) => item.id === "robots-ai");
   assert.equal(googleRobots.googlePoints, googleRobots.googleMax);
   assert.equal(aiRobots.aiPoints, aiRobots.aiMax);
+});
+
+test("live audit of ownedandfound.com does not suggest fixes for signals already found", { timeout: 30000 }, async () => {
+  const report = await runAudit(new URL("https://ownedandfound.com/"));
+  assert.equal(report.error, undefined);
+  assertTransparentMath(report);
+  assert.equal(report.metrics.robotsCrawlers["Claude-SearchBot"], "allowed");
+  const freshness = report.snapshot.find((item) => item.id === "freshness");
+  const llms = report.snapshot.find((item) => item.id === "llms");
+  assert.match(freshness.detail, /dateModified/);
+  assert.match(freshness.detail, /sitemap lastmod/);
+  assert.equal(freshness.pointsLost, 0);
+  assert.equal(llms.aiPoints, 2);
+  assert.equal(llms.pointsLost, 0);
+  const fixText = report.priorityFixes.map((item) => item.title + " " + item.detail).join(" ");
+  assert.doesNotMatch(fixText, /Add freshness signals/);
+  assert.doesNotMatch(fixText, /Publish llms\.txt and Markdown mirrors/);
+  assert.equal(report.googleSeoScore, 100);
+  assert.equal(report.aiSearchScore, 100);
 });

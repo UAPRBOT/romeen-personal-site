@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CHECK_DEFS,
+  SEARCH_AI_BOTS,
+  TRAINING_BOTS,
   analyzeEntities,
   buildReportFromSignals,
   extractStructuredData,
@@ -73,6 +75,7 @@ function perfectSignals(overrides = {}) {
     GPTBot: "allowed",
     PerplexityBot: "allowed",
     ClaudeBot: "allowed",
+    "Claude-SearchBot": "allowed",
     "Google-Extended": "allowed"
   };
   return {
@@ -90,6 +93,8 @@ function perfectSignals(overrides = {}) {
       sitemaps: ["https://acme.example/sitemap.xml"],
       crawlers,
       blockedAiBots: [],
+      blockedSearchBots: [],
+      blockedTrainingBots: [],
       googleBlocked: false,
       allowedByDefault: false
     },
@@ -169,6 +174,7 @@ test("missing robots.txt counts as allowed by default", () => {
   assert.equal(robots.crawlers.GPTBot, "allowed");
   assert.equal(robots.crawlers.PerplexityBot, "allowed");
   assert.equal(robots.crawlers.ClaudeBot, "allowed");
+  assert.equal(robots.crawlers["Claude-SearchBot"], "allowed");
   assert.equal(robots.crawlers["Google-Extended"], "allowed");
   const checks = scoreChecks(perfectSignals({ robots }));
   const google = checks.find((item) => item.id === "robots-google");
@@ -198,6 +204,7 @@ test("bot-specific robots.txt overrides beat the wildcard group", () => {
   assert.equal(robots.crawlers.GPTBot, "blocked");
   assert.equal(robots.crawlers.ClaudeBot, "blocked");
   assert.equal(robots.crawlers["Google-Extended"], "blocked");
+  assert.equal(robots.crawlers["Claude-SearchBot"], "allowed");
 });
 
 test("nested @graph JSON-LD is parsed, including sameAs, knowsAbout, jobTitle, and FAQPage", () => {
@@ -307,4 +314,130 @@ test("platform scores use each crawler's robots.txt rule", () => {
   for (const item of platforms.platforms) {
     assert.ok(item.score >= 0 && item.score <= 100);
   }
+});
+
+test("Claude-SearchBot is included in robots.txt checks and the Claude score", () => {
+  const robots = parseRobotsTxt("User-agent: Claude-SearchBot\nDisallow: /\n", "text/plain", 200, "/");
+  assert.equal(robots.crawlers["Claude-SearchBot"], "blocked");
+  assert.equal(robots.crawlers.ClaudeBot, "allowed");
+  assert.deepEqual(robots.blockedSearchBots, ["Claude-SearchBot"]);
+  const checks = scoreChecks(perfectSignals({ robots }));
+  const ai = checks.find((item) => item.id === "robots-ai");
+  assert.ok(ai.aiPoints < ai.aiMax);
+  assert.match(ai.detail, /Claude-SearchBot/);
+  const platforms = scorePlatforms(perfectSignals({ robots }));
+  const claude = platforms.platforms.find((item) => item.id === "claude");
+  assert.deepEqual(claude.crawlers, ["Claude-SearchBot"]);
+  assert.ok(claude.score < 100);
+  assert.match(claude.note, /Claude-SearchBot/);
+});
+
+test("blocking only training crawlers does not reduce the AI search score", () => {
+  const txt = [
+    "User-agent: *",
+    "Allow: /",
+    "",
+    "User-agent: GPTBot",
+    "Disallow: /",
+    "",
+    "User-agent: ClaudeBot",
+    "Disallow: /",
+    "",
+    "User-agent: Google-Extended",
+    "Disallow: /"
+  ].join("\n");
+  const robots = parseRobotsTxt(txt, "text/plain", 200, "/");
+  assert.equal(robots.crawlers.GPTBot, "blocked");
+  assert.equal(robots.crawlers.ClaudeBot, "blocked");
+  assert.equal(robots.crawlers["Google-Extended"], "blocked");
+  assert.equal(robots.crawlers["OAI-SearchBot"], "allowed");
+  assert.equal(robots.crawlers["Claude-SearchBot"], "allowed");
+  assert.equal(robots.crawlers.PerplexityBot, "allowed");
+  assert.deepEqual(robots.blockedTrainingBots, TRAINING_BOTS);
+  assert.deepEqual(robots.blockedSearchBots, []);
+  const baseline = buildReportFromSignals(perfectSignals());
+  const report = buildReportFromSignals(perfectSignals({ robots }));
+  assert.equal(report.aiSearchScore, baseline.aiSearchScore);
+  const ai = report.snapshot.find((item) => item.id === "robots-ai");
+  assert.equal(ai.aiPoints, ai.aiMax);
+  assert.match(ai.detail, /training crawlers/i);
+  assert.match(ai.detail, /GPTBot/);
+  assert.match(ai.detail, /ClaudeBot/);
+  assert.match(ai.detail, /Google-Extended/);
+  const claude = report.platformReadiness.platforms.find((item) => item.id === "claude");
+  assert.equal(claude.score, 100);
+  assert.equal(SEARCH_AI_BOTS.includes("Claude-SearchBot"), true);
+});
+
+test("llms.txt is an optional 2 point AI bonus and awards no Google points", () => {
+  const llmsDef = CHECK_DEFS.find((item) => item.id === "llms");
+  assert.equal(llmsDef.googleMax, 0);
+  assert.equal(llmsDef.aiMax, 2);
+  const withLlms = scoreChecks(perfectSignals());
+  const withoutLlms = scoreChecks(perfectSignals({
+    llms: { exists: false, wordCount: 0 },
+    llmsFull: { exists: false, wordCount: 0 },
+    markdownMirror: false,
+    html: baseHtml({ markdownAlternate: false })
+  }));
+  const present = withLlms.find((item) => item.id === "llms");
+  const missing = withoutLlms.find((item) => item.id === "llms");
+  assert.equal(present.googlePoints, 0);
+  assert.equal(present.aiPoints, 2);
+  assert.equal(missing.googlePoints, 0);
+  assert.equal(missing.aiPoints, 0);
+  assert.match(present.detail, /optional/i);
+  assert.doesNotMatch(present.detail, /Google recommends/i);
+  assert.doesNotMatch(missing.detail, /Google recommends/i);
+  const report = buildReportFromSignals(perfectSignals({
+    llms: { exists: false, wordCount: 0 }
+  }));
+  const llmsFix = report.priorityFixes.find((item) => /llms\.txt/i.test(item.title + " " + item.detail));
+  assert.ok(llmsFix);
+  assert.match(llmsFix.title, /Optionally publish llms\.txt/);
+  assert.doesNotMatch(llmsFix.detail, /Google recommends/i);
+});
+
+test("found freshness and llms.txt do not produce generic missing-signal fixes", () => {
+  const signals = perfectSignals({
+    html: baseHtml({ hasTime: false, markdownAlternate: false }),
+    markdownMirror: false
+  });
+  const report = buildReportFromSignals(signals);
+  const freshness = report.snapshot.find((item) => item.id === "freshness");
+  const llms = report.snapshot.find((item) => item.id === "llms");
+  assert.equal(freshness.googlePoints, freshness.googleMax);
+  assert.equal(freshness.aiPoints, freshness.aiMax);
+  assert.match(freshness.detail, /dateModified/);
+  assert.match(freshness.detail, /sitemap lastmod/);
+  assert.equal(llms.aiPoints, 2);
+  assert.equal(report.googleSeoScore, 100);
+  assert.equal(report.aiSearchScore, 100);
+  const fixText = report.priorityFixes.map((item) => item.title + " " + item.detail).join(" ");
+  assert.doesNotMatch(fixText, /Add freshness signals/);
+  assert.doesNotMatch(fixText, /Publish llms\.txt and Markdown mirrors/);
+  assert.doesNotMatch(fixText, /time elements/);
+  assert.doesNotMatch(fixText, /Markdown/);
+});
+
+test("partial freshness and metadata fixes name only the missing signals", () => {
+  const signals = perfectSignals({
+    html: baseHtml({
+      hasTime: false,
+      metaDescription: "",
+      ogImage: "",
+      entities: {
+        ...baseHtml().entities,
+        dateModified: ""
+      }
+    }),
+    sitemap: { exists: true, soft404: false, urlCount: 8, isIndex: false, lastmodCount: 0 }
+  });
+  const report = buildReportFromSignals(signals);
+  const titles = report.priorityFixes.map((item) => item.title);
+  assert.ok(titles.some((title) => /dateModified/.test(title) && /sitemap lastmod/.test(title)));
+  assert.ok(titles.some((title) => /meta description/.test(title)));
+  assert.ok(titles.some((title) => /og:image/.test(title)));
+  assert.equal(titles.some((title) => title === "Add freshness signals"), false);
+  assert.equal(titles.some((title) => /title tag/.test(title) && /meta description/.test(title) && report.snapshot.find((item) => item.id === "title-meta").detail.includes("Title present")), false);
 });
