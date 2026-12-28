@@ -134,11 +134,14 @@
   const el = {
     form: document.getElementById("auditForm"),
     urlInput: document.getElementById("urlInput"),
+    clearUrlBtn: document.getElementById("clearUrlBtn"),
+    urlPrompt: document.getElementById("urlPrompt"),
     runAuditBtn: document.getElementById("runAuditBtn"),
     statusNotice: document.getElementById("statusNotice"),
     errorBanner: document.getElementById("errorBanner"),
     loadingSection: document.getElementById("loadingSection"),
     loadingTitle: document.getElementById("loadingTitle"),
+    preRunPreview: document.getElementById("preRunPreview"),
     resultsRoot: document.getElementById("resultsRoot"),
     auditedUrlLink: document.getElementById("auditedUrlLink"),
     reviewedDateVal: document.getElementById("reviewedDateVal"),
@@ -209,6 +212,60 @@
     el.statusNotice.classList.add("is-hidden");
   }
 
+  function normalizeDomainInput(value) {
+    return String(value || "")
+      .trim()
+      .replace(/^https?:\/\//i, "")
+      .replace(/\/+$/, "")
+      .toLowerCase();
+  }
+
+  function sampleChips() {
+    return Array.prototype.slice.call(document.querySelectorAll(".sample-chip"));
+  }
+
+  function syncClearButton() {
+    if (!el.clearUrlBtn) return;
+    const hasText = Boolean(String(el.urlInput.value || "").trim());
+    el.clearUrlBtn.classList.toggle("is-hidden", !hasText);
+  }
+
+  function showUrlPrompt() {
+    if (!el.urlPrompt) return;
+    el.urlPrompt.classList.remove("is-hidden");
+  }
+
+  function hideUrlPrompt() {
+    if (!el.urlPrompt) return;
+    el.urlPrompt.classList.add("is-hidden");
+  }
+
+  function setSelectedSample(domain) {
+    const target = normalizeDomainInput(domain);
+    sampleChips().forEach((chip) => {
+      const sample = normalizeDomainInput(chip.getAttribute("data-sample-url"));
+      const selected = Boolean(target) && sample === target;
+      chip.classList.toggle("is-selected", selected);
+      chip.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+  }
+
+  function clearSelectedSamples() {
+    setSelectedSample("");
+  }
+
+  function syncInputChrome() {
+    syncClearButton();
+    if (String(el.urlInput.value || "").trim()) {
+      hideUrlPrompt();
+    }
+  }
+
+  function setPreRunPreviewVisible(visible) {
+    if (!el.preRunPreview) return;
+    el.preRunPreview.classList.toggle("is-hidden", !visible);
+  }
+
   function setLoading(isLoading, domainLabel) {
     el.runAuditBtn.disabled = isLoading;
     const btnLabel = el.runAuditBtn.querySelector(".btn-label");
@@ -216,6 +273,7 @@
     if (isLoading) {
       el.loadingTitle.textContent = "Running live technical audit for " + domainLabel + "...";
       el.loadingSection.classList.remove("is-hidden");
+      setPreRunPreviewVisible(false);
     } else {
       el.loadingSection.classList.add("is-hidden");
     }
@@ -454,8 +512,10 @@
 
   function renderReport(report) {
     currentReport = report;
+    setPreRunPreviewVisible(false);
     el.resultsRoot.classList.remove("is-hidden");
     el.headerPdfBtn.disabled = false;
+    el.headerPdfBtn.classList.remove("is-hidden");
 
     el.auditedUrlLink.textContent = report.auditedUrl || report.domain;
     el.auditedUrlLink.href = report.auditedUrl || ("https://" + report.domain);
@@ -484,12 +544,9 @@
     updateGauge(el.aiGaugeArc, el.aiScoreNum, report.aiSearchScore, aTone);
 
     if (el.scoringMethodNote) {
-      if (report.scoring && report.scoring.method) {
-        el.scoringMethodNote.textContent = report.scoring.method +
-          " Google earned " + report.googleSeoScore + "/100. AI earned " + report.aiSearchScore + "/100.";
-      } else {
-        el.scoringMethodNote.textContent = "This report is using the current live audit API. After the updated Worker is deployed, each check will show exact Google and AI points that add to 100.";
-      }
+      el.scoringMethodNote.textContent =
+        "Google earned " + report.googleSeoScore + " out of 100. AI earned " + report.aiSearchScore + " out of 100.";
+      el.scoringMethodNote.classList.remove("is-hidden");
     }
     if (el.snapshotNote) {
       el.snapshotNote.textContent = (report.snapshot && report.snapshot.length === 18)
@@ -508,12 +565,16 @@
   async function runAuditForInput(rawUrl) {
     const cleaned = String(rawUrl || "").trim();
     if (!cleaned) {
-      showError("Please enter a website address such as romeenkhakzad.com.");
+      hideError();
+      showUrlPrompt();
+      el.urlInput.focus();
       return;
     }
 
     hideError();
     hideNotice();
+    hideUrlPrompt();
+    setSelectedSample(cleaned);
     setLoading(true, cleaned.replace(/^https?:\/\//i, ""));
 
     const endpoint = getApiEndpoint();
@@ -536,6 +597,7 @@
         renderReport(FALLBACK_SAMPLE);
       } else {
         showError(String(err && err.message ? err.message : err));
+        if (!currentReport) setPreRunPreviewVisible(true);
       }
     } finally {
       setLoading(false, cleaned);
@@ -958,11 +1020,30 @@
     runAuditForInput(el.urlInput.value);
   });
 
-  document.querySelectorAll(".sample-chip").forEach((chip) => {
+  el.urlInput.addEventListener("input", () => {
+    syncInputChrome();
+    clearSelectedSamples();
+  });
+
+  if (el.clearUrlBtn) {
+    el.clearUrlBtn.addEventListener("click", () => {
+      el.urlInput.value = "";
+      syncClearButton();
+      clearSelectedSamples();
+      hideUrlPrompt();
+      hideError();
+      el.urlInput.focus();
+    });
+  }
+
+  sampleChips().forEach((chip) => {
     chip.addEventListener("click", () => {
       const sampleUrl = chip.getAttribute("data-sample-url");
       if (!sampleUrl) return;
       el.urlInput.value = sampleUrl;
+      syncClearButton();
+      hideUrlPrompt();
+      setSelectedSample(sampleUrl);
       runAuditForInput(sampleUrl);
     });
   });
@@ -986,6 +1067,18 @@
     if (btn) btn.addEventListener("click", downloadPdfReport);
   });
 
-  // Initial audit on load
-  runAuditForInput(el.urlInput.value || "romeenkhakzad.com");
+  const initialParams = new URLSearchParams(window.location.search);
+  const initialUrl = String(initialParams.get("url") || "").trim();
+  if (initialUrl) {
+    setPreRunPreviewVisible(false);
+    el.urlInput.value = initialUrl.replace(/^https?:\/\//i, "");
+    syncClearButton();
+    setSelectedSample(el.urlInput.value);
+    runAuditForInput(el.urlInput.value);
+  } else {
+    el.urlInput.value = "";
+    syncClearButton();
+    clearSelectedSamples();
+    hideUrlPrompt();
+  }
 })();

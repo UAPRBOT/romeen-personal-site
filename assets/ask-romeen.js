@@ -24,8 +24,15 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261221i";
+  const CSS_VERSION = "20261228c";
+  // Listen stays available; the TTS endpoint returns 503 until voice playback is live.
+  const ASK_ROMEEN_VOICE_ENABLED = true;
   const TTS_MAX_CHARS = 1200;
+  const LAUNCH_PROMPTS = [
+    "How I lead enterprise sales teams",
+    "How I use AI in GTM",
+    "My career in healthcare TA",
+  ];
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
     if (/[?&]v=/.test(raw)) return raw;
@@ -48,10 +55,15 @@
 
   const container = document.createElement("div");
   container.innerHTML = `
-    <button class="launcher" type="button" aria-label="Talk with Romeen's AI" aria-expanded="false">
-      <span class="launcher-dot" aria-hidden="true"></span>
-      <span class="launcher-label">Talk with Romeen's AI</span>
-    </button>
+    <div class="ask-dock">
+      <div class="ask-pills" role="group" aria-label="Ask Romeen starter questions">
+        ${LAUNCH_PROMPTS.map((q) => `<button class="ask-pill" type="button">${q}</button>`).join("")}
+      </div>
+      <button class="launcher" type="button" aria-label="Talk with Romeen's AI" aria-expanded="false">
+        <span class="launcher-lottie" aria-hidden="true"><span class="launcher-lottie__fallback"></span></span>
+        <span class="launcher-label">Talk with Romeen's AI</span>
+      </button>
+    </div>
     <section class="drawer" role="dialog" aria-label="Talk with Romeen's AI" aria-hidden="true" hidden>
       <header class="header">
         <div class="header-left">
@@ -294,7 +306,7 @@
   }
 
   async function onListenClick(bubble, button, statusEl, text) {
-    if (button.disabled) return;
+    if (!ASK_ROMEEN_VOICE_ENABLED || button.disabled) return;
     if (activePlayback && activePlayback.button === button) {
       stopActivePlayback();
       return;
@@ -349,6 +361,7 @@
   }
 
   function attachListenControls(bubble, text) {
+    if (!ASK_ROMEEN_VOICE_ENABLED) return;
     const row = document.createElement("div");
     row.className = "listen-row";
 
@@ -554,8 +567,11 @@
       drawer.hidden = false;
       void drawer.offsetWidth;
       drawer.classList.add("open");
+      host.classList.add("is-open");
     } else {
       stopListening();
+      if (ASK_ROMEEN_VOICE_ENABLED) stopActivePlayback();
+      host.classList.remove("is-open");
       drawer.classList.remove("open");
       closeTimer = setTimeout(() => {
         if (!drawer.classList.contains("open")) drawer.hidden = true;
@@ -632,6 +648,15 @@
   launcher.addEventListener("click", () => {
     const isOpen = drawer.classList.contains("open");
     setOpen(!isOpen);
+  });
+
+  shadow.querySelectorAll(".ask-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const question = (pill.textContent || "").trim();
+      if (!question) return;
+      setOpen(true);
+      sendQuestion(question);
+    });
   });
 
   closeBtn.addEventListener("click", () => setOpen(false));

@@ -12,11 +12,23 @@ Live Technical Diagnostic
 
 Enter a website address to inspect raw HTML delivery, crawl permissions, sitemap health, llms.txt, structured data, and redirects, then export a clean executive PDF report.
 
-The HTML page includes a website URL field, a Run Audit button, and example sites:
+The HTML page includes an empty website URL field, a Run Audit button, and example sites:
 
 - romeenkhakzad.com
 - stripe.com
 - linear.app
+- mozilla.org
+- berkshirehathaway.com
+
+The URL field starts empty so visitors can enter their own domain. Example pills stay unselected until a visitor clicks one or runs that exact domain.
+
+Before a run, the page shows a compact preview of what the 18-check diagnostic inspects:
+
+- Google and Crawl Health: raw HTML delivery, robots.txt permissions, canonical tags, sitemap health, and redirect chains
+- AI and LLM Readiness: llms.txt discovery, structured JSON-LD identity, clean readable copy, and how AI assistants parse the site
+- Prioritized Fixes and PDF Export: instant 0–100 dual score across 18 live technical checks, clear fix priorities, and a clean executive PDF report
+
+That preview hides as soon as an audit starts, including when `?url=` auto-runs on load, and stays hidden while results are displayed.
 
 ## What the live audit checks
 

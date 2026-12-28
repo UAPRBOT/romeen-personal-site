@@ -41,6 +41,8 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <link rel="stylesheet" href="assets/immersive.css?v=5bab022c">
 <link rel="stylesheet" href="assets/portrait.css?v=c18d9adb">
 <link rel="stylesheet" href="assets/upgrade.css?v=20261222c">
+<link rel="stylesheet" href="assets/home-motion.css?v=20261228a">
+<link rel="stylesheet" href="assets/home-rhythm.css?v=20261228d">
 <script src="assets/js/immersive-boot.js?v=5bab022c"></script>
 <script src="assets/js-class.js"></script>
 <script type="application/ld+json">{
@@ -299,6 +301,20 @@ gtag('config', 'G-JCYM26QJLL');</script>
       <li><a class="ext" href="#contact" data-nav="contact"><span class="nav__n">08</span>Connect</a></li>
     </ul>
   </nav>
+  <div class="of-seal" data-of-seal>
+    <button class="of-seal__btn" type="button" aria-expanded="false" aria-controls="of-seal-panel" aria-haspopup="dialog" aria-label="Owned and Found domain verification">
+      <span class="of-seal__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.4 19.2 6v5.3c0 4.3-2.9 7.4-7.2 8.9-4.3-1.5-7.2-4.6-7.2-8.9V6L12 3.4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.4 12.1 2.3 2.3 4.9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="of-seal__label">Owned &amp; Found</span>
+    </button>
+    <div class="of-seal__panel" id="of-seal-panel" role="dialog" aria-labelledby="of-seal-title" hidden>
+      <p class="of-seal__status" id="of-seal-title"><span class="of-seal__dot" aria-hidden="true"></span> Domain-Verified Identity</p>
+      <p class="of-seal__host">romeenkhakzad.com</p>
+      <p class="of-seal__copy">Owned &amp; Found is a candidate-owned, domain-anchored verified career identity. It lets a person prove who they are from their own domain.</p>
+      <a class="of-seal__link" href="https://ownedandfound.com/" target="_blank" rel="noopener noreferrer">ownedandfound.com</a>
+    </div>
+  </div>
   <button class="search-open" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search" aria-expanded="false" aria-label="Search">
     <svg class="search-open__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     <kbd class="search-open__hint" data-search-hint>⌘K</kbd>
@@ -353,10 +369,30 @@ gtag('config', 'G-JCYM26QJLL');</script>
     <div class="wrap bio__glance" id="glance" role="region" aria-labelledby="glance-h">
       <h2 class="sr-only" id="glance-h">Career at a Glance</h2>
       <ul class="glance__grid">
-        <li class="glance__i rv"><span class="glance__v">15+</span><span class="glance__l">Years of B2B SaaS and Technology Experience</span></li>
-        <li class="glance__i rv"><span class="glance__v">97%</span><span class="glance__l">Enterprise Client Retention</span></li>
-        <li class="glance__i rv"><span class="glance__v">40</span><span class="glance__l">Team Members Led Across Three Countries</span></li>
-        <li class="glance__i rv"><span class="glance__v">2023</span><span class="glance__l">President's Club</span></li>
+        <li class="glance__i rv">
+          <button class="glance__btn" type="button" aria-expanded="false" aria-controls="glance-story-15">
+            <span class="glance__v">15+</span><span class="glance__l">Years of B2B SaaS and Technology Experience</span>
+          </button>
+          <p class="glance__story" id="glance-story-15">More than 15 years of experience across B2B SaaS, healthcare technology, and talent acquisition.</p>
+        </li>
+        <li class="glance__i rv">
+          <button class="glance__btn" type="button" aria-expanded="false" aria-controls="glance-story-97">
+            <span class="glance__v">97%</span><span class="glance__l">Enterprise Client Retention</span>
+          </button>
+          <p class="glance__story" id="glance-story-97">At ZipRecruiter, enterprise client retention moved from 85% to 97%.</p>
+        </li>
+        <li class="glance__i rv">
+          <button class="glance__btn" type="button" aria-expanded="false" aria-controls="glance-story-40">
+            <span class="glance__v">40</span><span class="glance__l">Team Members Led Across Three Countries</span>
+          </button>
+          <p class="glance__story" id="glance-story-40">At Sequence Health, he led 40 people across three countries.</p>
+        </li>
+        <li class="glance__i rv">
+          <button class="glance__btn" type="button" aria-expanded="false" aria-controls="glance-story-2023">
+            <span class="glance__v">2023</span><span class="glance__l">President's Club</span>
+          </button>
+          <p class="glance__story" id="glance-story-2023">In 2023, he was named to President's Club at ZipRecruiter.</p>
+        </li>
       </ul>
     </div>
   </section>
@@ -544,6 +580,13 @@ gtag('config', 'G-JCYM26QJLL');</script>
     <div class="wrap">
       <p class="kicker rv"><span>04</span> Applied AI</p>
       <div class="sec__head"><h2 class="h2 rv" id="dash-h">Applied AI &amp; Business Intelligence</h2><p class="muted rv">I build my own AI tools, mostly around the questions my buyers are trying to answer. How hard is it to hire for this role in this market? What does each hire really cost? Where is talent going? Building these myself keeps me close to the data, sharpens how I sell, and shows me where AI genuinely helps and where it doesn't yet.</p></div>
+      <div class="dash__teaser rv" data-audit-teaser>
+        <label class="dash__teaser-label" for="dash-audit-url">Test a site in the Search and AI Audit Studio</label>
+        <div class="dash__teaser-row">
+          <input class="dash__teaser-input" id="dash-audit-url" name="url" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourcompany.com">
+          <button class="dash__teaser-btn" type="button" data-audit-go>Run audit</button>
+        </div>
+      </div>
       <ul class="dash__grid">
       <li class="mc dash__card rv"><a href="/rn-dashboard/"><span class="mc__thumb"><img src="assets/img/rn-dashboard-720.jpg?v=2" srcset="assets/img/rn-dashboard-720.jpg?v=2 720w, assets/img/rn-dashboard.jpg?v=2 1440w" sizes="(max-width: 899px) 92vw, 560px" alt="Registered Nurse Workforce Analytics dashboard, Overview tab" width="1440" height="900" loading="lazy" decoding="async"></span><span class="mc__meta"><span class="tag">Dashboard</span><span>Registered nurse hiring</span></span><span class="mc__title">Registered Nurse Workforce Analytics</span><span class="mc__ex">A look at the nursing shortage, state by state. It covers how many RNs are working, what they earn, how long roles take to fill, and what each hire costs, so a hospital can see how it stacks up against its market.</span><span class="dash__cta">Open dashboard <span aria-hidden="true">&rarr;</span></span></a></li>
       <li class="mc dash__card rv"><a href="/auto-tech-dashboard/"><span class="mc__thumb"><img src="assets/img/auto-tech-dashboard-720.jpg?v=2" srcset="assets/img/auto-tech-dashboard-720.jpg?v=2 720w, assets/img/auto-tech-dashboard.jpg?v=2 1440w" sizes="(max-width: 899px) 92vw, 560px" alt="Automotive Technician Workforce Analytics dashboard, Overview tab" width="1440" height="900" loading="lazy" decoding="async"></span><span class="mc__meta"><span class="tag">Dashboard</span><span>Automotive technician hiring</span></span><span class="mc__title">Automotive Technician Workforce Analytics</span><span class="mc__ex">The same framework applied to a completely different labor market. It shows talent supply, pay, turnover, and hiring costs for auto technicians, an industry where finding and keeping skilled people is a constant struggle.</span><span class="dash__cta">Open dashboard <span aria-hidden="true">&rarr;</span></span></a></li>
@@ -681,7 +724,11 @@ gtag('config', 'G-JCYM26QJLL');</script>
 <script src="assets/home-layout.js?v=20261220x" defer></script>
 <script src="assets/js/immersive.js?v=20261219g" defer></script>
 <script src="assets/js/portrait.js?v=5bab022c" defer></script>
-<script defer src="assets/ask-romeen.js?v=20261221i" data-endpoint="https://ai.romeenkhakzad.com/chat"></script>
+<script defer src="assets/ask-romeen.js?v=20261228c" data-endpoint="https://ai.romeenkhakzad.com/chat"></script>
+<script src="assets/js/motion.min.js?v=15.0.3" defer></script>
+<script src="assets/js/lottie_light.min.js?v=5.13.0" defer></script>
+<script src="assets/home-motion.js?v=20261228a" defer></script>
+<script src="assets/home-upgrade.js?v=20261228d" defer></script>
 <script defer src="assets/hiring-calculator.js"></script>
 <script src="/assets/search.js?v=20261221d" defer></script>
 </body>
