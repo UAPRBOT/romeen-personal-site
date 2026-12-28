@@ -65,6 +65,34 @@
       flex-shrink: 0;
     }
 
+    .launcher-lottie {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .launcher-lottie svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .launcher-lottie__fallback {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(197, 173, 130, 0.75);
+    }
+
+    .launcher-lottie.is-live .launcher-lottie__fallback {
+      display: none;
+    }
+
     .drawer {
       position: fixed;
       right: 24px;
@@ -376,3 +404,8 @@
     }
 
 .header-text { min-width: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .launcher-lottie svg { display: none; }
+      .launcher-lottie__fallback { display: block; }
+    }

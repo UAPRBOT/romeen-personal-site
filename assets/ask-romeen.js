@@ -22,7 +22,7 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261221f";
+  const CSS_VERSION = "20261228a";
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
     if (/[?&]v=/.test(raw)) return raw;
@@ -46,7 +46,7 @@
   const container = document.createElement("div");
   container.innerHTML = `
     <button class="launcher" type="button" aria-label="Open Ask Romeen's AI chat" aria-expanded="false">
-      <span class="launcher-dot" aria-hidden="true"></span>
+      <span class="launcher-lottie" aria-hidden="true"><span class="launcher-lottie__fallback"></span></span>
       <span class="launcher-label launcher-label--full">Ask Romeen's AI</span>
       <span class="launcher-label launcher-label--short">Ask</span>
     </button>
