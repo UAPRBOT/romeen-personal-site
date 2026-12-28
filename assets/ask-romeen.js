@@ -24,15 +24,10 @@
       "Romeen enjoys conversations about enterprise sales, artificial intelligence, healthcare technology, and the future of hiring. The best way to reach him is on LinkedIn: https://www.linkedin.com/in/romeen-khakzad-73614349",
   };
 
-  const CSS_VERSION = "20261228c";
+  const CSS_VERSION = "20261228d";
   // Listen stays available; the TTS endpoint returns 503 until voice playback is live.
   const ASK_ROMEEN_VOICE_ENABLED = true;
   const TTS_MAX_CHARS = 1200;
-  const LAUNCH_PROMPTS = [
-    "How I lead enterprise sales teams",
-    "How I use AI in GTM",
-    "My career in healthcare TA",
-  ];
   function versionedCssHref(href) {
     const raw = href || "assets/ask-romeen.css";
     if (/[?&]v=/.test(raw)) return raw;
@@ -56,9 +51,6 @@
   const container = document.createElement("div");
   container.innerHTML = `
     <div class="ask-dock">
-      <div class="ask-pills" role="group" aria-label="Ask Romeen starter questions">
-        ${LAUNCH_PROMPTS.map((q) => `<button class="ask-pill" type="button">${q}</button>`).join("")}
-      </div>
       <button class="launcher" type="button" aria-label="Talk with Romeen's AI" aria-expanded="false">
         <span class="launcher-lottie" aria-hidden="true"><span class="launcher-lottie__fallback"></span></span>
         <span class="launcher-label">Talk with Romeen's AI</span>
@@ -648,15 +640,6 @@
   launcher.addEventListener("click", () => {
     const isOpen = drawer.classList.contains("open");
     setOpen(!isOpen);
-  });
-
-  shadow.querySelectorAll(".ask-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const question = (pill.textContent || "").trim();
-      if (!question) return;
-      setOpen(true);
-      sendQuestion(question);
-    });
   });
 
   closeBtn.addEventListener("click", () => setOpen(false));
