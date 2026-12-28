@@ -372,6 +372,12 @@ html.js #timeline .xp__card.is-active {
   body.has-ask-romeen {
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
+  body.has-ask-romeen #intro.hero {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-ask-romeen .hero__focus {
+    padding-right: 88px;
+  }
 }
 
 @media (max-width: 560px) {
