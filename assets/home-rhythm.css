@@ -277,7 +277,7 @@
 }
 
 body.has-ask-romeen {
-  padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
 #timeline .xp__card,
@@ -370,7 +370,13 @@ html.js #timeline .xp__card.is-active {
 
 @media (max-width: 720px) {
   body.has-ask-romeen {
-    padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-ask-romeen #intro.hero {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-ask-romeen .hero__focus {
+    padding-right: 88px;
   }
 }
 
