@@ -26,10 +26,58 @@
 
     .launcher-label--short { display: none; }
 
-    .launcher {
+    .ask-dock {
       position: fixed;
       right: 24px;
       bottom: 24px;
+      z-index: 2147483000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: min(420px, calc(100vw - 32px));
+    }
+
+    .ask-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    :host(.is-open) .ask-pills,
+    :host([hidden]) .ask-pills {
+      display: none;
+    }
+
+    .ask-pill {
+      max-width: 100%;
+      padding: 7px 10px;
+      border: 1px solid rgba(197, 173, 130, 0.42);
+      border-radius: 999px;
+      background: rgba(12, 16, 21, 0.9);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .ask-pill:hover,
+    .ask-pill:focus-visible {
+      border-color: var(--gold-hover);
+      color: var(--gold-hover);
+    }
+
+    .ask-pill:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .launcher {
+      position: relative;
+      right: auto;
+      bottom: auto;
       z-index: 2147483000;
       display: inline-flex;
       align-items: center;
@@ -223,6 +271,69 @@
       word-wrap: break-word;
     }
 
+    .msg-text {
+      white-space: pre-wrap;
+    }
+
+    .listen-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 173, 130, 0.32);
+      background: rgba(12, 16, 21, 0.55);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .listen-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(197, 173, 130, 0.12);
+      color: var(--gold-hover);
+    }
+
+    .listen-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .listen-btn:disabled,
+    .listen-btn.is-loading {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .listen-btn.is-playing {
+      border-color: var(--gold);
+      color: var(--gold-hover);
+    }
+
+    .listen-status {
+      font-family: var(--sans);
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--titanium);
+      min-width: 0;
+    }
+
+    .listen-status.is-error {
+      color: var(--gold-hover);
+    }
+
     .msg.assistant {
       align-self: flex-start;
       background: var(--slate);
@@ -381,9 +492,13 @@
     }
 
     @media (max-width: 720px) {
-      .launcher {
+      .ask-dock {
         right: max(12px, env(safe-area-inset-right, 0px));
         bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 24px);
+      }
+      .ask-pill { font-size: 11px; padding: 6px 9px; }
+      .launcher {
         padding: 0 14px;
         min-width: 48px;
         min-height: 48px;
