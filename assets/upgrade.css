@@ -2557,6 +2557,14 @@ html.js .xp__card.is-active {
 }
 .foot__id a { color: #C5AD82; }
 .foot__id a:hover { color: #F4F2ED; }
+.foot__views {
+  flex: 1 1 100%;
+  margin: 0;
+  max-width: 100%;
+  color: #A0A8B5;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
 .verify-page .post { margin-top: 18px; }
 .verify-files {
   list-style: none;
