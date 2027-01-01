@@ -22,11 +22,9 @@ Industry Experience: 15+ Years in B2B SaaS and Technology
 
 ### Leading Through People, Strategy and Technology
 
-At Recruitics, I lead a team of six tenured reps focused on new enterprise business. I'm also hands on with how we use AI in our sales process, especially in prospect research, account planning, and preparing for executive conversations.
+VP of Sales with a track record of leading experienced sellers, shaping go to market strategy and driving new business.
 
-Before that, I spent several years at ZipRecruiter, where I moved from Senior Account Executive to building and leading the enterprise account management team. That meant hiring the team, shaping how we managed our largest clients, and keeping those relationships growing year after year.
-
-This is my own site, on my own domain.
+Before that, I spent several years at ZipRecruiter, where I grew from Senior Account Executive into a leader who built and managed multiple teams, including our enterprise account management team. I hired the people, set the approach for our largest clients and helped those relationships grow year after year.
 
 ### Career at a Glance
 

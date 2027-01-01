@@ -45,7 +45,7 @@
         title: "robots.txt and AI crawlers",
         status: "working",
         badge: "WORKING",
-        detail: "Valid robots.txt allows Googlebot, GPTBot, ClaudeBot, PerplexityBot, and OAI-SearchBot with a Sitemap directive."
+        detail: "Valid robots.txt allows Googlebot, OAI-SearchBot, Claude-SearchBot, and PerplexityBot with a Sitemap directive. GPTBot, ClaudeBot, and Google-Extended are training crawlers."
       },
       {
         id: "sitemap",
@@ -58,10 +58,10 @@
       {
         id: "llms",
         category: "ai",
-        title: "llms.txt AI summary",
+        title: "Optional llms.txt",
         status: "working",
         badge: "WORKING",
-        detail: "Published plain text llms.txt (866 words) giving AI assistants a direct summary of the site."
+        detail: "Optional llms.txt found (866 words). This is a small AI bonus and is not a Google ranking requirement."
       },
       {
         id: "schema",
@@ -114,9 +114,9 @@
     ],
     priorityFixes: [
       {
-        title: "Keep sitemap and llms.txt synced with new pages",
+        title: "Keep sitemap and structured data current",
         impact: "MEDIUM IMPACT",
-        detail: "Whenever you publish new articles or landing pages, update sitemap.xml and llms.txt so Google and AI tools pick them up right away."
+        detail: "Whenever you publish new articles or landing pages, update sitemap.xml and JSON-LD so Google and AI tools pick them up right away."
       },
       {
         title: "Expand schema across deep landing pages",
@@ -125,7 +125,7 @@
       }
     ],
     summaryNote:
-      "The good news: romeenkhakzad.com has a strong technical foundation for both Google search and AI assistants. Keep your sitemap, structured data, and llms.txt updated as you publish new work to stay ahead."
+      "The good news: romeenkhakzad.com has a strong technical foundation for both Google search and AI assistants. Keep your sitemap and structured data updated as you publish new work to stay ahead."
   };
 
   let currentReport = null;

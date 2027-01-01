@@ -3,7 +3,9 @@ const FETCH_TIMEOUT_MS = 7000;
 const SHORT_TIMEOUT_MS = 5000;
 const USER_AGENT = "Mozilla/5.0 (compatible; RomeenSearchAudit/1.1; +https://romeenkhakzad.com/audit/)";
 
-export const AI_BOTS = ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"];
+export const SEARCH_AI_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];
+export const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended"];
+export const AI_BOTS = ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"];
 export const ALL_BOTS = ["Googlebot", ...AI_BOTS];
 
 export const CHECK_DEFS = [
@@ -15,11 +17,11 @@ export const CHECK_DEFS = [
   { id: "canonical", title: "Canonical URL", category: "seo", googleMax: 6, aiMax: 3 },
   { id: "open-graph", title: "Open Graph and social metadata", category: "metadata", googleMax: 4, aiMax: 4 },
   { id: "robots-google", title: "Googlebot crawl access", category: "seo", googleMax: 6, aiMax: 2 },
-  { id: "robots-ai", title: "AI crawler access in robots.txt", category: "ai", googleMax: 2, aiMax: 12 },
+  { id: "robots-ai", title: "AI search crawler access in robots.txt", category: "ai", googleMax: 2, aiMax: 16 },
   { id: "sitemap", title: "XML sitemap discovery", category: "seo", googleMax: 8, aiMax: 4 },
-  { id: "llms", title: "llms.txt and Markdown mirrors", category: "ai", googleMax: 1, aiMax: 10 },
-  { id: "jsonld", title: "Structured data JSON-LD", category: "metadata", googleMax: 8, aiMax: 8 },
-  { id: "entity", title: "Entity details and sameAs", category: "metadata", googleMax: 5, aiMax: 8 },
+  { id: "llms", title: "Optional llms.txt", category: "ai", googleMax: 0, aiMax: 2 },
+  { id: "jsonld", title: "Structured data JSON-LD", category: "metadata", googleMax: 9, aiMax: 10 },
+  { id: "entity", title: "Entity details and sameAs", category: "metadata", googleMax: 5, aiMax: 10 },
   { id: "faq", title: "FAQ and Q&A structure", category: "metadata", googleMax: 4, aiMax: 6 },
   { id: "freshness", title: "Freshness signals", category: "seo", googleMax: 4, aiMax: 4 },
   { id: "redirects-404", title: "Redirects and true 404s", category: "technical", googleMax: 6, aiMax: 3 },
@@ -27,12 +29,11 @@ export const CHECK_DEFS = [
   { id: "indexability", title: "Indexability and language", category: "seo", googleMax: 4, aiMax: 2 }
 ];
 
-const AI_BOT_POINTS = {
-  "OAI-SearchBot": 3,
-  GPTBot: 2,
-  PerplexityBot: 3,
-  ClaudeBot: 2,
-  "Google-Extended": 2
+// Freed llms.txt points: Google 1 moved to JSON-LD. AI 8 moved as robots-ai +4, JSON-LD +2, entity +2.
+const SEARCH_BOT_POINTS = {
+  "OAI-SearchBot": 6,
+  "Claude-SearchBot": 5,
+  PerplexityBot: 5
 };
 
 export function scoringWeights() {
@@ -561,6 +562,8 @@ export function parseRobotsTxt(text, contentType, status, urlPath = "/") {
       sitemaps: [],
       crawlers: defaultCrawlers,
       blockedAiBots: [],
+      blockedSearchBots: [],
+      blockedTrainingBots: [],
       googleBlocked: false,
       allowedByDefault: status !== 200
     };
@@ -620,6 +623,8 @@ export function parseRobotsTxt(text, contentType, status, urlPath = "/") {
   const crawlers = {};
   for (const bot of ALL_BOTS) crawlers[bot] = evaluateBot(bot);
   const blockedAiBots = AI_BOTS.filter((bot) => crawlers[bot] === "blocked");
+  const blockedSearchBots = SEARCH_AI_BOTS.filter((bot) => crawlers[bot] === "blocked");
+  const blockedTrainingBots = TRAINING_BOTS.filter((bot) => crawlers[bot] === "blocked");
   return {
     exists: true,
     missing: false,
@@ -627,9 +632,18 @@ export function parseRobotsTxt(text, contentType, status, urlPath = "/") {
     sitemaps,
     crawlers,
     blockedAiBots,
+    blockedSearchBots,
+    blockedTrainingBots,
     googleBlocked: crawlers.Googlebot === "blocked",
     allowedByDefault: false
   };
+}
+
+function trainingCrawlerNote(blockedTrainingBots) {
+  if (!blockedTrainingBots || blockedTrainingBots.length === 0) {
+    return " GPTBot, ClaudeBot, and Google-Extended are training crawlers. Blocking them does not reduce the AI search score.";
+  }
+  return " Training crawlers blocked: " + blockedTrainingBots.join(", ") + ". GPTBot, ClaudeBot, and Google-Extended are training crawlers, so those blocks do not reduce the AI search score.";
 }
 
 export function parseSitemapXml(text, contentType, status) {
@@ -839,15 +853,17 @@ export function scoreChecks(signals) {
   if (robots.soft404) {
     aiDetail = "robots.txt returned HTML instead of plain text, so AI crawler rules could not be read.";
   } else if (!robots.exists) {
-    aiG = 2; aiA = 12;
-    aiDetail = "No robots.txt file was found. Missing robots.txt is treated as allowed by default for OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, and Google-Extended.";
+    aiG = 2; aiA = 16;
+    aiDetail = "No robots.txt file was found. Missing robots.txt is treated as allowed by default for OAI-SearchBot, Claude-SearchBot, and PerplexityBot." + trainingCrawlerNote([]);
   } else {
-    const allowed = AI_BOTS.filter((bot) => robots.crawlers[bot] !== "blocked");
-    aiA = allowed.reduce((sum, bot) => sum + AI_BOT_POINTS[bot], 0);
-    aiG = allowed.length === AI_BOTS.length ? 2 : allowed.length >= 3 ? 1 : 0;
-    aiDetail = robots.blockedAiBots.length
-      ? "robots.txt blocks " + robots.blockedAiBots.join(", ") + ". Bot-specific groups override the wildcard group."
-      : "robots.txt allows OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, and Google-Extended.";
+    const allowedSearch = SEARCH_AI_BOTS.filter((bot) => robots.crawlers[bot] !== "blocked");
+    aiA = allowedSearch.reduce((sum, bot) => sum + SEARCH_BOT_POINTS[bot], 0);
+    aiG = allowedSearch.length === SEARCH_AI_BOTS.length ? 2 : allowedSearch.length >= 2 ? 1 : 0;
+    const blockedSearch = robots.blockedSearchBots || SEARCH_AI_BOTS.filter((bot) => robots.crawlers[bot] === "blocked");
+    const blockedTraining = robots.blockedTrainingBots || TRAINING_BOTS.filter((bot) => robots.crawlers[bot] === "blocked");
+    aiDetail = blockedSearch.length
+      ? "robots.txt blocks " + blockedSearch.join(", ") + ". Bot-specific groups override the wildcard group." + trainingCrawlerNote(blockedTraining)
+      : "robots.txt allows OAI-SearchBot, Claude-SearchBot, and PerplexityBot." + trainingCrawlerNote(blockedTraining);
   }
   checks.push(makeCheck(defById("robots-ai"), aiG, aiA, aiDetail));
 
@@ -862,42 +878,34 @@ export function scoreChecks(signals) {
   }
   checks.push(makeCheck(defById("sitemap"), siteG, siteA, siteDetail));
 
-  let llmsG = 0;
   let llmsA = 0;
   const llmsBits = [];
   if (signals.llms.exists) {
-    llmsG = 1;
-    llmsA += 6;
+    llmsA = 2;
     llmsBits.push("llms.txt (" + signals.llms.wordCount + " words)");
   }
-  if (signals.llmsFull.exists) {
-    llmsA += 2;
-    llmsBits.push("llms-full.txt");
-  }
-  if (html.markdownAlternate || signals.markdownMirror) {
-    llmsA += 2;
-    llmsBits.push("a Markdown mirror");
-  }
-  llmsA = Math.min(10, llmsA);
+  if (signals.llmsFull.exists) llmsBits.push("llms-full.txt");
+  if (html.markdownAlternate || signals.markdownMirror) llmsBits.push("a Markdown mirror");
+  const llmsDetail = signals.llms.exists
+    ? "Optional llms.txt found" + (llmsBits.length > 1 ? ", plus " + llmsBits.slice(1).join(", ") : "") + ". This file is a small optional AI bonus and is not a Google ranking requirement."
+    : "Optional llms.txt was not found. Publishing /llms.txt can add a small AI bonus. Google does not require llms.txt.";
   checks.push(makeCheck(
     defById("llms"),
-    llmsG,
+    0,
     llmsA,
-    llmsBits.length
-      ? "Found " + llmsBits.join(", ") + " for AI assistants."
-      : "No llms.txt, llms-full.txt, or Markdown mirror was found."
+    llmsDetail
   ));
 
   let jsonG = 0;
   let jsonA = 0;
   let jsonDetail = "No JSON-LD or Microdata found on the audited page.";
   if (html.structuredData.validBlocks > 0) {
-    jsonG = 8; jsonA = 8;
+    jsonG = 9; jsonA = 10;
     jsonDetail = "Found " + html.structuredData.validBlocks + " valid JSON-LD " + (html.structuredData.validBlocks === 1 ? "block" : "blocks") +
       (html.structuredData.types.length ? " covering " + html.structuredData.types.slice(0, 8).join(", ") : "") +
       ". Nested @graph nodes are included.";
   } else if (html.structuredData.hasMicrodata) {
-    jsonG = 4; jsonA = 4;
+    jsonG = 5; jsonA = 5;
     jsonDetail = "Microdata was found, though JSON-LD would make entity signals clearer.";
   }
   checks.push(makeCheck(defById("jsonld"), jsonG, jsonA, jsonDetail));
@@ -907,21 +915,21 @@ export function scoreChecks(signals) {
   let entA = 0;
   const entBits = [];
   if (ent.subject === "person") {
-    if (ent.primaryName) { entG += 2; entA += 3; entBits.push("Person name"); }
+    if (ent.primaryName) { entG += 2; entA += 4; entBits.push("Person name"); }
     if (ent.jobTitle || html.metaDescription) { entG += 1; entA += 2; entBits.push(ent.jobTitle ? "jobTitle" : "entity description"); }
-    if (ent.sameAs.length) { entG += 1; entA += 2; entBits.push("sameAs"); }
+    if (ent.sameAs.length) { entG += 1; entA += 3; entBits.push("sameAs"); }
     if (ent.knowsAbout.length) { entG += 1; entA += 1; entBits.push("knowsAbout"); }
   } else if (ent.subject === "organization" || ent.hasOrganization) {
-    if (ent.primaryName || ent.hasOrganization) { entG += 2; entA += 3; entBits.push("Organization identity"); }
-    if (ent.sameAs.length) { entG += 2; entA += 3; entBits.push("sameAs"); }
+    if (ent.primaryName || ent.hasOrganization) { entG += 2; entA += 4; entBits.push("Organization identity"); }
+    if (ent.sameAs.length) { entG += 2; entA += 4; entBits.push("sameAs"); }
     if (html.metaDescription || html.title) { entG += 1; entA += 2; entBits.push("page description"); }
   } else {
-    if (html.title) { entG += 2; entA += 3; entBits.push("page title as a fallback identity"); }
-    if (ent.sameAs.length) { entG += 2; entA += 3; entBits.push("sameAs"); }
+    if (html.title) { entG += 2; entA += 4; entBits.push("page title as a fallback identity"); }
+    if (ent.sameAs.length) { entG += 2; entA += 4; entBits.push("sameAs"); }
     if (html.metaDescription) { entG += 1; entA += 2; entBits.push("meta description"); }
   }
   entG = Math.min(5, entG);
-  entA = Math.min(8, entA);
+  entA = Math.min(10, entA);
   let entDetail = entBits.length
     ? "Entity signals found: " + entBits.join(", ") + "."
     : "No clear Person or Organization entity details were found.";
@@ -946,13 +954,19 @@ export function scoreChecks(signals) {
   let freshA = 0;
   const freshBits = [];
   if (ent.dateModified) { freshG += 2; freshA += 2; freshBits.push("dateModified"); }
-  if (html.hasTime) { freshG += 1; freshA += 1; freshBits.push("a time element"); }
-  if (sitemap.lastmodCount > 0) { freshG += 1; freshA += 1; freshBits.push("sitemap lastmod"); }
+  if (sitemap.lastmodCount > 0) { freshG += 2; freshA += 2; freshBits.push("sitemap lastmod"); }
+  if (html.hasTime) freshBits.push("a time element");
+  if (!ent.dateModified && !sitemap.lastmodCount && html.hasTime) {
+    freshG = 1;
+    freshA = 1;
+  }
   checks.push(makeCheck(
     defById("freshness"),
     freshG,
     freshA,
-    freshBits.length ? "Freshness signals found: " + freshBits.join(", ") + "." : "No dateModified, time element, or sitemap lastmod was found."
+    freshBits.length
+      ? "Freshness signals found: " + freshBits.join(", ") + ". Time elements are optional when dateModified and sitemap lastmod are already present."
+      : "No dateModified, time element, or sitemap lastmod was found."
   ));
 
   let redG = 0;
@@ -1011,10 +1025,10 @@ function contentReadiness(signals) {
   else if (!html.isJsShell && html.wordCount >= 40) score += 8;
   if (html.title && html.metaDescription) score += 8;
   if (html.h1First) score += 6;
-  if (html.structuredData.validBlocks > 0) score += 10;
-  if (html.entities.primaryName || html.entities.sameAs.length) score += 8;
-  if (html.entities.hasFaq || html.visibleFaq) score += 6;
-  if (signals.llms.exists || signals.llmsFull.exists || html.markdownAlternate) score += 8;
+  if (html.structuredData.validBlocks > 0) score += 12;
+  if (html.entities.primaryName || html.entities.sameAs.length) score += 10;
+  if (html.entities.hasFaq || html.visibleFaq) score += 8;
+  if (signals.llms.exists) score += 2;
   if (signals.sitemap.exists) score += 4;
   if (html.entities.dateModified || html.hasTime || signals.sitemap.lastmodCount > 0) score += 4;
   if (html.loginWall || html.pageSoft404) score = Math.min(score, 20);
@@ -1030,11 +1044,11 @@ export function scorePlatforms(signals) {
     {
       id: "chatgpt",
       name: "ChatGPT",
-      crawlers: ["OAI-SearchBot", "GPTBot"],
-      score: content + (allowed("OAI-SearchBot") ? 20 : 0) + (allowed("GPTBot") ? 10 : 0),
+      crawlers: ["OAI-SearchBot"],
+      score: content + (allowed("OAI-SearchBot") ? 30 : 0),
       note: allowed("OAI-SearchBot")
-        ? "OAI-SearchBot can crawl the audited path, which is the crawler ChatGPT search uses."
-        : "OAI-SearchBot is blocked, so ChatGPT search has a crawl gap even if other bots are allowed."
+        ? "OAI-SearchBot can crawl the audited path, which is the crawler ChatGPT search uses. GPTBot is a training crawler and does not change this search score."
+        : "OAI-SearchBot is blocked, so ChatGPT search has a crawl gap even if other bots are allowed. GPTBot is a training crawler."
     },
     {
       id: "perplexity",
@@ -1048,22 +1062,20 @@ export function scorePlatforms(signals) {
     {
       id: "claude",
       name: "Claude",
-      crawlers: ["ClaudeBot"],
-      score: content + (allowed("ClaudeBot") ? 30 : 0),
-      note: allowed("ClaudeBot")
-        ? "ClaudeBot can crawl the audited path."
-        : "ClaudeBot is blocked in robots.txt."
+      crawlers: ["Claude-SearchBot"],
+      score: content + (allowed("Claude-SearchBot") ? 30 : 0),
+      note: allowed("Claude-SearchBot")
+        ? "Claude-SearchBot can crawl the audited path, which is the crawler Claude search uses. ClaudeBot is a training crawler and does not change this search score."
+        : "Claude-SearchBot is blocked, so Claude search has a crawl gap. ClaudeBot is a training crawler."
     },
     {
       id: "google-ai-overviews",
       name: "Google AI Overviews",
-      crawlers: ["Googlebot", "Google-Extended"],
-      score: content + (allowed("Googlebot") ? 18 : 0) + (allowed("Google-Extended") ? 12 : 0),
+      crawlers: ["Googlebot"],
+      score: content + (allowed("Googlebot") ? 30 : 0),
       note: allowed("Googlebot")
-        ? (allowed("Google-Extended")
-          ? "Googlebot and Google-Extended can crawl the audited path."
-          : "Googlebot can crawl, but Google-Extended is blocked.")
-        : "Googlebot is blocked, which limits Google AI Overviews readiness."
+        ? "Googlebot can crawl the audited path. Google-Extended is a training crawler and does not change this search score."
+        : "Googlebot is blocked, which limits Google AI Overviews readiness. Google-Extended is a training crawler."
     }
   ].map((item) => ({
     ...item,
@@ -1111,26 +1123,143 @@ function detectBotFirewall(res) {
   return null;
 }
 
-function fixCopy(check) {
+function joinMissing(items) {
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return items[0] + " and " + items[1];
+  return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+}
+
+function fixCopy(check, signals) {
+  const html = signals.html || {};
+  const robots = signals.robots || {};
+  const sitemap = signals.sitemap || {};
+  const ent = html.entities || {};
+
+  if (check.id === "title-meta") {
+    const missing = [];
+    if (!html.title) missing.push("a title tag");
+    else if (html.title.length < 10) missing.push("a longer title");
+    if (!html.metaDescription) missing.push("a meta description");
+    else if (html.metaDescription.length < 40) missing.push("a longer meta description");
+    return [
+      "Add " + joinMissing(missing.length ? missing : ["a clear title and meta description"]),
+      "Fill in only the missing title or description fields so the page states who it is for."
+    ];
+  }
+
+  if (check.id === "headings") {
+    const missing = [];
+    if (!html.h1Count) missing.push("one H1 heading");
+    else if (html.h1Count > 1) missing.push("a single H1 heading");
+    if ((html.h2Count || 0) + (html.h3Count || 0) < 1) missing.push("supporting subheadings");
+    return [
+      "Add " + joinMissing(missing.length ? missing : ["clear headings"]),
+      "Name only the heading levels that are missing so crawlers can outline the page."
+    ];
+  }
+
+  if (check.id === "open-graph") {
+    const missing = [];
+    if (!html.ogTitle) missing.push("og:title");
+    if (!html.ogDescription) missing.push("og:description");
+    if (!html.ogImage) missing.push("og:image");
+    return [
+      "Add " + joinMissing(missing.length ? missing : ["Open Graph tags"]),
+      "Add only the Open Graph tags that are missing so shared links show the right card."
+    ];
+  }
+
+  if (check.id === "robots-ai") {
+    const blocked = robots.blockedSearchBots || SEARCH_AI_BOTS.filter((bot) => robots.crawlers && robots.crawlers[bot] === "blocked");
+    return [
+      blocked.length ? "Allow " + joinMissing(blocked) : "Allow AI search crawlers",
+      "Allow the blocked AI search crawlers on public pages you want cited. GPTBot, ClaudeBot, and Google-Extended are training crawlers and do not change the AI search score."
+    ];
+  }
+
+  if (check.id === "llms") {
+    return [
+      "Optionally publish llms.txt",
+      "llms.txt is an optional AI bonus worth 2 points. Google does not require it. Add /llms.txt only if you want that small extra signal."
+    ];
+  }
+
+  if (check.id === "entity") {
+    const missing = [];
+    if (ent.subject === "person") {
+      if (!ent.primaryName) missing.push("Person name");
+      if (!ent.jobTitle && !html.metaDescription) missing.push("jobTitle");
+      if (!ent.sameAs || !ent.sameAs.length) missing.push("sameAs profile links");
+      if (!ent.knowsAbout || !ent.knowsAbout.length) missing.push("knowsAbout");
+    } else if (ent.subject === "organization" || ent.hasOrganization) {
+      if (!ent.primaryName && !ent.hasOrganization) missing.push("Organization identity");
+      if (!ent.sameAs || !ent.sameAs.length) missing.push("sameAs profile links");
+      if (!html.metaDescription && !html.title) missing.push("a page description");
+    } else {
+      if (!html.title) missing.push("a page title");
+      if (!ent.sameAs || !ent.sameAs.length) missing.push("sameAs profile links");
+      if (!html.metaDescription) missing.push("a meta description");
+    }
+    return [
+      "Add " + joinMissing(missing.length ? missing : ["missing entity details"]),
+      "Add only the entity fields that this page is missing."
+    ];
+  }
+
+  if (check.id === "faq") {
+    if (html.visibleFaq) {
+      return [
+        "Add FAQPage JSON-LD",
+        "Visible FAQ headings are already present. Add FAQPage JSON-LD if you want the structured version."
+      ];
+    }
+    return [
+      "Add FAQ or Q&A structure",
+      "Publish FAQPage JSON-LD or a clear question and answer section for common visitor questions."
+    ];
+  }
+
+  if (check.id === "freshness") {
+    const missing = [];
+    if (!ent.dateModified) missing.push("dateModified in JSON-LD");
+    if (!(sitemap.lastmodCount > 0)) missing.push("sitemap lastmod values");
+    if (!missing.length && !html.hasTime) missing.push("time elements");
+    return [
+      "Add " + joinMissing(missing.length ? missing : ["freshness dates"]),
+      "Add only the freshness dates that are missing. Time elements are optional when dateModified and sitemap lastmod are already present."
+    ];
+  }
+
+  if (check.id === "redirects-404") {
+    const missing = [];
+    if (!signals.httpUpgradesToHttps) missing.push("an HTTP to HTTPS redirect");
+    if (signals.altRedirectStatus !== "ok") missing.push("consistent www and root host handling");
+    if (!signals.true404) missing.push("a true 404 for unknown URLs");
+    return [
+      "Fix " + joinMissing(missing.length ? missing : ["redirects and 404s"]),
+      "Fix only the redirect or 404 checks that failed on this run."
+    ];
+  }
+
+  if (check.id === "indexability") {
+    const missing = [];
+    if (html.noindex) missing.push("removal of the noindex tag");
+    if (!html.htmlLang) missing.push("the html lang attribute");
+    return [
+      "Add " + joinMissing(missing.length ? missing : ["indexability signals"]),
+      "Change only the indexability signals that are missing or blocking this page."
+    ];
+  }
+
   const map = {
     https: ["Serve the site over HTTPS", "Redirect every public URL to HTTPS so browsers, Google, and AI crawlers reach one trusted version."],
     "raw-html": ["Put the main copy in raw HTML", "Server render or prerender the page so crawlers receive the title, headings, and body text without running JavaScript."],
-    "title-meta": ["Write a clear title and meta description", "Add a specific title and a meta description of at least 40 characters that says who the site is for."],
-    headings: ["Use one clear H1 and supporting headings", "Give the page a single descriptive H1 and subheads that outline the offer, person, or organization."],
     viewport: ["Add a mobile viewport tag", "Include a viewport meta tag so mobile browsers and Google's mobile rendering use the right layout."],
     canonical: ["Set a canonical URL", "Add a canonical tag, absolute or relative, that resolves to the preferred HTTPS URL for this page."],
-    "open-graph": ["Complete Open Graph tags", "Add og:title, og:description, and og:image so shared links and some AI previews show the right card."],
     "robots-google": ["Allow Googlebot in robots.txt", "Make sure robots.txt does not block Googlebot from public pages you want indexed."],
-    "robots-ai": ["Allow AI search crawlers", "Allow OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, and Google-Extended on public pages you want cited."],
     sitemap: ["Publish an XML sitemap", "Add sitemap.xml or sitemap_index.xml and list it in robots.txt so new pages are discovered quickly."],
-    llms: ["Publish llms.txt and Markdown mirrors", "Add /llms.txt, optionally /llms-full.txt, and Markdown versions of key pages for AI assistants."],
     jsonld: ["Add JSON-LD structured data", "Publish valid JSON-LD, including nested @graph nodes, for the site, organization, or person."],
-    entity: ["Clarify entity details", "Add name, sameAs profile links, and either Organization details or Person jobTitle and knowsAbout values."],
-    faq: ["Add FAQ or Q&A structure", "Publish FAQPage JSON-LD or a clear question and answer section for common visitor questions."],
-    freshness: ["Add freshness signals", "Include dateModified in JSON-LD, time elements, or sitemap lastmod values when pages change."],
-    "redirects-404": ["Fix redirects and 404s", "Upgrade HTTP to HTTPS, keep www and root hosts consistent, and return a true 404 for unknown URLs."],
-    "access-wall": ["Keep public pages ungated", "Make sure the audited page is not a login wall or a soft 404 that hides the real content from crawlers."],
-    indexability: ["Keep the page indexable", "Remove unintended noindex tags and set the html lang attribute."]
+    "access-wall": ["Keep public pages ungated", "Make sure the audited page is not a login wall or a soft 404 that hides the real content from crawlers."]
   };
   return map[check.id] || [check.title, check.detail];
 }
@@ -1165,7 +1294,7 @@ export function buildReportFromSignals(signals) {
   }
 
   const priorityFixes = lost.slice(0, 5).map((item) => {
-    const copy = fixCopy(item);
+    const copy = fixCopy(item, signals);
     return {
       title: copy[0],
       impact: item.pointsLost >= 10 ? "HIGH IMPACT" : "MEDIUM IMPACT",
@@ -1179,7 +1308,7 @@ export function buildReportFromSignals(signals) {
     priorityFixes.push({
       title: "Keep crawl files and structured data current",
       impact: "MEDIUM IMPACT",
-      detail: "When you publish new pages, update the sitemap, llms.txt, and JSON-LD so Google and AI tools see the latest version.",
+      detail: "When you publish new pages, update the sitemap and JSON-LD so Google and AI tools see the latest version.",
       googlePointsLost: 0,
       aiPointsLost: 0,
       pointsLost: 0
@@ -1199,7 +1328,7 @@ export function buildReportFromSignals(signals) {
     : aiScore >= 78
     ? "AI assistants can read plain HTML, follow crawler rules, and find structured context about the site."
     : aiScore >= 50
-    ? "AI bots can read some of the page, though crawler access, llms.txt, or structured data still leave points unused."
+    ? "AI bots can read some of the page, though crawler access or structured data still leave points unused."
     : "AI crawlers lack clean HTML, entity context, or crawl access needed to cite this site accurately.";
 
   const summaryNote =
@@ -1245,6 +1374,8 @@ export function buildReportFromSignals(signals) {
       robotsExists: signals.robots.exists,
       robotsAllowedByDefault: Boolean(signals.robots.allowedByDefault),
       robotsCrawlers: signals.robots.crawlers,
+      blockedSearchBots: signals.robots.blockedSearchBots || [],
+      blockedTrainingBots: signals.robots.blockedTrainingBots || [],
       sitemapExists: signals.sitemap.exists,
       sitemapUrlCount: signals.sitemap.urlCount,
       llmsExists: signals.llms.exists,
