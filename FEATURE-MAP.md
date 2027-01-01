@@ -40,3 +40,8 @@ Styling lives in `assets/upgrade.css` as `.foot__views`. The line uses the exist
 ## Out of scope for this map update
 
 Ask Romeen, audit scoring, dashboard apps, and motion scripts are unchanged.
+
+## Security headers and analytics CSP (Dec 31, 2026)
+
+- The site is proxied through Cloudflare. A response header rule adds HSTS (max-age=86400), X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy, and a Report-Only Content-Security-Policy.
+- The meta CSP on 30 pages allows the GA4 collection hosts https://analytics.google.com, https://www.google.com and https://stats.g.doubleclick.net in connect-src, plus https://www.google.com and https://stats.g.doubleclick.net in img-src. /calculator/ and /audit/ already allowed them. The dashboards have no meta CSP.
