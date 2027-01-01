@@ -45,3 +45,10 @@ Ask Romeen, audit scoring, dashboard apps, and motion scripts are unchanged.
 
 - The site is proxied through Cloudflare. A response header rule adds HSTS (max-age=86400), X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy, and a Report-Only Content-Security-Policy.
 - The meta CSP on 30 pages allows the GA4 collection hosts https://analytics.google.com, https://www.google.com and https://stats.g.doubleclick.net in connect-src, plus https://www.google.com and https://stats.g.doubleclick.net in img-src. /calculator/ and /audit/ already allowed them. The dashboards have no meta CSP.
+
+## 2027-01-01 — Feature Parity Upgrade (Local Preview, Not Yet Deployed)
+
+- **Audit Worker (`workers/romeen-seo-ai-audit/`) v2.0:** Ported the 24-check SEO & AI Search engine: 10 AI crawlers, live AI crawler firewall probes (`ai-firewall`), `Content-Signal` detection (`content-signals`), agent tool discovery (`agent-tools`), `SearchAction` check (`search-action`), knowledge-link entity check (`entity-id`), `JobPosting` check (`jobposting`), auto personal/company detection, Markdown content-negotiation verification, and DNS-over-HTTPS SSRF protection. Retained `romeenkhakzad.com`, `www.romeenkhakzad.com`, and `uaprbot.github.io` CORS origins, 30 req/min rate limit, security headers, and GET+POST `/api/audit`.
+- **Audit Page (`/audit/`):** Upgraded UI to display 24 checks, site type badge, per-check points and why-it-matters notes, updated category filters, and preserved the jsPDF downloadable executive PDF report and strict Dec 31 CSP.
+- **Site Search (`assets/search.js`, `search-index.json`, `index.html`):** Added `?q=` deep-link support on page load, added `SEO & AI Search Audit` (`/audit/`) to default quick links, and added `WebSite` `SearchAction` JSON-LD on `index.html`.
+- **Crawl & AI Signals (`robots.txt`, `llms.txt`, `audit.md`):** Added explicit allow rules for 12 search/AI crawlers and `Content-Signal: search=yes, ai-input=yes` in `robots.txt`.

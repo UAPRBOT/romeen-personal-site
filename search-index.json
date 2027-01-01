@@ -565,8 +565,8 @@
       "title": "Search and AI Audit Studio",
       "section": "Projects",
       "url": "/audit/",
-      "excerpt": "Run 18 scored checks for Google SEO and AI search, plus ChatGPT, Perplexity, Claude, and Google AI Overviews readiness.",
-      "keywords": "audit seo ai search google chatgpt claude perplexity"
+      "excerpt": "Run a 24-check Google SEO and AI search diagnostic on any website, including live AI crawler firewall probes, Content-Signal, agent tools, structured data, and a downloadable PDF report.",
+      "keywords": "seo audit ai search diagnostic googlebot oai-searchbot claude-searchbot perplexitybot firewall content-signal llms.txt markdown json-ld searchaction agent tools pdf report"
     },
     {
       "title": "Weekly Video Series",

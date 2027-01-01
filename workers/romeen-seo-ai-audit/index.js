@@ -1,4 +1,4 @@
-import { normalizeAndValidateUrl, runAudit } from "./audit-engine.js";
+import { validateUrl, runAudit, cleanDashes, scoringWeights } from "./audit-engine.js";
 
 const ALLOWED_ORIGINS = new Set([
   "https://romeenkhakzad.com",
@@ -20,9 +20,14 @@ function buildCorsHeaders(origin) {
   const headers = {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
-    Vary: "Origin",
+    "Vary": "Origin",
     "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store"
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+    "X-Robots-Tag": "noindex"
   };
   if (isAllowedOrigin(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
@@ -30,10 +35,10 @@ function buildCorsHeaders(origin) {
   return headers;
 }
 
-function jsonResponse(payload, status, origin) {
+function jsonResponse(payload, status, origin, extra) {
   return new Response(JSON.stringify(payload, null, 2), {
     status,
-    headers: buildCorsHeaders(origin)
+    headers: { ...buildCorsHeaders(origin), ...(extra || {}) }
   });
 }
 
@@ -43,6 +48,7 @@ function checkRateLimit(request) {
     (request.headers.get("X-Forwarded-For") || "").split(",")[0].trim() ||
     "local";
   const now = Date.now();
+  if (rateBuckets.size > 5000) rateBuckets.clear();
   const bucket = rateBuckets.get(ip);
   if (!bucket || now > bucket.resetAt) {
     rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -65,7 +71,8 @@ export default {
     }
 
     if (url.pathname === "/api/health") {
-      return jsonResponse({ ok: true, service: "romeen-seo-ai-audit", checks: 18 }, 200, origin);
+      const weights = scoringWeights();
+      return jsonResponse({ ok: true, service: "romeen-seo-ai-audit", version: "2.0", checks: weights.checks }, 200, origin);
     }
 
     if (url.pathname !== "/api/audit") {
@@ -77,7 +84,8 @@ export default {
       return jsonResponse(
         { error: "Too many audit requests. Please wait " + rate.retryAfterSec + " seconds and try again." },
         429,
-        origin
+        origin,
+        { "Retry-After": String(rate.retryAfterSec) }
       );
     }
 
@@ -92,10 +100,10 @@ export default {
         return jsonResponse({ error: "Invalid JSON request body." }, 400, origin);
       }
     } else {
-      return jsonResponse({ error: "Method not allowed. Use GET or POST." }, 405, origin);
+      return jsonResponse({ error: "Method not allowed. Use GET or POST." }, 405, origin, { Allow: "GET, POST, OPTIONS" });
     }
 
-    const validated = normalizeAndValidateUrl(rawTarget);
+    const validated = validateUrl(rawTarget);
     if (validated.error) {
       return jsonResponse({ error: validated.error }, 400, origin);
     }
@@ -103,20 +111,11 @@ export default {
     try {
       const report = await runAudit(validated.url);
       if (report.error) {
-        const payload = { error: report.error };
-        if (report.blockedByFirewall) {
-          payload.blockedByFirewall = true;
-          payload.targetStatus = report.targetStatus;
-        }
-        return jsonResponse(payload, report.blockedByFirewall ? 422 : 502, origin);
+        return jsonResponse(cleanDashes(report), report.blockedByFirewall ? 422 : 502, origin);
       }
-      return jsonResponse(report, 200, origin);
-    } catch (err) {
-      return jsonResponse(
-        { error: "Audit failed unexpectedly. " + String(err && err.message ? err.message : err) },
-        500,
-        origin
-      );
+      return jsonResponse(cleanDashes(report), 200, origin);
+    } catch {
+      return jsonResponse({ error: "The audit failed unexpectedly. Please try again." }, 500, origin);
     }
   }
 };

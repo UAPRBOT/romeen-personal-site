@@ -6,6 +6,7 @@
     { title: 'Leadership', section: 'Home', url: '/#lead', excerpt: 'How I lead: develop people, build trust, and own the outcome.' },
     { title: 'Insights', section: 'Insights', url: '/media/', excerpt: 'Notes on enterprise sales, hiring, and practical AI.' },
     { title: 'Speaking', section: 'Speaking', url: '/speaking/', excerpt: 'Topics, speaker bio, and conversations in Atlanta.' },
+    { title: 'SEO & AI Search Audit', section: 'Projects', url: '/audit/', excerpt: 'Run a 24-check Google SEO and AI search diagnostic on any website and export a PDF report.' },
     { title: 'Contact', section: 'Contact', url: '/#contact', excerpt: 'Connect on LinkedIn or schedule a conversation.' }
   ];
 
@@ -249,13 +250,13 @@
     }
   }
 
-  function open() {
+  function open(initialQuery) {
     ensureUi();
     lastFocus = document.activeElement;
     root.hidden = false;
     document.documentElement.classList.add('search-open');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
-    input.value = '';
+    input.value = typeof initialQuery === 'string' ? initialQuery : '';
     status.textContent = 'Loading';
     list.innerHTML = '';
     input.focus();
@@ -281,6 +282,12 @@
   }
 
   if (openBtn) openBtn.addEventListener('click', function () { toggle(); });
+
+  try {
+    var params = new URLSearchParams(window.location.search || '');
+    var initialQ = (params.get('q') || '').trim();
+    if (initialQ) open(initialQ);
+  } catch (e) {}
 
   document.addEventListener('keydown', function (ev) {
     var key = ev.key;
