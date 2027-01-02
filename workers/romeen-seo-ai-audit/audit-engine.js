@@ -990,7 +990,7 @@ async function runAudit(target) {
     const abs = resolveUrl(s, origin + "/");
     if (abs && !defaultSitemapPaths.includes(abs) && !robotsSitemapPaths.includes(abs)) robotsSitemapPaths.push(abs);
   }
-  const sitemapCandidates = defaultSitemapPaths.concat(robotsSitemapPaths);
+  const sitemapCandidates = robotsSitemapPaths.concat(defaultSitemapPaths);
   let sitemap = { exists: false, soft404: false, urlCount: 0, isIndex: false, lastmods: [], childSitemaps: [] };
   let sitemapUrl = "";
   let sitemapStatus = 0;
