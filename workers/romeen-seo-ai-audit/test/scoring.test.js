@@ -130,6 +130,28 @@ test("only top-level Person or ProfilePage counts as a personal schema signal", 
   assert.equal(personal.jsonLd.hasTopLevelProfilePage, true);
 });
 
+test("top-level Person still counts when referenced as the site publisher", () => {
+  const html = `<!doctype html><html><head>
+    <title>Career notes</title>
+    <script type="application/ld+json">
+      [
+        {"@type":"WebSite","publisher":{"@id":"https://example.com/#person"}},
+        {"@type":"Person","@id":"https://example.com/#person","name":"Jane Doe","jobTitle":"Designer","worksFor":{"@type":"Organization","name":"Studio"}}
+      ]
+    </script>
+  </head><body><h1>Career notes</h1></body></html>`;
+  const parsed = parseHtml(html, "https://example.com/", { xRobotsTag: "" });
+  assert.equal(parsed.jsonLd.hasTopLevelPerson, true);
+  assert.equal(parsed.jsonLd.org.present, true);
+});
+
+test("sitemap discovery keeps a time bound and still tries the default paths", () => {
+  const src = readFileSync(new URL("../audit-engine.js", import.meta.url), "utf8");
+  assert.match(src, /const sitemapDeadline = Date\.now\(\) \+ 8e3/);
+  assert.match(src, /for \(const candidate of robotsSitemapPaths\)/);
+  assert.match(src, /if \(!sitemap\.exists\) \{\s*for \(const candidate of defaultSitemapPaths\)/);
+});
+
 test("first-person count includes curly apostrophes once", () => {
   assert.equal(countFirstPersonWords("I’m here and I’ve shipped it. I’d go, and I’ll stay."), 4);
   assert.equal(countFirstPersonWords("I'm here and I've shipped it."), 2);

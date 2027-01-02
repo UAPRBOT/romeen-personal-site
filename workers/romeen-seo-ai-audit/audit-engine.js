@@ -380,7 +380,7 @@ function extractJsonLd(html2) {
     if (!parent) return true;
     return !parents.get(parent) && Array.isArray(parent["@graph"]);
   };
-  const topLevelPersons = persons.filter((p) => isTopLevelNode(p) && !referencedOnlyAsAuthor(p));
+  const topLevelPersons = persons.filter((p) => isTopLevelNode(p));
   const topLevelProfilePages = profilePages.filter(isTopLevelNode);
   const personFields = /* @__PURE__ */ new Set();
   const sameAsLinks = /* @__PURE__ */ new Set();
@@ -990,18 +990,18 @@ async function runAudit(target) {
     const abs = resolveUrl(s, origin + "/");
     if (abs && !defaultSitemapPaths.includes(abs) && !robotsSitemapPaths.includes(abs)) robotsSitemapPaths.push(abs);
   }
-  const sitemapCandidates = robotsSitemapPaths.concat(defaultSitemapPaths);
+  const sitemapDeadline = Date.now() + 8e3;
   let sitemap = { exists: false, soft404: false, urlCount: 0, isIndex: false, lastmods: [], childSitemaps: [] };
   let sitemapUrl = "";
   let sitemapStatus = 0;
-  for (const candidate of sitemapCandidates) {
+  const considerSitemap = async (candidate, timeoutMs) => {
     try {
       const c = new URL(candidate);
-      if (!(c.protocol === "https:" || c.protocol === "http:") || isBlockedHostname(c.hostname)) continue;
+      if (!(c.protocol === "https:" || c.protocol === "http:") || isBlockedHostname(c.hostname)) return false;
     } catch {
-      continue;
+      return false;
     }
-    const res = await safeFetch(candidate, { timeoutMs: SHORT_TIMEOUT_MS, maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
+    const res = await safeFetch(candidate, { timeoutMs, maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
     const parsed = parseSitemap(res.text, res.contentType, res.status);
     if (!sitemapUrl) {
       sitemapUrl = candidate;
@@ -1012,9 +1012,20 @@ async function runAudit(target) {
       sitemap = parsed;
       sitemapUrl = res.finalUrl || candidate;
       sitemapStatus = res.status;
-      break;
+      return true;
     }
     if (sitemap.soft404 === false && parsed.soft404) sitemap = { ...sitemap, soft404: true };
+    return false;
+  };
+  for (const candidate of robotsSitemapPaths) {
+    const remainingMs = sitemapDeadline - Date.now();
+    if (remainingMs <= 0) break;
+    if (await considerSitemap(candidate, Math.min(SHORT_TIMEOUT_MS, remainingMs))) break;
+  }
+  if (!sitemap.exists) {
+    for (const candidate of defaultSitemapPaths) {
+      if (await considerSitemap(candidate, SHORT_TIMEOUT_MS)) break;
+    }
   }
   let childNote = "";
   if (sitemap.exists && sitemap.isIndex && sitemap.childSitemaps.length) {
