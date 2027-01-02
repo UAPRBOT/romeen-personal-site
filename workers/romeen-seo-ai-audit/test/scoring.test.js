@@ -145,6 +145,29 @@ test("top-level Person still counts when referenced as the site publisher", () =
   assert.equal(parsed.jsonLd.org.present, true);
 });
 
+test("top-level founder or author Person does not count as a personal schema signal", () => {
+  const founderHtml = `<!doctype html><html><head>
+    <script type="application/ld+json">
+      {"@graph":[
+        {"@type":"Organization","name":"Acme Tools","founder":{"@id":"https://example.com/#founder"}},
+        {"@type":"Person","@id":"https://example.com/#founder","name":"Jane Founder","jobTitle":"CEO"}
+      ]}
+    </script>
+  </head><body><h1>Acme Tools</h1></body></html>`;
+  const authorHtml = `<!doctype html><html><head>
+    <script type="application/ld+json">
+      [
+        {"@type":"BlogPosting","headline":"Update","author":{"@id":"https://example.com/#author"}},
+        {"@type":"Person","@id":"https://example.com/#author","name":"Jane Writer","jobTitle":"Editor"}
+      ]
+    </script>
+  </head><body><h1>Company blog</h1></body></html>`;
+  const founder = parseHtml(founderHtml, "https://example.com/", { xRobotsTag: "" });
+  const author = parseHtml(authorHtml, "https://example.com/", { xRobotsTag: "" });
+  assert.equal(founder.jsonLd.hasTopLevelPerson, false);
+  assert.equal(author.jsonLd.hasTopLevelPerson, false);
+});
+
 test("sitemap discovery keeps a time bound and still tries the default paths", () => {
   const src = readFileSync(new URL("../audit-engine.js", import.meta.url), "utf8");
   assert.match(src, /const sitemapDeadline = Date\.now\(\) \+ 8e3/);

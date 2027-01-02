@@ -380,7 +380,24 @@ function extractJsonLd(html2) {
     if (!parent) return true;
     return !parents.get(parent) && Array.isArray(parent["@graph"]);
   };
-  const topLevelPersons = persons.filter((p) => isTopLevelNode(p));
+  const SUPPORTING_PERSON_KEYS = /* @__PURE__ */ new Set(["author", "creator", "contributor", "editor", "reviewedBy", "copyrightHolder", "funder", "sponsor", "founder", "founders", "employee", "employees", "member", "members", "alumni"]);
+  function referencedOnlyAsSupportingPerson(person) {
+    let seenAsSupport = false;
+    let seenElsewhere = false;
+    for (const n of nodes) {
+      if (n === person) continue;
+      for (const key of Object.keys(n)) {
+        if (key.startsWith("@")) continue;
+        const vals = asList2(n[key]);
+        const hit = vals.includes(person) || typeof person["@id"] === "string" && (Array.isArray(n[key]) ? n[key] : [n[key]]).some((x) => x && typeof x === "object" && x["@id"] === person["@id"]);
+        if (!hit) continue;
+        if (SUPPORTING_PERSON_KEYS.has(key)) seenAsSupport = true;
+        else seenElsewhere = true;
+      }
+    }
+    return seenAsSupport && !seenElsewhere;
+  }
+  const topLevelPersons = persons.filter((p) => isTopLevelNode(p) && !referencedOnlyAsSupportingPerson(p));
   const topLevelProfilePages = profilePages.filter(isTopLevelNode);
   const personFields = /* @__PURE__ */ new Set();
   const sameAsLinks = /* @__PURE__ */ new Set();
