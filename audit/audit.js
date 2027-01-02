@@ -2,7 +2,7 @@
   "use strict";
 
   const PROD_API_URL = "https://romeen-seo-ai-audit.romkhakzad.workers.dev/api/audit";
-  const LOCAL_API_URL = "http://127.0.0.1:8787/api/audit";
+  const LOCAL_API_URL = "/api/audit";
   const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 50;
 
   const FALLBACK_SAMPLE = {
@@ -144,6 +144,7 @@
     preRunPreview: document.getElementById("preRunPreview"),
     resultsRoot: document.getElementById("resultsRoot"),
     auditedUrlLink: document.getElementById("auditedUrlLink"),
+    siteTypeVal: document.getElementById("siteTypeVal"),
     reviewedDateVal: document.getElementById("reviewedDateVal"),
     httpStatusVal: document.getElementById("httpStatusVal"),
     elapsedMsVal: document.getElementById("elapsedMsVal"),
@@ -322,12 +323,30 @@
 
       card.appendChild(top);
       card.appendChild(detail);
-      if (typeof item.googlePoints === "number" && typeof item.aiPoints === "number") {
+      if (item.why) {
+        const whyEl = document.createElement("p");
+        whyEl.className = "card-points";
+        whyEl.textContent = "Why it matters: " + item.why;
+        card.appendChild(whyEl);
+      }
+      const googlePoints = typeof item.googlePoints === "number"
+        ? item.googlePoints
+        : (item.points && item.points.google && typeof item.points.google.earned === "number" ? item.points.google.earned : null);
+      const aiPoints = typeof item.aiPoints === "number"
+        ? item.aiPoints
+        : (item.points && item.points.ai && typeof item.points.ai.earned === "number" ? item.points.ai.earned : null);
+      const googleMax = typeof item.googleMax === "number"
+        ? item.googleMax
+        : (item.points && item.points.google ? item.points.google.possible : 0);
+      const aiMax = typeof item.aiMax === "number"
+        ? item.aiMax
+        : (item.points && item.points.ai ? item.points.ai.possible : 0);
+      if (typeof googlePoints === "number" && typeof aiPoints === "number") {
         const points = document.createElement("p");
         points.className = "snapshot-points";
         points.textContent =
-          "Google " + item.googlePoints + "/" + (item.googleMax || 0) +
-          "  ·  AI " + item.aiPoints + "/" + (item.aiMax || 0);
+          "Google " + googlePoints + "/" + (googleMax || 0) +
+          "  ·  AI " + aiPoints + "/" + (aiMax || 0);
         card.appendChild(points);
       }
       el.snapshotGrid.appendChild(card);
@@ -393,6 +412,32 @@
     return "Top " + count + " Priority Fixes";
   }
 
+  function platformReadinessText(item) {
+    if (!item) return "";
+    if (item.summary) return item.summary;
+    if (item.note) return item.note;
+    if (Array.isArray(item.signals) && item.signals.length) {
+      return item.signals.map((signal) => signal.detail || signal.label).filter(Boolean).slice(0, 3).join(". ");
+    }
+    return "";
+  }
+
+  function platformCrawlerText(item) {
+    if (!item) return "";
+    if (Array.isArray(item.crawlers) && item.crawlers.length) return item.crawlers.join(", ");
+    if (Array.isArray(item.signals) && item.signals.length) {
+      return item.signals
+        .map((signal) => {
+          const match = /^Crawler access \((.+)\)$/.exec(String(signal.label || ""));
+          return match ? match[1] : "";
+        })
+        .filter(Boolean)
+        .slice(0, 2)
+        .join(", ");
+    }
+    return "";
+  }
+
   function renderPlatforms(report) {
     const readiness = report && report.platformReadiness;
     if (!el.platformSection || !readiness || !Array.isArray(readiness.platforms) || readiness.platforms.length === 0) {
@@ -401,13 +446,22 @@
     }
     el.platformSection.classList.remove("is-hidden");
     if (el.platformDisclaimer) {
-      el.platformDisclaimer.textContent = readiness.disclaimer ||
+      el.platformDisclaimer.textContent = readiness.note || readiness.disclaimer ||
         "These scores measure technical readiness for each platform's crawlers and signals, not live search rankings.";
     }
     clearChildren(el.platformHighlight);
-    const best = readiness.bestPrepared;
-    const gap = readiness.biggestGap;
-    const tied = Boolean(readiness.tied) || (best && gap && best.score === gap.score);
+    const platforms = readiness.platforms;
+    const sorted = platforms.slice().sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+    const topItem = sorted[0];
+    const bottomItem = sorted[sorted.length - 1];
+    const tied = Boolean(readiness.allEqual || readiness.tied || (topItem && bottomItem && topItem.score === bottomItem.score));
+    const bestNames = Array.isArray(readiness.bestPrepared) && readiness.bestPrepared.length
+      ? readiness.bestPrepared.join(", ")
+      : (readiness.bestPrepared && readiness.bestPrepared.name) || (topItem && topItem.name) || "";
+    const gapNames = Array.isArray(readiness.biggestGap) && readiness.biggestGap.length
+      ? readiness.biggestGap.join(", ")
+      : (readiness.biggestGap && readiness.biggestGap.name) || (bottomItem && bottomItem.name) || "";
+
     const bestCard = document.createElement("article");
     bestCard.className = "platform-callout";
     const gapCard = document.createElement("article");
@@ -416,7 +470,7 @@
       const bestTitle = document.createElement("strong");
       bestTitle.textContent = "Best prepared";
       const bestText = document.createElement("p");
-      bestText.textContent = "All four platforms scored " + best.score + "/100 on this run.";
+      bestText.textContent = "All four platforms scored " + topItem.score + "/100 on this run.";
       bestCard.appendChild(bestTitle);
       bestCard.appendChild(bestText);
       const gapTitle = document.createElement("strong");
@@ -427,15 +481,15 @@
       gapCard.appendChild(gapText);
     } else {
       const bestTitle = document.createElement("strong");
-      bestTitle.textContent = "Best prepared: " + best.name;
+      bestTitle.textContent = "Best prepared: " + bestNames;
       const bestText = document.createElement("p");
-      bestText.textContent = best.name + " scored " + best.score + "/100. " + (best.note || "");
+      bestText.textContent = bestNames + " scored " + topItem.score + "/100. " + platformReadinessText(topItem);
       bestCard.appendChild(bestTitle);
       bestCard.appendChild(bestText);
       const gapTitle = document.createElement("strong");
-      gapTitle.textContent = "Biggest gap: " + gap.name;
+      gapTitle.textContent = "Biggest gap: " + gapNames;
       const gapText = document.createElement("p");
-      gapText.textContent = gap.name + " scored " + gap.score + "/100. " + (gap.note || "");
+      gapText.textContent = gapNames + " scored " + bottomItem.score + "/100. " + platformReadinessText(bottomItem);
       gapCard.appendChild(gapTitle);
       gapCard.appendChild(gapText);
     }
@@ -443,19 +497,19 @@
     el.platformHighlight.appendChild(gapCard);
 
     clearChildren(el.platformGrid);
-    for (const item of readiness.platforms) {
+    for (const item of platforms) {
       const card = document.createElement("article");
       card.className = "platform-card";
       const kicker = document.createElement("p");
       kicker.className = "platform-kicker";
-      kicker.textContent = (item.crawlers || []).join(", ");
+      kicker.textContent = platformCrawlerText(item);
       const title = document.createElement("h3");
       title.textContent = item.name;
       const score = document.createElement("p");
       score.className = "platform-score";
       score.textContent = String(item.score) + " / 100";
       const note = document.createElement("p");
-      note.textContent = item.note || "";
+      note.textContent = platformReadinessText(item);
       card.appendChild(kicker);
       card.appendChild(title);
       card.appendChild(score);
@@ -519,6 +573,7 @@
 
     el.auditedUrlLink.textContent = report.auditedUrl || report.domain;
     el.auditedUrlLink.href = report.auditedUrl || ("https://" + report.domain);
+    if (el.siteTypeVal) el.siteTypeVal.textContent = report.siteType === "company" ? "Company / Product" : "Personal / Career";
     el.reviewedDateVal.textContent = report.reviewedDate || "";
     el.httpStatusVal.textContent = report.metrics && report.metrics.httpStatus ? String(report.metrics.httpStatus) : "200";
     el.elapsedMsVal.textContent = report.metrics && report.metrics.elapsedMs ? report.metrics.elapsedMs + " ms" : "N/A";
@@ -549,7 +604,7 @@
       el.scoringMethodNote.classList.remove("is-hidden");
     }
     if (el.snapshotNote) {
-      el.snapshotNote.textContent = (report.snapshot && report.snapshot.length === 18)
+      el.snapshotNote.textContent = (report.snapshot && report.snapshot.length >= 18)
         ? "Each card shows the exact Google points and AI points earned on this run."
         : "Live technical checks across crawl files, HTML delivery, structured data, and routing.";
     }
@@ -668,7 +723,7 @@
         ? sanitizePdfText(domain + " Search & AI Audit  |  romeenkhakzad.com")
         : "Built by Romeen Khakzad  |  romeenkhakzad.com";
     doc.text(leftText, margin, 769);
-    doc.text("Page " + pageNum + " of 2", pageW - margin, 769, { align: "right" });
+    doc.text("Page " + pageNum, pageW - margin, 769, { align: "right" });
   }
 
   function downloadPdfReport() {
@@ -944,11 +999,21 @@
     cursorY += 14;
     drawSectionHeader(doc, priorityFixesHeading(fixes.length), margin, cursorY);
     cursorY += 12;
+    let pdfPage = 2;
     fixes.forEach((item, idx) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.6);
-      const lines = doc.splitTextToSize(sanitizePdfText(item.detail), contentW - 62).slice(0, 2);
+      const detailText = item.detail || "";
+      const changeText = item.change && !detailText.includes(item.change) ? "What to change: " + item.change : "";
+      const fixText = [detailText, changeText].filter(Boolean).join(" ");
+      const lines = doc.splitTextToSize(sanitizePdfText(fixText), contentW - 62);
       const cardH = Math.max(48, 31 + lines.length * 11.5);
+      if (cursorY + cardH > 740) {
+        drawFooter(doc, pdfPage, r.domain);
+        doc.addPage("letter", "portrait");
+        pdfPage += 1;
+        cursorY = 48;
+      }
 
       doc.setFillColor(255, 255, 255);
       doc.setDrawColor(229, 223, 213);
@@ -991,7 +1056,13 @@
     doc.setFontSize(9.2);
     const summaryLines = doc.splitTextToSize(summaryText, contentW - 34).slice(0, 4);
     const summaryH = Math.max(50, 24 + summaryLines.length * 13);
-    const summaryY = Math.min(cursorY + 10, 742 - summaryH);
+    if (cursorY + 10 + summaryH > 740) {
+      drawFooter(doc, pdfPage, r.domain);
+      doc.addPage("letter", "portrait");
+      pdfPage += 1;
+      cursorY = 48;
+    }
+    const summaryY = cursorY + 10;
 
     doc.setFillColor(233, 243, 238);
     doc.setDrawColor(195, 223, 209);
@@ -1005,7 +1076,7 @@
     doc.setTextColor(23, 33, 28);
     doc.text(summaryLines, margin + 18, summaryY + 20);
 
-    drawFooter(doc, 2, r.domain);
+    drawFooter(doc, pdfPage, r.domain);
 
     const safeDomain = String(r.domain || "website")
       .toLowerCase()

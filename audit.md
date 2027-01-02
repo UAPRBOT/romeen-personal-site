@@ -32,9 +32,9 @@ That preview hides as soon as an audit starts, including when `?url=` auto-runs 
 
 ## What the live audit checks
 
-The audit scores 18 checks. Google SEO and AI search each add those checks to 100, with no hidden caps. Each check shows its exact Google points and AI points. Priority fixes sort by points lost.
+The audit scores 24 checks. Google SEO and AI search each add those checks to 100, with no hidden caps. Each check shows its exact Google points and AI points. Priority fixes sort by points lost.
 
-The 18 checks cover:
+The 24 checks cover:
 
 - HTTPS delivery
 - Raw HTML content for bots
