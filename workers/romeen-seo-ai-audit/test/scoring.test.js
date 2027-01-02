@@ -10,7 +10,9 @@ import {
   validateUrl,
   parseRobots,
   parseHtml,
-  cleanDashes
+  cleanDashes,
+  resolvesToPrivateAddress,
+  countFirstPersonWords
 } from "../audit-engine.js";
 
 test("scoring weights cover 24 checks and total 100 for Google and 100 for AI", () => {
@@ -88,4 +90,47 @@ test("worker keeps the previous 30 req/min limit and CORS origins", () => {
   assert.match(src, /https:\/\/romeenkhakzad\.com/);
   assert.match(src, /https:\/\/www\.romeenkhakzad\.com/);
   assert.match(src, /https:\/\/uaprbot\.github\.io/);
+});
+
+test("private-address check fails closed if either DNS lookup fails", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const href = String(url);
+    if (href.includes("type=A")) return { ok: false, json: async () => ({}) };
+    return { ok: true, json: async () => ({ Answer: [{ type: 28, data: "2001:db8::1" }] }) };
+  };
+  try {
+    const result = await resolvesToPrivateAddress("example.com");
+    assert.equal(result.lookupFailed, true);
+    assert.equal(result.privateAddress, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("only top-level Person or ProfilePage counts as a personal schema signal", () => {
+  const companyHtml = `<!doctype html><html><head>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Organization","name":"Example Co","founder":{"@type":"Person","name":"Jane Founder","jobTitle":"CEO"}}
+    </script>
+  </head><body><h1>Example Co</h1></body></html>`;
+  const personalHtml = `<!doctype html><html><head>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[
+        {"@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Romeen Khakzad"}},
+        {"@type":"Person","name":"Romeen Khakzad","jobTitle":"VP of Sales"}
+      ]}
+    </script>
+  </head><body><h1>Romeen Khakzad</h1></body></html>`;
+  const company = parseHtml(companyHtml, "https://example.com/", { xRobotsTag: "" });
+  const personal = parseHtml(personalHtml, "https://romeenkhakzad.com/", { xRobotsTag: "" });
+  assert.equal(company.jsonLd.hasTopLevelPerson, false);
+  assert.equal(company.jsonLd.hasTopLevelProfilePage, false);
+  assert.equal(personal.jsonLd.hasTopLevelPerson, true);
+  assert.equal(personal.jsonLd.hasTopLevelProfilePage, true);
+});
+
+test("first-person count includes curly apostrophes once", () => {
+  assert.equal(countFirstPersonWords("I’m here and I’ve shipped it. I’d go, and I’ll stay."), 4);
+  assert.equal(countFirstPersonWords("I'm here and I've shipped it."), 2);
 });

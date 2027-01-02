@@ -26,6 +26,15 @@ test("live audit of romeenkhakzad.com keeps transparent 24 check math", { timeou
   assert.match(schema.detail, /Person|ProfilePage/);
   assert.ok(report.platformReadiness.bestPrepared);
   assert.ok(report.platformReadiness.biggestGap);
+  assert.equal(report.siteType, "personal");
+});
+
+test("preset company domains classify as company", { timeout: 60000 }, async () => {
+  for (const host of ["stripe.com", "linear.app", "mozilla.org", "berkshirehathaway.com"]) {
+    const report = await runAudit(new URL("https://" + host + "/"));
+    assert.equal(report.error, undefined, host);
+    assert.equal(report.siteType, "company", host);
+  }
 });
 
 test("live audit of example.com handles missing robots.txt as allowed by default", { timeout: 30000 }, async () => {

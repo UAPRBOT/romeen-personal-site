@@ -375,6 +375,13 @@ function extractJsonLd(html2) {
     return !referencedOnlyAsAuthor(p);
   });
   const profileHasPerson = profilePages.some((pp) => asList2(pp.mainEntity).concat(asList2(pp.about)).some((x) => x && isType(x, "Person")));
+  const isTopLevelNode = (node) => {
+    const parent = parents.get(node);
+    if (!parent) return true;
+    return !parents.get(parent) && Array.isArray(parent["@graph"]);
+  };
+  const topLevelPersons = persons.filter((p) => isTopLevelNode(p) && !referencedOnlyAsAuthor(p));
+  const topLevelProfilePages = profilePages.filter(isTopLevelNode);
   const personFields = /* @__PURE__ */ new Set();
   const sameAsLinks = /* @__PURE__ */ new Set();
   for (const p of subjectPersons) {
@@ -454,6 +461,8 @@ function extractJsonLd(html2) {
     hasPerson: subjectPersons.length > 0 || profileHasPerson,
     personOnlyAsAuthor: persons.length > 0 && subjectPersons.length === 0 && !profileHasPerson,
     hasProfilePage: profilePages.length > 0,
+    hasTopLevelPerson: topLevelPersons.length > 0,
+    hasTopLevelProfilePage: topLevelProfilePages.length > 0,
     personFields: Array.from(personFields),
     sameAs: Array.from(sameAsLinks),
     faqPages: faqNodes.length,
@@ -975,25 +984,24 @@ async function runAudit(target) {
     safeFetch(origin + "/llms-full.txt", { timeoutMs: SHORT_TIMEOUT_MS, maxBytes: MAX_TEXT_BYTES, accept: "text/plain,text/markdown,*/*;q=0.5" })
   ]);
   const robots = parseRobots(robotsRes.text, robotsRes.contentType, robotsRes.status);
-  const sitemapCandidates = [origin + "/sitemap.xml", origin + "/sitemap_index.xml"];
+  const defaultSitemapPaths = [origin + "/sitemap.xml", origin + "/sitemap_index.xml"];
+  const robotsSitemapPaths = [];
   for (const s of robots.sitemaps.slice(0, 3)) {
     const abs = resolveUrl(s, origin + "/");
-    if (abs && !sitemapCandidates.includes(abs)) sitemapCandidates.push(abs);
+    if (abs && !defaultSitemapPaths.includes(abs) && !robotsSitemapPaths.includes(abs)) robotsSitemapPaths.push(abs);
   }
-  const sitemapDeadline = Date.now() + 8e3;
+  const sitemapCandidates = defaultSitemapPaths.concat(robotsSitemapPaths);
   let sitemap = { exists: false, soft404: false, urlCount: 0, isIndex: false, lastmods: [], childSitemaps: [] };
   let sitemapUrl = "";
   let sitemapStatus = 0;
   for (const candidate of sitemapCandidates) {
-    const remainingMs = sitemapDeadline - Date.now();
-    if (remainingMs <= 0) break;
     try {
       const c = new URL(candidate);
       if (!(c.protocol === "https:" || c.protocol === "http:") || isBlockedHostname(c.hostname)) continue;
     } catch {
       continue;
     }
-    const res = await safeFetch(candidate, { timeoutMs: Math.min(SHORT_TIMEOUT_MS, remainingMs), maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
+    const res = await safeFetch(candidate, { timeoutMs: SHORT_TIMEOUT_MS, maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
     const parsed = parseSitemap(res.text, res.contentType, res.status);
     if (!sitemapUrl) {
       sitemapUrl = candidate;
@@ -1013,9 +1021,8 @@ async function runAudit(target) {
     const child = resolveUrl(sitemap.childSitemaps[0], sitemapUrl);
     try {
       const cu = new URL(child);
-      const childRemainingMs = sitemapDeadline - Date.now();
-      if (cu.origin === new URL(sitemapUrl).origin && childRemainingMs > 0) {
-        const childRes = await safeFetch(child, { timeoutMs: Math.min(SHORT_TIMEOUT_MS, childRemainingMs), maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
+      if (cu.origin === new URL(sitemapUrl).origin) {
+        const childRes = await safeFetch(child, { timeoutMs: SHORT_TIMEOUT_MS, maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
         const childParsed = parseSitemap(childRes.text, childRes.contentType, childRes.status);
         if (childParsed.exists && !childParsed.isIndex) {
           childNote = "index of " + sitemap.urlCount + " sitemaps, first child lists " + childParsed.urlCount + " pages";
@@ -1086,7 +1093,7 @@ async function runAudit(target) {
     const orgStructured = Boolean(o.present || o.app);
     const personStructured = Boolean(html2.jsonLd.hasPerson || html2.jsonLd.hasProfilePage);
     const ogProfile = /<meta\b[^>]*(property|name)\s*=\s*["']og:type["'][^>]*content\s*=\s*["']profile["']/i.test(rawHtml) || /<meta\b[^>]*content\s*=\s*["']profile["'][^>]*(property|name)\s*=\s*["']og:type["']/i.test(rawHtml);
-    const firstPerson = (vt.match(/\b(i|i['’]m|i am|i['’]ve|my|me|myself)\b/gi) || []).length;
+    const firstPerson = countFirstPersonWords(vt);
     const wordTotal = Math.max(1, (vt.match(/\S+/g) || []).length);
     const firstPersonRate = firstPerson / wordTotal;
     const personalWords = /\b(about me|my (resume|cv|portfolio|work|projects|writing|blog|newsletter|story)|hire me|contact me|curriculum vitae|download (my )?resume|resume pdf|portfolio)\b/i.test(vt) || labelHas(/\b(about me|my (resume|cv|portfolio|work|projects)|hire me|contact me|resume|cv|portfolio)\b/);
@@ -1108,10 +1115,11 @@ async function runAudit(target) {
     const nameLooksPersonal = looksLikePersonName(headingName) || looksLikePersonName(titleName);
     const businessSchema = Boolean(o.present || o.app);
     const profileLinks = Boolean(html2.jsonLd.sameAs && html2.jsonLd.sameAs.length);
-    const strongPersonalSignal = Boolean(html2.jsonLd.hasPerson || html2.jsonLd.hasProfilePage || firstPersonRate >= 0.01 || profileLinks || personalWords || resumeWords || ogProfile);
-    const companyGuardsClear = !businessSchema && companyNavHits.length === 0 && !legalEntity;
-    const personalProfile = Boolean(html2.jsonLd.hasProfilePage) || (Boolean(html2.jsonLd.hasPerson) && companyGuardsClear) || (strongPersonalSignal && nameLooksPersonal && companyGuardsClear);
     const productOrEmployer = /\b(job bot|employers?|hiring teams?|for teams|early access|candidates?|product|platform|careers page)\b/i.test(titleText + " " + String(html2.h1First || "") + " " + vt.slice(0, 1800));
+    const companyGuardsClear = companyNavHits.length < 2 && !legalEntity;
+    const topLevelPersonalEntity = Boolean(html2.jsonLd.hasTopLevelProfilePage || html2.jsonLd.hasTopLevelPerson);
+    const strongPersonalSignal = Boolean(topLevelPersonalEntity || firstPersonRate >= 0.01 || profileLinks || personalWords || resumeWords || ogProfile);
+    const personalProfile = companyGuardsClear && (topLevelPersonalEntity || (strongPersonalSignal && nameLooksPersonal));
     const companyHomepage = !personalProfile && (companyNavHits.length >= 1 || productOrEmployer || legalEntity);
     const legacyCompany = orgStructured && !personStructured && !resumeSignals;
     html2.siteType = personalProfile ? "personal" : !personalProfile && (businessSchema || companyHomepage) || legacyCompany || companyScore >= 3 && companyScore > personalScore ? "company" : "personal";
@@ -1854,8 +1862,13 @@ export {
   parseHtml,
   buildPlatformReadiness,
   runAudit,
-  cleanDashes
+  cleanDashes,
+  resolvesToPrivateAddress
 };
+
+export function countFirstPersonWords(text) {
+  return (String(text || "").match(/\b(i|i['’]m|i am|i['’]ve|i['’]d|i['’]ll|my|me|myself)\b/gi) || []).length;
+}
 
 export function scoringWeights() {
   const keys = Object.keys(WEIGHTS);
