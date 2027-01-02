@@ -427,8 +427,10 @@
     if (Array.isArray(item.crawlers) && item.crawlers.length) return item.crawlers.join(", ");
     if (Array.isArray(item.signals) && item.signals.length) {
       return item.signals
-        .filter((signal) => /crawler|bot|allowed|blocked/i.test(String(signal.label || "") + " " + String(signal.detail || "")))
-        .map((signal) => signal.detail || signal.label)
+        .map((signal) => {
+          const match = /^Crawler access \((.+)\)$/.exec(String(signal.label || ""));
+          return match ? match[1] : "";
+        })
         .filter(Boolean)
         .slice(0, 2)
         .join(", ");
@@ -1001,8 +1003,9 @@
     fixes.forEach((item, idx) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.6);
-      const changeText = item.change ? "What to change: " + item.change : "";
-      const fixText = [item.detail, changeText].filter(Boolean).join(" ");
+      const detailText = item.detail || "";
+      const changeText = item.change && !detailText.includes(item.change) ? "What to change: " + item.change : "";
+      const fixText = [detailText, changeText].filter(Boolean).join(" ");
       const lines = doc.splitTextToSize(sanitizePdfText(fixText), contentW - 62);
       const cardH = Math.max(48, 31 + lines.length * 11.5);
       if (cursorY + cardH > 740) {
