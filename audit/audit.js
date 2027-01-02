@@ -412,6 +412,30 @@
     return "Top " + count + " Priority Fixes";
   }
 
+  function platformReadinessText(item) {
+    if (!item) return "";
+    if (item.summary) return item.summary;
+    if (item.note) return item.note;
+    if (Array.isArray(item.signals) && item.signals.length) {
+      return item.signals.map((signal) => signal.detail || signal.label).filter(Boolean).slice(0, 3).join(". ");
+    }
+    return "";
+  }
+
+  function platformCrawlerText(item) {
+    if (!item) return "";
+    if (Array.isArray(item.crawlers) && item.crawlers.length) return item.crawlers.join(", ");
+    if (Array.isArray(item.signals) && item.signals.length) {
+      return item.signals
+        .filter((signal) => /crawler|bot|allowed|blocked/i.test(String(signal.label || "") + " " + String(signal.detail || "")))
+        .map((signal) => signal.detail || signal.label)
+        .filter(Boolean)
+        .slice(0, 2)
+        .join(", ");
+    }
+    return "";
+  }
+
   function renderPlatforms(report) {
     const readiness = report && report.platformReadiness;
     if (!el.platformSection || !readiness || !Array.isArray(readiness.platforms) || readiness.platforms.length === 0) {
@@ -457,13 +481,13 @@
       const bestTitle = document.createElement("strong");
       bestTitle.textContent = "Best prepared: " + bestNames;
       const bestText = document.createElement("p");
-      bestText.textContent = bestNames + " scored " + topItem.score + "/100. " + (topItem.summary || topItem.note || "");
+      bestText.textContent = bestNames + " scored " + topItem.score + "/100. " + platformReadinessText(topItem);
       bestCard.appendChild(bestTitle);
       bestCard.appendChild(bestText);
       const gapTitle = document.createElement("strong");
       gapTitle.textContent = "Biggest gap: " + gapNames;
       const gapText = document.createElement("p");
-      gapText.textContent = gapNames + " scored " + bottomItem.score + "/100. " + (bottomItem.summary || bottomItem.note || "");
+      gapText.textContent = gapNames + " scored " + bottomItem.score + "/100. " + platformReadinessText(bottomItem);
       gapCard.appendChild(gapTitle);
       gapCard.appendChild(gapText);
     }
@@ -476,14 +500,14 @@
       card.className = "platform-card";
       const kicker = document.createElement("p");
       kicker.className = "platform-kicker";
-      kicker.textContent = (item.crawlers || []).join(", ");
+      kicker.textContent = platformCrawlerText(item);
       const title = document.createElement("h3");
       title.textContent = item.name;
       const score = document.createElement("p");
       score.className = "platform-score";
       score.textContent = String(item.score) + " / 100";
       const note = document.createElement("p");
-      note.textContent = item.summary || item.note || "";
+      note.textContent = platformReadinessText(item);
       card.appendChild(kicker);
       card.appendChild(title);
       card.appendChild(score);
@@ -697,7 +721,7 @@
         ? sanitizePdfText(domain + " Search & AI Audit  |  romeenkhakzad.com")
         : "Built by Romeen Khakzad  |  romeenkhakzad.com";
     doc.text(leftText, margin, 769);
-    doc.text("Page " + pageNum + " of 2", pageW - margin, 769, { align: "right" });
+    doc.text("Page " + pageNum, pageW - margin, 769, { align: "right" });
   }
 
   function downloadPdfReport() {
@@ -973,11 +997,20 @@
     cursorY += 14;
     drawSectionHeader(doc, priorityFixesHeading(fixes.length), margin, cursorY);
     cursorY += 12;
+    let pdfPage = 2;
     fixes.forEach((item, idx) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.6);
-      const lines = doc.splitTextToSize(sanitizePdfText(item.detail), contentW - 62).slice(0, 2);
+      const changeText = item.change ? "What to change: " + item.change : "";
+      const fixText = [item.detail, changeText].filter(Boolean).join(" ");
+      const lines = doc.splitTextToSize(sanitizePdfText(fixText), contentW - 62);
       const cardH = Math.max(48, 31 + lines.length * 11.5);
+      if (cursorY + cardH > 740) {
+        drawFooter(doc, pdfPage, r.domain);
+        doc.addPage("letter", "portrait");
+        pdfPage += 1;
+        cursorY = 48;
+      }
 
       doc.setFillColor(255, 255, 255);
       doc.setDrawColor(229, 223, 213);
@@ -1020,7 +1053,13 @@
     doc.setFontSize(9.2);
     const summaryLines = doc.splitTextToSize(summaryText, contentW - 34).slice(0, 4);
     const summaryH = Math.max(50, 24 + summaryLines.length * 13);
-    const summaryY = Math.min(cursorY + 10, 742 - summaryH);
+    if (cursorY + 10 + summaryH > 740) {
+      drawFooter(doc, pdfPage, r.domain);
+      doc.addPage("letter", "portrait");
+      pdfPage += 1;
+      cursorY = 48;
+    }
+    const summaryY = cursorY + 10;
 
     doc.setFillColor(233, 243, 238);
     doc.setDrawColor(195, 223, 209);
@@ -1034,7 +1073,7 @@
     doc.setTextColor(23, 33, 28);
     doc.text(summaryLines, margin + 18, summaryY + 20);
 
-    drawFooter(doc, 2, r.domain);
+    drawFooter(doc, pdfPage, r.domain);
 
     const safeDomain = String(r.domain || "website")
       .toLowerCase()

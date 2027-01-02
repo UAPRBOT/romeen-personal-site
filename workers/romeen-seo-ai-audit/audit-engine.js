@@ -75,16 +75,18 @@ async function resolvesToPrivateAddress(hostname) {
         headers: { Accept: "application/dns-json" },
         signal: controller.signal
       });
-      if (!res.ok) return [];
+      if (!res.ok) return { ok: false, addrs: [] };
       const data = await res.json();
-      return (data.Answer || []).filter((a) => a.type === 1 || a.type === 28).map((a) => String(a.data));
+      return { ok: true, addrs: (data.Answer || []).filter((a) => a.type === 1 || a.type === 28).map((a) => String(a.data)) };
     } catch {
-      return [];
+      return { ok: false, addrs: [] };
     } finally {
       clearTimeout(timer);
     }
   });
-  const addrs = (await Promise.all(lookups)).flat();
+  const results = await Promise.all(lookups);
+  if (!results.some((item) => item.ok)) return true;
+  const addrs = results.flatMap((item) => item.addrs);
   for (const a of addrs) {
     if (a.includes(":")) {
       const v6 = a.toLowerCase();
@@ -903,7 +905,9 @@ function buildPlatformReadiness(ctx) {
     if (possible !== 100) throw new Error("Platform weights for " + p.name + " do not add up to 100.");
     const signals = p.signals.map((x) => ({ label: x.label, points: x.points, earned: x.points * x.factor, result: x.factor === 1 ? "working" : x.factor > 0 ? "partial" : "missing", detail: x.text }));
     const score = signals.reduce((s, x) => s + x.earned, 0);
-    return { id: p.id, name: p.name, score, verdict: verdictFor(score), signals };
+    const crawlers = p.signals.filter((x) => /bot|crawler/i.test(x.label) || /allowed|blocked/.test(x.text)).map((x) => x.text);
+    const summary = signals.map((x) => x.label + ": " + x.detail).slice(0, 3).join(". ");
+    return { id: p.id, name: p.name, score, verdict: verdictFor(score), signals, crawlers, summary, note: summary };
   });
   const sorted = [...results].sort((a, b) => b.score - a.score);
   const bestScore = sorted[0].score;
@@ -965,15 +969,17 @@ async function runAudit(target) {
   ]);
   const robots = parseRobots(robotsRes.text, robotsRes.contentType, robotsRes.status);
   const sitemapCandidates = [];
-  for (const s of robots.sitemaps) {
+  for (const s of robots.sitemaps.slice(0, 3)) {
     const abs = resolveUrl(s, origin + "/");
     if (abs) sitemapCandidates.push(abs);
   }
   sitemapCandidates.push(origin + "/sitemap.xml", origin + "/sitemap_index.xml");
+  const sitemapDeadline = Date.now() + 8e3;
   let sitemap = { exists: false, soft404: false, urlCount: 0, isIndex: false, lastmods: [], childSitemaps: [] };
   let sitemapUrl = "";
   let sitemapStatus = 0;
   for (const candidate of sitemapCandidates) {
+    if (Date.now() >= sitemapDeadline) break;
     try {
       const c = new URL(candidate);
       if (!(c.protocol === "https:" || c.protocol === "http:") || isBlockedHostname(c.hostname)) continue;
@@ -1000,7 +1006,7 @@ async function runAudit(target) {
     const child = resolveUrl(sitemap.childSitemaps[0], sitemapUrl);
     try {
       const cu = new URL(child);
-      if (cu.origin === new URL(sitemapUrl).origin) {
+      if (cu.origin === new URL(sitemapUrl).origin && Date.now() < sitemapDeadline) {
         const childRes = await safeFetch(child, { timeoutMs: SHORT_TIMEOUT_MS, maxBytes: 500 * 1024, accept: "application/xml,text/xml,*/*;q=0.5" });
         const childParsed = parseSitemap(childRes.text, childRes.contentType, childRes.status);
         if (childParsed.exists && !childParsed.isIndex) {
@@ -1072,7 +1078,7 @@ async function runAudit(target) {
     const orgStructured = Boolean(o.present || o.app);
     const personStructured = Boolean(html2.jsonLd.hasPerson || html2.jsonLd.hasProfilePage);
     const ogProfile = /<meta\b[^>]*(property|name)\s*=\s*["']og:type["'][^>]*content\s*=\s*["']profile["']/i.test(rawHtml) || /<meta\b[^>]*content\s*=\s*["']profile["'][^>]*(property|name)\s*=\s*["']og:type["']/i.test(rawHtml);
-    const firstPerson = (vt.match(/\b(i|i'm|i am|i've|my|me|myself)\b/gi) || []).length + (vt.match(/\b(I|I'm|I’ve|I’m|I've)\b/g) || []).length;
+    const firstPerson = (vt.match(/\b(i|i'm|i am|i've|my|me|myself)\b/gi) || []).length;
     const wordTotal = Math.max(1, (vt.match(/\S+/g) || []).length);
     const firstPersonRate = firstPerson / wordTotal;
     const personalWords = /\b(about me|my (resume|cv|portfolio|work|projects|writing|blog|newsletter|story)|hire me|contact me|curriculum vitae|download (my )?resume|resume pdf|portfolio)\b/i.test(vt) || labelHas(/\b(about me|my (resume|cv|portfolio|work|projects)|hire me|contact me|resume|cv|portfolio)\b/);
@@ -1091,8 +1097,11 @@ async function runAudit(target) {
     const headingName = String(html2.h1First || html2.title || "").split(/[|:]/)[0].replace(/\s+/g, " ").trim();
     const titleName = String(html2.title || "").split(/[|:]/)[0].replace(/\s+/g, " ").trim();
     const looksLikePersonName = (value) => /^[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}$/.test(value);
-    const personalProfile = Boolean(html2.jsonLd.hasProfilePage) || looksLikePersonName(headingName) || looksLikePersonName(titleName);
+    const nameLooksPersonal = looksLikePersonName(headingName) || looksLikePersonName(titleName);
     const businessSchema = Boolean(o.present || o.app);
+    const profileLinks = Boolean(html2.jsonLd.sameAs && html2.jsonLd.sameAs.length);
+    const strongPersonalSignal = Boolean(html2.jsonLd.hasPerson || html2.jsonLd.hasProfilePage || firstPersonRate >= 0.01 || profileLinks || personalWords || resumeWords || ogProfile);
+    const personalProfile = Boolean(html2.jsonLd.hasProfilePage || html2.jsonLd.hasPerson) || (strongPersonalSignal && nameLooksPersonal && !businessSchema && companyNavHits.length === 0 && !legalEntity);
     const productOrEmployer = /\b(job bot|employers?|hiring teams?|for teams|early access|candidates?|product|platform|careers page)\b/i.test(titleText + " " + String(html2.h1First || "") + " " + vt.slice(0, 1800));
     const companyHomepage = !personalProfile && (companyNavHits.length >= 1 || productOrEmployer || legalEntity);
     const legacyCompany = orgStructured && !personStructured && !resumeSignals;
